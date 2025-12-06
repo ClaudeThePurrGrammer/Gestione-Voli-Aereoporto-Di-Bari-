@@ -1,0 +1,40 @@
+# ─── Base ────────────────────────────────────
+PROJECT_NAME           = "GVAdB - Gestione Voli Aeroporto Bari"
+PROJECT_BRIEF          = "Sistema modulare per prenotazione e gestione voli"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = .
+RECURSIVE              = YES
+
+# ─── Encoding ────────────────────────────────
+INPUT_ENCODING         = UTF-8
+USE_UTF8               = YES
+
+# ─── Generazione ─────────────────────────────
+GENERATE_LATEX         = NO
+GENERATE_HTML          = YES
+GENERATE_TREEVIEW      = YES
+
+# ─── Estensioni supportate ───────────────────
+FILE_PATTERNS          = *.c *.h
+
+# ─── Commenti ────────────────────────────────
+OPTIMIZE_OUTPUT_FOR_C  = YES
+JAVADOC_AUTOBRIEF      = YES
+MULTILINE_CPP_IS_BRIEF = YES
+
+# ─── Estetica ────────────────────────────────
+QUIET                  = NO
+WARNINGS               = YES
+SHOW_USED_FILES        = YES
+SOURCE_BROWSER         = YES
+
+# ─── Titoli personalizzati ───────────────────
+HTML_HEADER            =
+HTML_FOOTER            =
+HTML_COLORSTYLE_HUE    = 220
+HTML_COLORSTYLE_SAT    = 100
+HTML_COLORSTYLE_GAMMA  = 80
+
+# ─── Extra ───────────────────────────────────
+FULL_PATH_NAMES        = NO
+INLINE_SOURCE          = YES

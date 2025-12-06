@@ -1,0 +1,210 @@
+Compagnia: EASYJET
+Posti disponibili: 35
+Destinazione: SOFIA
+Data: 17/04/2025
+Orario: 15:31
+Prezzo: 143.19 EUR
+--------------------------
+Compagnia: EASYJET
+Posti disponibili: 46
+Destinazione: BARCELLONA
+Data: 09/05/2025
+Orario: 03:06
+Prezzo: 86.35 EUR
+--------------------------
+Compagnia: RYANAIR
+Posti disponibili: 33
+Destinazione: MILANO
+Data: 18/05/2025
+Orario: 09:53
+Prezzo: 141.16 EUR
+--------------------------
+Compagnia: LUFTHANSA
+Posti disponibili: 34
+Destinazione: PARIGI
+Data: 07/07/2025
+Orario: 01:18
+Prezzo: 109.23 EUR
+--------------------------
+Compagnia: RYANAIR
+Posti disponibili: 26
+Destinazione: ROMA
+Data: 13/07/2025
+Orario: 03:07
+Prezzo: 140.38 EUR
+--------------------------
+Compagnia: ITAIRWAYS
+Posti disponibili: 9
+Destinazione: MILANO
+Data: 18/07/2025
+Orario: 00:12
+Prezzo: 119.93 EUR
+--------------------------
+Compagnia: EASYJET
+Posti disponibili: 7
+Destinazione: MILANO
+Data: 29/09/2025
+Orario: 19:48
+Prezzo: 86.49 EUR
+--------------------------
+Compagnia: WIZZ_AIR
+Posti disponibili: 31
+Destinazione: BARCELLONA
+Data: 02/12/2025
+Orario: 16:34
+Prezzo: 55.28 EUR
+--------------------------
+Compagnia: WIZZ_AIR
+Posti disponibili: 33
+Destinazione: LONDRA
+Data: 03/02/2026
+Orario: 03:35
+Prezzo: 117.57 EUR
+--------------------------
+Compagnia: WIZZ_AIR
+Posti disponibili: 49
+Destinazione: LONDRA
+Data: 10/02/2026
+Orario: 20:16
+Prezzo: 83.46 EUR
+--------------------------
+Compagnia: ITAIRWAYS
+Posti disponibili: 9
+Destinazione: MOSCA
+Data: 14/03/2026
+Orario: 17:10
+Prezzo: 84.58 EUR
+--------------------------
+Compagnia: EASYJET
+Posti disponibili: 32
+Destinazione: BERLINO
+Data: 24/04/2026
+Orario: 21:57
+Prezzo: 81.45 EUR
+--------------------------
+Compagnia: LUFTHANSA
+Posti disponibili: 44
+Destinazione: BERLINO
+Data: 05/05/2026
+Orario: 10:49
+Prezzo: 106.29 EUR
+--------------------------
+Compagnia: EASYJET
+Posti disponibili: 44
+Destinazione: PARIGI
+Data: 11/06/2026
+Orario: 06:24
+Prezzo: 98.76 EUR
+--------------------------
+Compagnia: RYANAIR
+Posti disponibili: 16
+Destinazione: SOFIA
+Data: 23/10/2026
+Orario: 19:23
+Prezzo: 98.93 EUR
+--------------------------
+Compagnia: LUFTHANSA
+Posti disponibili: 36
+Destinazione: BERLINO
+Data: 25/11/2026
+Orario: 11:34
+Prezzo: 62.17 EUR
+--------------------------
+Compagnia: ITAIRWAYS
+Posti disponibili: 16
+Destinazione: BERLINO
+Data: 18/04/2027
+Orario: 19:53
+Prezzo: 135.85 EUR
+--------------------------
+Compagnia: LUFTHANSA
+Posti disponibili: 18
+Destinazione: SOFIA
+Data: 05/05/2027
+Orario: 19:36
+Prezzo: 136.90 EUR
+--------------------------
+Compagnia: RYANAIR
+Posti disponibili: 15
+Destinazione: PARIGI
+Data: 16/07/2027
+Orario: 05:07
+Prezzo: 58.66 EUR
+--------------------------
+Compagnia: EASYJET
+Posti disponibili: 5
+Destinazione: SOFIA
+Data: 07/08/2027
+Orario: 07:40
+Prezzo: 72.70 EUR
+--------------------------
+Compagnia: EASYJET
+Posti disponibili: 19
+Destinazione: ROMA
+Data: 09/11/2027
+Orario: 00:22
+Prezzo: 95.90 EUR
+--------------------------
+Compagnia: ITAIRWAYS
+Posti disponibili: 2
+Destinazione: ROMA
+Data: 29/12/2027
+Orario: 15:04
+Prezzo: 129.47 EUR
+--------------------------
+Compagnia: LUFTHANSA
+Posti disponibili: 6
+Destinazione: LONDRA
+Data: 31/01/2028
+Orario: 18:38
+Prezzo: 123.58 EUR
+--------------------------
+Compagnia: WIZZ_AIR
+Posti disponibili: 34
+Destinazione: BERLINO
+Data: 07/04/2028
+Orario: 17:11
+Prezzo: 76.54 EUR
+--------------------------
+Compagnia: LUFTHANSA
+Posti disponibili: 4
+Destinazione: LONDRA
+Data: 22/04/2028
+Orario: 08:12
+Prezzo: 68.88 EUR
+--------------------------
+Compagnia: ITAIRWAYS
+Posti disponibili: 40
+Destinazione: BARCELLONA
+Data: 29/04/2028
+Orario: 05:21
+Prezzo: 129.80 EUR
+--------------------------
+Compagnia: ITAIRWAYS
+Posti disponibili: 37
+Destinazione: PARIGI
+Data: 10/05/2028
+Orario: 15:53
+Prezzo: 84.42 EUR
+--------------------------
+Compagnia: EASYJET
+Posti disponibili: 34
+Destinazione: MOSCA
+Data: 16/07/2028
+Orario: 11:37
+Prezzo: 76.68 EUR
+--------------------------
+Compagnia: EASYJET
+Posti disponibili: 28
+Destinazione: MOSCA
+Data: 18/11/2028
+Orario: 04:32
+Prezzo: 68.24 EUR
+--------------------------
+Compagnia: ITAIRWAYS
+Posti disponibili: 46
+Destinazione: PARIGI
+Data: 10/12/2028
+Orario: 09:43
+Prezzo: 140.89 EUR
+--------------------------

@@ -1,0 +1,79 @@
+\doxysection{C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/main.c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/main.c@{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/main.c}}
+
+
+Sistema di gestione prenotazioni voli con assegnazione personalizzata.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include "{}Funzioni.\+h"{}}\newline
+{\ttfamily \#include "{}Dati.\+h"{}}\newline
+{\ttfamily \#include "{}File.\+h"{}}\newline
+{\ttfamily \#include "{}Input-\/\+Output.\+h"{}}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Sistema di gestione prenotazioni voli con assegnazione personalizzata. 
+
+Il programma consente di simulare la prenotazione di voli aerei generando dinamicamente\+:
+\begin{DoxyItemize}
+\item Lista di voli con compagnia, destinazione, data, orario, prezzo e posti disponibili
+\item Registrazione dei passeggeri con nome, cognome, data di nascita e assegnazione del volo
+\item Gestione del posto selezionato e calcolo di eventuali supplementi per il bagaglio
+\item Ordinamento dei voli per data e gestione completa della memoria dinamica
+\item Scrittura su file testuali per tracciare voli e prenotazioni effettuate
+\end{DoxyItemize}
+
+Il programma è progettato in stile modulare, con ADT (tipi di dato astratto) e puntatori opachi, per mantenere un\textquotesingle{}architettura pulita, estensibile e compatibile con future aggiunte.
+
+\begin{DoxyNote}{Note}
+Progetto sviluppato da\+:
+\begin{DoxyItemize}
+\item Claudio Andriani
+\item Vito Azzollini
+\item Mattia Campi 
+\end{DoxyItemize}
+\end{DoxyNote}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+int main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Pulisce il file delle prenotazioni precedenti (Persone.\+txt).
+
+Garantisce che il sistema parta da una situazione pulita.
+
+Inizializza il generatore di numeri casuali.
+
+Necessario per creare date, orari, compagnie, e prezzi in modo randomico.
+
+Puntatore alla testa della lista dei voli disponibili.
+
+Puntatore alla testa della lista dei passeggeri registrati.
+
+Crea e popola la lista dei voli con dati casuali.
+
+Salva i dati dei voli in formato testuale nel file Voli.\+txt.
+
+Ordina la lista dei voli secondo la data di partenza.
+
+Pulisce lo schermo per dare un effetto visivo ordinato.
+
+Stampa il banner di benvenuto all’avvio del sistema.
+
+Avvia il menu principale e consente le interazioni con l’utente. \begin{DoxyReturn}{Returns}
+Aggiorna la lista dei passeggeri a seconda delle operazioni scelte.
+\end{DoxyReturn}
+Termina correttamente il programma.

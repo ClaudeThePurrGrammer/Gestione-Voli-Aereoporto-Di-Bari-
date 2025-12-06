@@ -1,0 +1,649 @@
+\doxysection{C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\+Funzioni.h File Reference}
+\hypertarget{_funzioni_8h}{}\label{_funzioni_8h}\index{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/Funzioni.h@{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/Funzioni.h}}
+
+
+Interfaccia per le funzionalit‡ operative e interattive del sistema.  
+
+
+{\ttfamily \#include "{}Dati.\+h"{}}\newline
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_funzioni_8h_a23907d6241b71c01de1e997504ad93b8}\label{_funzioni_8h_a23907d6241b71c01de1e997504ad93b8} 
+enum \mbox{\hyperlink{_funzioni_8h_a23907d6241b71c01de1e997504ad93b8}{categoria}} \{ {\bfseries COMPAGNIA}
+, {\bfseries DESTINAZIONE}
+, {\bfseries PREZZO}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumerazione delle categorie disponibili per la ricerca dei voli. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_funzioni_8h_abe131b652be34faa5044c4f7f007386d}{menu}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} testa, \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} testa\+\_\+persone)
+\begin{DoxyCompactList}\small\item\em Interfaccia principale del menu utente. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_funzioni_8h_a65b89e39df7e6c80d2a6650abf7b62bf}{Ricerca}} (const char \texorpdfstring{$\ast$}{*}destinazione, \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} testa, \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} testa\+\_\+persone)
+\begin{DoxyCompactList}\small\item\em Effettua la ricerca dei voli in base alla destinazione. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \mbox{\hyperlink{_funzioni_8h_ae00e10d9c5739c14c6ed73f6173b1d75}{Insertion\+\_\+\+Sort\+\_\+\+Data}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} testa)
+\begin{DoxyCompactList}\small\item\em Ordina la lista dei voli per data e orario. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \mbox{\hyperlink{_funzioni_8h_a89329ff48ac74bbf2e90b13e68dc0e49}{Insertion\+\_\+\+Sort\+\_\+\+Orario}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} testa)
+\begin{DoxyCompactList}\small\item\em Ordina la lista dei voli solo per orario. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_funzioni_8h_a6730ec2e396840960c2f1976fa11f19e}{menu\+\_\+\+Sottoricerca}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} testa, \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p, const char \texorpdfstring{$\ast$}{*}dest\+\_\+fissa)
+\begin{DoxyCompactList}\small\item\em Avvia la ricerca avanzata con criteri aggiuntivi. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_funzioni_8h_a8121c0edd5287bacf816a50e921dd6d5}{cerca\+\_\+\+Per\+\_\+\+Compagnia}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} testa, \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p, const char \texorpdfstring{$\ast$}{*}target, const char \texorpdfstring{$\ast$}{*}dest)
+\begin{DoxyCompactList}\small\item\em Cerca voli filtrando per compagnia e destinazione. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_funzioni_8h_a11c84871801d6ca7b5bef4836889bd56}{cerca\+\_\+\+Per\+\_\+\+Prezzo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} testa, \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p, float prezzo\+\_\+max, const char \texorpdfstring{$\ast$}{*}dest)
+\begin{DoxyCompactList}\small\item\em Cerca voli filtrando per prezzo massimo e destinazione. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_funzioni_8h_a7048d96d1a0658db65e4c954edec0cd9}{cerca\+\_\+\+Per\+\_\+\+Entrambe}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} testa, \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p, float prezzo\+\_\+max, const char \texorpdfstring{$\ast$}{*}target, const char \texorpdfstring{$\ast$}{*}dest)
+\begin{DoxyCompactList}\small\item\em Cerca voli filtrando sia per compagnia che per prezzo massimo. \end{DoxyCompactList}\item 
+unsigned int \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_funzioni_8h_ae30dac325b99ed31c42c2c1c284b47be}{genera\+\_\+\+Posti\+\_\+\+Liberi}} (unsigned int posti\+\_\+\+Per\+\_\+\+Volo)
+\begin{DoxyCompactList}\small\item\em Genera in modo casuale un array di posti disponibili. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_funzioni_8h_abaff3fa0ab05317274e5ff97532d870f}{assegna\+\_\+\+Posto\+\_\+\+Manuale}} (unsigned int array\mbox{[}$\,$\mbox{]}, unsigned int posti\+\_\+\+Per\+\_\+\+Volo)
+\begin{DoxyCompactList}\small\item\em Permette allíutente di scegliere manualmente un posto. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_funzioni_8h_a73831ce314439f26f7f8ea1213095cb4}{assegna\+\_\+\+Posto\+\_\+\+Automatico}} (unsigned int array\mbox{[}$\,$\mbox{]}, unsigned int posti\+\_\+\+Per\+\_\+\+Volo)
+\begin{DoxyCompactList}\small\item\em Assegna automaticamente un posto disponibile casuale. \end{DoxyCompactList}\item 
+unsigned int \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_funzioni_8h_a8b4919f59f91ace899e43b01bc2d30da}{copia\+\_\+array}} (unsigned int array\mbox{[}$\,$\mbox{]}, unsigned int n\+\_\+posti)
+\begin{DoxyCompactList}\small\item\em Crea una copia dell\textquotesingle{}array dei posti disponibili. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_funzioni_8h_a3ad5701b13e68e49ce45bea258a7a264}{rimuovi\+\_\+\+Posto}} (unsigned int array\mbox{[}$\,$\mbox{]}, unsigned int \texorpdfstring{$\ast$}{*}n\+\_\+posti, unsigned int scelta)
+\begin{DoxyCompactList}\small\item\em Rimuove un posto selezionato dallíarray dei posti disponibili. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_funzioni_8h_a6beadc457b263e54db190efb1001f8d0}{Prenota\+\_\+\+Volo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} testa\+\_\+persone, unsigned int trovati)
+\begin{DoxyCompactList}\small\item\em Gestisce la prenotazione del volo selezionato da parte dellíutente. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \mbox{\hyperlink{_funzioni_8h_ac29553129e3ef20673eacdd912b35966}{associa\+\_\+\+Biglietto}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v, unsigned int giorno, unsigned int mese)
+\begin{DoxyCompactList}\small\item\em Associa un volo ad un biglietto in base alla data. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{_funzioni_8h_a381719db7874a17f1bc01bd43863dde0}{calcolo\+\_\+\+Bagaglio\+\_\+\+Da\+\_\+\+Stiva}} (float prezzo)
+\begin{DoxyCompactList}\small\item\em Calcola il costo aggiuntivo per il bagaglio da stiva. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{_funzioni_8h_ac3cca6cfcd08ab7bc3c152e31bde946f}{calcolo\+\_\+\+Bagaglio\+\_\+\+A\+\_\+\+Mano}} (float prezzo)
+\begin{DoxyCompactList}\small\item\em Calcola il costo aggiuntivo per il bagaglio a mano. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_funzioni_8h_a26c233f65524be6c275876a104e8161e}{reinserisci\+\_\+posto\+\_\+ordinato}} (unsigned int array\mbox{[}$\,$\mbox{]}, unsigned int \texorpdfstring{$\ast$}{*}n\+\_\+posti, unsigned int posto)
+\begin{DoxyCompactList}\small\item\em Reinserisce un posto nell\textquotesingle{}array mantenendo l\textquotesingle{}ordine crescente. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interfaccia per le funzionalit‡ operative e interattive del sistema. 
+
+Definisce i prototipi delle funzioni coinvolte nella logica del menu principale, delle ricerche avanzate, dei filtri (compagnia, prezzo) e dellíinterazione utente.
+
+Fornisce inoltre la dichiarazione dellíenum {\ttfamily categoria} per strutturare i filtri di ricerca.
+
+\begin{DoxyNote}{Note}
+Include funzionalit‡ definite in {\ttfamily \doxylink{_funzioni_8c}{Funzioni.\+c}}. 
+\end{DoxyNote}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_funzioni_8h_a73831ce314439f26f7f8ea1213095cb4}\index{Funzioni.h@{Funzioni.h}!assegna\_Posto\_Automatico@{assegna\_Posto\_Automatico}}
+\index{assegna\_Posto\_Automatico@{assegna\_Posto\_Automatico}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{assegna\_Posto\_Automatico()}{assegna\_Posto\_Automatico()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a73831ce314439f26f7f8ea1213095cb4} 
+unsigned int assegna\+\_\+\+Posto\+\_\+\+Automatico (\begin{DoxyParamCaption}\item[{unsigned int}]{array}{\mbox{[}$\,$\mbox{]}, }\item[{unsigned int}]{posti\+\_\+\+Per\+\_\+\+Volo}{}\end{DoxyParamCaption})}
+
+
+
+Assegna automaticamente un posto disponibile casuale. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em array} & Array dei posti disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em posti\+\_\+\+Per\+\_\+\+Volo} & Numero dei posti disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Posto selezionato.
+\end{DoxyReturn}
+Assegna automaticamente un posto disponibile casuale.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em array} & Array contenente i posti disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em posti\+\_\+\+Per\+\_\+\+Volo} & Numero dei posti totali disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Numero del posto assegnato automaticamente. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Ricorre finch√© non seleziona un posto valido. 
+\end{DoxyNote}
+\Hypertarget{_funzioni_8h_abaff3fa0ab05317274e5ff97532d870f}\index{Funzioni.h@{Funzioni.h}!assegna\_Posto\_Manuale@{assegna\_Posto\_Manuale}}
+\index{assegna\_Posto\_Manuale@{assegna\_Posto\_Manuale}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{assegna\_Posto\_Manuale()}{assegna\_Posto\_Manuale()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_abaff3fa0ab05317274e5ff97532d870f} 
+unsigned int assegna\+\_\+\+Posto\+\_\+\+Manuale (\begin{DoxyParamCaption}\item[{unsigned int}]{array}{\mbox{[}$\,$\mbox{]}, }\item[{unsigned int}]{posti\+\_\+\+Per\+\_\+\+Volo}{}\end{DoxyParamCaption})}
+
+
+
+Permette allíutente di scegliere manualmente un posto. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em array} & Array dei posti disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em posti\+\_\+\+Per\+\_\+\+Volo} & Numero dei posti disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Posto selezionato.
+\end{DoxyReturn}
+Permette allíutente di scegliere manualmente un posto.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em array} & Array contenente i posti disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em posti\+\_\+\+Per\+\_\+\+Volo} & Numero di posti disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Il numero di posto selezionato manualmente. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_ac29553129e3ef20673eacdd912b35966}\index{Funzioni.h@{Funzioni.h}!associa\_Biglietto@{associa\_Biglietto}}
+\index{associa\_Biglietto@{associa\_Biglietto}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{associa\_Biglietto()}{associa\_Biglietto()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_ac29553129e3ef20673eacdd912b35966} 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} associa\+\_\+\+Biglietto (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{, }\item[{unsigned int}]{giorno}{, }\item[{unsigned int}]{mese}{}\end{DoxyParamCaption})}
+
+
+
+Associa un volo ad un biglietto in base alla data. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em giorno} & Giorno della partenza. \\
+\hline
+\mbox{\texttt{ in}}  & {\em mese} & Mese della partenza. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore al volo associato. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Funzione dichiarata ma non definita nel file di implementazione. 
+\end{DoxyNote}
+\Hypertarget{_funzioni_8h_ac3cca6cfcd08ab7bc3c152e31bde946f}\index{Funzioni.h@{Funzioni.h}!calcolo\_Bagaglio\_A\_Mano@{calcolo\_Bagaglio\_A\_Mano}}
+\index{calcolo\_Bagaglio\_A\_Mano@{calcolo\_Bagaglio\_A\_Mano}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{calcolo\_Bagaglio\_A\_Mano()}{calcolo\_Bagaglio\_A\_Mano()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_ac3cca6cfcd08ab7bc3c152e31bde946f} 
+float calcolo\+\_\+\+Bagaglio\+\_\+\+A\+\_\+\+Mano (\begin{DoxyParamCaption}\item[{float}]{prezzo}{}\end{DoxyParamCaption})}
+
+
+
+Calcola il costo aggiuntivo per il bagaglio a mano. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em prezzo} & Prezzo base del biglietto. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Sovrapprezzo calcolato.
+\end{DoxyReturn}
+Calcola il costo aggiuntivo per il bagaglio a mano.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em prezzo} & Prezzo base del biglietto. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Incremento sul prezzo del biglietto (10\%). 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_a381719db7874a17f1bc01bd43863dde0}\index{Funzioni.h@{Funzioni.h}!calcolo\_Bagaglio\_Da\_Stiva@{calcolo\_Bagaglio\_Da\_Stiva}}
+\index{calcolo\_Bagaglio\_Da\_Stiva@{calcolo\_Bagaglio\_Da\_Stiva}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{calcolo\_Bagaglio\_Da\_Stiva()}{calcolo\_Bagaglio\_Da\_Stiva()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a381719db7874a17f1bc01bd43863dde0} 
+float calcolo\+\_\+\+Bagaglio\+\_\+\+Da\+\_\+\+Stiva (\begin{DoxyParamCaption}\item[{float}]{prezzo}{}\end{DoxyParamCaption})}
+
+
+
+Calcola il costo aggiuntivo per il bagaglio da stiva. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em prezzo} & Prezzo base del biglietto. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Sovrapprezzo calcolato.
+\end{DoxyReturn}
+Calcola il costo aggiuntivo per il bagaglio da stiva.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em prezzo} & Prezzo base del biglietto. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Sovrapprezzo applicato in base al peso, oppure 0 se rifiutato. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Peso \texorpdfstring{$<$}{<} 10kg ‚Üí +12\%; Peso ‚â• 10kg ‚Üí +18\%; Peso \texorpdfstring{$>$}{>} 23kg ‚Üí conferma da utente. 
+\end{DoxyNote}
+\Hypertarget{_funzioni_8h_a8121c0edd5287bacf816a50e921dd6d5}\index{Funzioni.h@{Funzioni.h}!cerca\_Per\_Compagnia@{cerca\_Per\_Compagnia}}
+\index{cerca\_Per\_Compagnia@{cerca\_Per\_Compagnia}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{cerca\_Per\_Compagnia()}{cerca\_Per\_Compagnia()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a8121c0edd5287bacf816a50e921dd6d5} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} cerca\+\_\+\+Per\+\_\+\+Compagnia (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{testa}{, }\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{target}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Cerca voli filtrando per compagnia e destinazione. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & Lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em target} & Compagnia da cercare. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dest} & Destinazione da mantenere fissa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista passeggeri aggiornata.
+\end{DoxyReturn}
+Cerca voli filtrando per compagnia e destinazione.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & Lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em target} & Nome della compagnia da cercare. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dest} & Destinazione da mantenere fissa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri dopo prenotazione. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_a7048d96d1a0658db65e4c954edec0cd9}\index{Funzioni.h@{Funzioni.h}!cerca\_Per\_Entrambe@{cerca\_Per\_Entrambe}}
+\index{cerca\_Per\_Entrambe@{cerca\_Per\_Entrambe}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{cerca\_Per\_Entrambe()}{cerca\_Per\_Entrambe()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a7048d96d1a0658db65e4c954edec0cd9} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} cerca\+\_\+\+Per\+\_\+\+Entrambe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{testa}{, }\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{, }\item[{float}]{prezzo\+\_\+max}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{target}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Cerca voli filtrando sia per compagnia che per prezzo massimo. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & Lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em prezzo\+\_\+max} & Prezzo massimo accettabile. \\
+\hline
+\mbox{\texttt{ in}}  & {\em target} & Compagnia da cercare. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dest} & Destinazione fissa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista passeggeri aggiornata.
+\end{DoxyReturn}
+Cerca voli filtrando sia per compagnia che per prezzo massimo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & Lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em prezzo\+\_\+max} & Prezzo massimo accettabile. \\
+\hline
+\mbox{\texttt{ in}}  & {\em target} & Nome della compagnia. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dest} & Destinazione fissa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_a11c84871801d6ca7b5bef4836889bd56}\index{Funzioni.h@{Funzioni.h}!cerca\_Per\_Prezzo@{cerca\_Per\_Prezzo}}
+\index{cerca\_Per\_Prezzo@{cerca\_Per\_Prezzo}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{cerca\_Per\_Prezzo()}{cerca\_Per\_Prezzo()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a11c84871801d6ca7b5bef4836889bd56} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} cerca\+\_\+\+Per\+\_\+\+Prezzo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{testa}{, }\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{, }\item[{float}]{prezzo\+\_\+max}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Cerca voli filtrando per prezzo massimo e destinazione. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & Lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em prezzo\+\_\+max} & Prezzo massimo accettabile. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dest} & Destinazione da mantenere fissa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista passeggeri aggiornata.
+\end{DoxyReturn}
+Cerca voli filtrando per prezzo massimo e destinazione.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & Lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em prezzo\+\_\+max} & Prezzo massimo accettabile. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dest} & Destinazione fissa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_a8b4919f59f91ace899e43b01bc2d30da}\index{Funzioni.h@{Funzioni.h}!copia\_array@{copia\_array}}
+\index{copia\_array@{copia\_array}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{copia\_array()}{copia\_array()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a8b4919f59f91ace899e43b01bc2d30da} 
+unsigned int \texorpdfstring{$\ast$}{*} copia\+\_\+array (\begin{DoxyParamCaption}\item[{unsigned int}]{array}{\mbox{[}$\,$\mbox{]}, }\item[{unsigned int}]{n\+\_\+posti}{}\end{DoxyParamCaption})}
+
+
+
+Crea una copia dell\textquotesingle{}array dei posti disponibili. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em array} & Array originale. \\
+\hline
+\mbox{\texttt{ in}}  & {\em n\+\_\+posti} & Numero di elementi da copiare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nuovo array copiato. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_ae30dac325b99ed31c42c2c1c284b47be}\index{Funzioni.h@{Funzioni.h}!genera\_Posti\_Liberi@{genera\_Posti\_Liberi}}
+\index{genera\_Posti\_Liberi@{genera\_Posti\_Liberi}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{genera\_Posti\_Liberi()}{genera\_Posti\_Liberi()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_ae30dac325b99ed31c42c2c1c284b47be} 
+unsigned int \texorpdfstring{$\ast$}{*} genera\+\_\+\+Posti\+\_\+\+Liberi (\begin{DoxyParamCaption}\item[{unsigned int}]{posti\+\_\+\+Per\+\_\+\+Volo}{}\end{DoxyParamCaption})}
+
+
+
+Genera in modo casuale un array di posti disponibili. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em posti\+\_\+\+Per\+\_\+\+Volo} & Numero totale di posti da generare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Array di posti generato dinamicamente.
+\end{DoxyReturn}
+Genera in modo casuale un array di posti disponibili.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em posti\+\_\+\+Per\+\_\+\+Volo} & Numero di posti da generare (1‚Äì54). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore all\textquotesingle{}array allocato contenente i numeri dei posti. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Evita duplicati e rispetta il limite massimo di 54 posti. 
+\end{DoxyNote}
+\Hypertarget{_funzioni_8h_ae00e10d9c5739c14c6ed73f6173b1d75}\index{Funzioni.h@{Funzioni.h}!Insertion\_Sort\_Data@{Insertion\_Sort\_Data}}
+\index{Insertion\_Sort\_Data@{Insertion\_Sort\_Data}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{Insertion\_Sort\_Data()}{Insertion\_Sort\_Data()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_ae00e10d9c5739c14c6ed73f6173b1d75} 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} Insertion\+\_\+\+Sort\+\_\+\+Data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{testa}{}\end{DoxyParamCaption})}
+
+
+
+Ordina la lista dei voli per data e orario. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli da ordinare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista dei voli ordinata per data.
+\end{DoxyReturn}
+Ordina la lista dei voli per data e orario.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli non ordinata. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista dei voli ordinata. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Utilizza algoritmo Insertion Sort combinato con confronto tra date e orari. 
+\end{DoxyNote}
+\Hypertarget{_funzioni_8h_a89329ff48ac74bbf2e90b13e68dc0e49}\index{Funzioni.h@{Funzioni.h}!Insertion\_Sort\_Orario@{Insertion\_Sort\_Orario}}
+\index{Insertion\_Sort\_Orario@{Insertion\_Sort\_Orario}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{Insertion\_Sort\_Orario()}{Insertion\_Sort\_Orario()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a89329ff48ac74bbf2e90b13e68dc0e49} 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} Insertion\+\_\+\+Sort\+\_\+\+Orario (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{testa}{}\end{DoxyParamCaption})}
+
+
+
+Ordina la lista dei voli solo per orario. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli da ordinare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista dei voli ordinata per orario. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Funzione dichiarata ma non implementata nel file associato. 
+\end{DoxyNote}
+\Hypertarget{_funzioni_8h_abe131b652be34faa5044c4f7f007386d}\index{Funzioni.h@{Funzioni.h}!menu@{menu}}
+\index{menu@{menu}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{menu()}{menu()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_abe131b652be34faa5044c4f7f007386d} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} menu (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{testa}{, }\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{testa\+\_\+persone}{}\end{DoxyParamCaption})}
+
+
+
+Interfaccia principale del menu utente. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em testa\+\_\+persone} & Lista attuale dei passeggeri. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri dopo eventuali modifiche.
+\end{DoxyReturn}
+Interfaccia principale del menu utente.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Puntatore alla lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em testa\+\_\+persone} & Puntatore alla lista dei passeggeri. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_a6730ec2e396840960c2f1976fa11f19e}\index{Funzioni.h@{Funzioni.h}!menu\_Sottoricerca@{menu\_Sottoricerca}}
+\index{menu\_Sottoricerca@{menu\_Sottoricerca}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{menu\_Sottoricerca()}{menu\_Sottoricerca()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a6730ec2e396840960c2f1976fa11f19e} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} menu\+\_\+\+Sottoricerca (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{testa}{, }\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{dest\+\_\+fissa}{}\end{DoxyParamCaption})}
+
+
+
+Avvia la ricerca avanzata con criteri aggiuntivi. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & Lista attuale dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dest\+\_\+fissa} & Destinazione selezionata nel filtro principale. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista passeggeri aggiornata.
+\end{DoxyReturn}
+Avvia la ricerca avanzata con criteri aggiuntivi.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em testa} & Puntatore alla lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & Puntatore alla lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dest\+\_\+fissa} & Destinazione fissata dalla ricerca precedente. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri dopo il filtro. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_a6beadc457b263e54db190efb1001f8d0}\index{Funzioni.h@{Funzioni.h}!Prenota\_Volo@{Prenota\_Volo}}
+\index{Prenota\_Volo@{Prenota\_Volo}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{Prenota\_Volo()}{Prenota\_Volo()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a6beadc457b263e54db190efb1001f8d0} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} Prenota\+\_\+\+Volo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{\mbox{[}$\,$\mbox{]}, }\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{testa\+\_\+persone}{, }\item[{unsigned int}]{trovati}{}\end{DoxyParamCaption})}
+
+
+
+Gestisce la prenotazione del volo selezionato da parte dellíutente. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Array di voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em testa\+\_\+persone} & Testa della lista passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em trovati} & Numero di voli filtrati disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri.
+\end{DoxyReturn}
+Gestisce la prenotazione del volo selezionato da parte dellíutente.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Array di voli filtrati disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em testa\+\_\+persone} & Lista attuale dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em trovati} & Numero di voli disponibili nel filtro. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_a26c233f65524be6c275876a104e8161e}\index{Funzioni.h@{Funzioni.h}!reinserisci\_posto\_ordinato@{reinserisci\_posto\_ordinato}}
+\index{reinserisci\_posto\_ordinato@{reinserisci\_posto\_ordinato}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{reinserisci\_posto\_ordinato()}{reinserisci\_posto\_ordinato()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a26c233f65524be6c275876a104e8161e} 
+void reinserisci\+\_\+posto\+\_\+ordinato (\begin{DoxyParamCaption}\item[{unsigned int}]{array}{\mbox{[}$\,$\mbox{]}, }\item[{unsigned int \texorpdfstring{$\ast$}{*}}]{n\+\_\+posti}{, }\item[{unsigned int}]{posto}{}\end{DoxyParamCaption})}
+
+
+
+Reinserisce un posto nell\textquotesingle{}array mantenendo l\textquotesingle{}ordine crescente. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em array} & Array dei posti disponibili. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em n\+\_\+posti} & Puntatore al numero di posti disponibili (verr‡ incrementato). \\
+\hline
+\mbox{\texttt{ in}}  & {\em posto} & Posto da reinserire.\\
+\hline
+\end{DoxyParams}
+Reinserisce un posto nell\textquotesingle{}array mantenendo l\textquotesingle{}ordine crescente.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em array} & Array contenente i posti. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em n\+\_\+posti} & Puntatore al numero attuale di posti (verr√† incrementato). \\
+\hline
+\mbox{\texttt{ in}}  & {\em posto} & Posto da reinserire. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_funzioni_8h_a65b89e39df7e6c80d2a6650abf7b62bf}\index{Funzioni.h@{Funzioni.h}!Ricerca@{Ricerca}}
+\index{Ricerca@{Ricerca}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{Ricerca()}{Ricerca()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a65b89e39df7e6c80d2a6650abf7b62bf} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} Ricerca (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{destinazione}{, }\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{testa}{, }\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{testa\+\_\+persone}{}\end{DoxyParamCaption})}
+
+
+
+Effettua la ricerca dei voli in base alla destinazione. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em destinazione} & Destinazione da ricercare. \\
+\hline
+\mbox{\texttt{ in}}  & {\em testa} & Testa della lista dei voli. \\
+\hline
+\mbox{\texttt{ in}}  & {\em testa\+\_\+persone} & Lista attuale dei passeggeri. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista passeggeri aggiornata.
+\end{DoxyReturn}
+Effettua la ricerca dei voli in base alla destinazione.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em destinazione} & Stringa della destinazione da cercare. \\
+\hline
+\mbox{\texttt{ in}}  & {\em testa} & Lista dei voli disponibili. \\
+\hline
+\mbox{\texttt{ in}}  & {\em testa\+\_\+persone} & Lista dei passeggeri. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dei passeggeri dopo eventuale prenotazione o filtro. 
+\end{DoxyReturn}
+\Hypertarget{_funzioni_8h_a3ad5701b13e68e49ce45bea258a7a264}\index{Funzioni.h@{Funzioni.h}!rimuovi\_Posto@{rimuovi\_Posto}}
+\index{rimuovi\_Posto@{rimuovi\_Posto}!Funzioni.h@{Funzioni.h}}
+\doxysubsubsection{\texorpdfstring{rimuovi\_Posto()}{rimuovi\_Posto()}}
+{\footnotesize\ttfamily \label{_funzioni_8h_a3ad5701b13e68e49ce45bea258a7a264} 
+void rimuovi\+\_\+\+Posto (\begin{DoxyParamCaption}\item[{unsigned int}]{array}{\mbox{[}$\,$\mbox{]}, }\item[{unsigned int \texorpdfstring{$\ast$}{*}}]{n\+\_\+posti}{, }\item[{unsigned int}]{scelta}{}\end{DoxyParamCaption})}
+
+
+
+Rimuove un posto selezionato dallíarray dei posti disponibili. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em array} & Array dei posti disponibili da modificare. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em n\+\_\+posti} & Puntatore al numero attuale dei posti (verr‡ decrementato). \\
+\hline
+\mbox{\texttt{ in}}  & {\em scelta} & Posto da rimuovere.\\
+\hline
+\end{DoxyParams}
+Rimuove un posto selezionato dallíarray dei posti disponibili.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em array} & Array contenente i posti disponibili. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em n\+\_\+posti} & Puntatore al numero dei posti disponibili (verr√† decrementato). \\
+\hline
+\mbox{\texttt{ in}}  & {\em scelta} & Numero del posto da rimuovere. \\
+\hline
+\end{DoxyParams}

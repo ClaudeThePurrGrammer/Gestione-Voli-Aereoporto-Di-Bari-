@@ -1,0 +1,9 @@
+==== Prenotazione ====
+Nome: clauidio
+Cognome: andriani
+Data nascita: 01/01/2001
+Codice volo (ID): 00000000001D18E0
+Numero di posto: 51
+Prezzo pagato: 141.16 EUR
+--------------------------
+

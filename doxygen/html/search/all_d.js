@@ -1,0 +1,7 @@
+var searchData=
+[
+  ['reinserisci_5fposto_5fordinato_0',['reinserisci_posto_ordinato',['../_funzioni_8c.html#a26c233f65524be6c275876a104e8161e',1,'reinserisci_posto_ordinato(unsigned int array[], unsigned int *n_posti, unsigned int posto):&#160;Funzioni.c'],['../_funzioni_8h.html#a26c233f65524be6c275876a104e8161e',1,'reinserisci_posto_ordinato(unsigned int array[], unsigned int *n_posti, unsigned int posto):&#160;Funzioni.c']]],
+  ['ricerca_1',['Ricerca',['../_funzioni_8c.html#a65b89e39df7e6c80d2a6650abf7b62bf',1,'Ricerca(const char *destinazione, voloptr testa, passptr testa_persone):&#160;Funzioni.c'],['../_funzioni_8h.html#a65b89e39df7e6c80d2a6650abf7b62bf',1,'Ricerca(const char *destinazione, voloptr testa, passptr testa_persone):&#160;Funzioni.c']]],
+  ['rimuovi_5fnewline_2',['rimuovi_newline',['../_input-_output_8c.html#ad6a039cdf3bca8f15950949047ee94b0',1,'rimuovi_newline(char *str):&#160;Input-Output.c'],['../_input-_output_8h.html#a2a4d4f17194c62c2818ceec3588718c0',1,'rimuovi_newline(char *):&#160;Input-Output.c']]],
+  ['rimuovi_5fposto_3',['rimuovi_Posto',['../_funzioni_8c.html#a3ad5701b13e68e49ce45bea258a7a264',1,'rimuovi_Posto(unsigned int array[], unsigned int *n_posti, unsigned int scelta):&#160;Funzioni.c'],['../_funzioni_8h.html#a3ad5701b13e68e49ce45bea258a7a264',1,'rimuovi_Posto(unsigned int array[], unsigned int *n_posti, unsigned int scelta):&#160;Funzioni.c']]]
+];

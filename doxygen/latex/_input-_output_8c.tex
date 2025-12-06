@@ -1,0 +1,355 @@
+\doxysection{C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\+Input-\/\+Output.c File Reference}
+\hypertarget{_input-_output_8c}{}\label{_input-_output_8c}\index{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/Input-\/Output.c@{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/Input-\/Output.c}}
+
+
+Funzioni per interfaccia utente, visualizzazione e feedback.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}Dati.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_input-_output_8c_a8a158bfd9991a96ab7b31e0a7a41a3c8}\label{_input-_output_8c_a8a158bfd9991a96ab7b31e0a7a41a3c8} 
+\#define {\bfseries POSTI\+\_\+\+PER\+\_\+\+FILA}~6
+\item 
+\Hypertarget{_input-_output_8c_acd54e9b4d24bd6ee9734fdbda3c84b61}\label{_input-_output_8c_acd54e9b4d24bd6ee9734fdbda3c84b61} 
+\#define {\bfseries MAX\+\_\+\+POSTI}~54
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{_input-_output_8c_a2ff4536a9ed9be3c85abc93e30b6eb1e}{stampa\+\_\+banner\+\_\+benvenuto}} ()
+\begin{DoxyCompactList}\small\item\em Visualizza un banner di benvenuto colorato all\textquotesingle{}avvio del programma. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_af19db39fb5a1043df53d111553f1d1d3}{stampa\+\_\+menu\+\_\+principale}} ()
+\begin{DoxyCompactList}\small\item\em Mostra il menu principale con le opzioni disponibili. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_input-_output_8c_a96509fe8202b6376fa11333a50d5eee2}{scelta\+\_\+destinazione}} ()
+\begin{DoxyCompactList}\small\item\em Gestisce l\textquotesingle{}inserimento della destinazione da parte dell\textquotesingle{}utente e ne verifica la validità. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_a7ea7b187daa15213d25325e95f032229}{stampa\+\_\+menu\+\_\+destinazioni}} ()
+\begin{DoxyCompactList}\small\item\em Mostra il menu di selezione delle destinazioni disponibili. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_a569ba2b1701b459754653701d8a49998}{clear\+\_\+input\+\_\+buffer}} ()
+\begin{DoxyCompactList}\small\item\em Pulisce il buffer dell\textquotesingle{}input standard per evitare letture sporche. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_a430562fd5d83996886377c50f56c41d7}{pulisci\+\_\+schermo}} ()
+\begin{DoxyCompactList}\small\item\em Esegue una pausa visiva e pulisce il terminale. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_ab48f81469071dd22aa5c67b366a37378}{stampa\+Volo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Pulisce solo la riga corrente del terminale senza toccare quelle precedenti. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_abcee74dfb303eebbc4ffc29bbdafe5b6}{invalid\+\_\+\+Input}} ()
+\begin{DoxyCompactList}\small\item\em Informa l\textquotesingle{}utente che l\textquotesingle{}input fornito non è valido. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_ab10a612d1ef66317b3ba006c63918232}{stampa\+\_\+filtri\+\_\+ricerca}} ()
+\begin{DoxyCompactList}\small\item\em Mostra le opzioni di filtro disponibili per la ricerca avanzata di voli. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_input-_output_8c_ad2622055b2d65772f1eb93b6ef5a9fe0}{scelta\+\_\+\+Assegna\+\_\+\+Posto}} ()
+\begin{DoxyCompactList}\small\item\em Chiede all\textquotesingle{}utente come vuole che il posto venga assegnato. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \mbox{\hyperlink{_input-_output_8c_ac841af7a113085dc2e07962281d50555}{scegli\+\_\+\+Volo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v\mbox{[}$\,$\mbox{]}, unsigned int trovati)
+\begin{DoxyCompactList}\small\item\em Permette all\textquotesingle{}utente di selezionare un volo tra quelli disponibili. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_a3380e1631750a6d09398a744c61defb4}{stampa\+\_\+\+Posti\+\_\+\+Disponibili}} (unsigned int array\mbox{[}$\,$\mbox{]}, unsigned int n\+\_\+posti)
+\begin{DoxyCompactList}\small\item\em Stampa la mappa dei posti disponibili in un volo. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_input-_output_8c_a2c2da9be4104cd89bc63c66957d78c31}{Inserisci\+\_\+\+Bagaglio}} ()
+\begin{DoxyCompactList}\small\item\em Chiede all\textquotesingle{}utente se ha bagagli da aggiungere e quale tipo. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_input-_output_8c_a73cc0e4b3df39c9a82e7aee3c14451e0}{stampa\+\_\+\+Prenotazioni}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} testa)
+\begin{DoxyCompactList}\small\item\em Mostra tutte le prenotazioni effettuate. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_input-_output_8c_ad6a039cdf3bca8f15950949047ee94b0}{rimuovi\+\_\+newline}} (char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Rimuove il carattere newline da una stringa acquisita con {\ttfamily fgets}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Funzioni per interfaccia utente, visualizzazione e feedback. 
+
+Include\+:
+\begin{DoxyItemize}
+\item Stampa grafica e menù interattivi
+\item Selezione destinazioni e voli
+\item Mappe visuali dei posti disponibili
+\item Gestione dell’assegnazione manuale o automatica dei posti
+\item Interazione con bagaglio e validazioni di scelta
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Aumenta l’usabilità e la chiarezza del programma per l’utente. 
+\end{DoxyNote}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_input-_output_8c_a569ba2b1701b459754653701d8a49998}\index{Input-\/Output.c@{Input-\/Output.c}!clear\_input\_buffer@{clear\_input\_buffer}}
+\index{clear\_input\_buffer@{clear\_input\_buffer}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{clear\_input\_buffer()}{clear\_input\_buffer()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_a569ba2b1701b459754653701d8a49998} 
+void clear\+\_\+input\+\_\+buffer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Pulisce il buffer dell\textquotesingle{}input standard per evitare letture sporche. 
+
+Pulisce il buffer dell\textquotesingle{}input standard per evitare letture indesiderate.
+
+\begin{DoxyPostcond}{Postcondition}
+Eventuali caratteri residui nella stdin vengono scartati. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_a2c2da9be4104cd89bc63c66957d78c31}\index{Input-\/Output.c@{Input-\/Output.c}!Inserisci\_Bagaglio@{Inserisci\_Bagaglio}}
+\index{Inserisci\_Bagaglio@{Inserisci\_Bagaglio}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{Inserisci\_Bagaglio()}{Inserisci\_Bagaglio()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_a2c2da9be4104cd89bc63c66957d78c31} 
+unsigned int Inserisci\+\_\+\+Bagaglio (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Chiede all\textquotesingle{}utente se ha bagagli da aggiungere e quale tipo. 
+
+Chiede all\textquotesingle{}utente se vuole aggiungere bagagli e quale tipo.
+
+\begin{DoxyReturn}{Returns}
+Codice della scelta effettuata\+: 0, 1 o 2. 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+La scelta viene validata. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_abcee74dfb303eebbc4ffc29bbdafe5b6}\index{Input-\/Output.c@{Input-\/Output.c}!invalid\_Input@{invalid\_Input}}
+\index{invalid\_Input@{invalid\_Input}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{invalid\_Input()}{invalid\_Input()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_abcee74dfb303eebbc4ffc29bbdafe5b6} 
+void invalid\+\_\+\+Input (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Informa l\textquotesingle{}utente che l\textquotesingle{}input fornito non è valido. 
+
+Visualizza un messaggio generico per input non valido.
+
+\begin{DoxyPostcond}{Postcondition}
+Viene stampato un messaggio di errore generico. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_a430562fd5d83996886377c50f56c41d7}\index{Input-\/Output.c@{Input-\/Output.c}!pulisci\_schermo@{pulisci\_schermo}}
+\index{pulisci\_schermo@{pulisci\_schermo}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{pulisci\_schermo()}{pulisci\_schermo()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_a430562fd5d83996886377c50f56c41d7} 
+void pulisci\+\_\+schermo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Esegue una pausa visiva e pulisce il terminale. 
+
+Esegue una pausa visiva e pulisce il contenuto del terminale.
+
+\begin{DoxyPostcond}{Postcondition}
+Il contenuto della console viene rimosso. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_ad6a039cdf3bca8f15950949047ee94b0}\index{Input-\/Output.c@{Input-\/Output.c}!rimuovi\_newline@{rimuovi\_newline}}
+\index{rimuovi\_newline@{rimuovi\_newline}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{rimuovi\_newline()}{rimuovi\_newline()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_ad6a039cdf3bca8f15950949047ee94b0} 
+void rimuovi\+\_\+newline (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{str}{}\end{DoxyParamCaption})}
+
+
+
+Rimuove il carattere newline da una stringa acquisita con {\ttfamily fgets}. 
+
+Rimuove il carattere newline da una stringa acquisita con fgets.
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Puntatore alla stringa da modificare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPostcond}{Postcondition}
+Il terminatore \textquotesingle{}~\newline
+\textquotesingle{} viene sostituito con \textquotesingle{}\textbackslash{}0\textquotesingle{}, se presente. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_ac841af7a113085dc2e07962281d50555}\index{Input-\/Output.c@{Input-\/Output.c}!scegli\_Volo@{scegli\_Volo}}
+\index{scegli\_Volo@{scegli\_Volo}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{scegli\_Volo()}{scegli\_Volo()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_ac841af7a113085dc2e07962281d50555} 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} scegli\+\_\+\+Volo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{\mbox{[}$\,$\mbox{]}, }\item[{unsigned int}]{trovati}{}\end{DoxyParamCaption})}
+
+
+
+Permette all\textquotesingle{}utente di selezionare un volo tra quelli disponibili. 
+
+Consente all\textquotesingle{}utente di scegliere il volo da una lista disponibile.
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & Array di voli filtrati. \\
+\hline
+{\em trovati} & Numero di voli disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Il volo selezionato. 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+La selezione viene validata ricorsivamente se errata. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_ad2622055b2d65772f1eb93b6ef5a9fe0}\index{Input-\/Output.c@{Input-\/Output.c}!scelta\_Assegna\_Posto@{scelta\_Assegna\_Posto}}
+\index{scelta\_Assegna\_Posto@{scelta\_Assegna\_Posto}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{scelta\_Assegna\_Posto()}{scelta\_Assegna\_Posto()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_ad2622055b2d65772f1eb93b6ef5a9fe0} 
+unsigned int scelta\+\_\+\+Assegna\+\_\+\+Posto (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Chiede all\textquotesingle{}utente come vuole che il posto venga assegnato. 
+
+Chiede all\textquotesingle{}utente la modalità di assegnazione del posto.
+
+\begin{DoxyReturn}{Returns}
+1 se manuale, 2 se automatico. 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+La scelta viene validata prima di essere restituita. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_a96509fe8202b6376fa11333a50d5eee2}\index{Input-\/Output.c@{Input-\/Output.c}!scelta\_destinazione@{scelta\_destinazione}}
+\index{scelta\_destinazione@{scelta\_destinazione}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{scelta\_destinazione()}{scelta\_destinazione()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_a96509fe8202b6376fa11333a50d5eee2} 
+char \texorpdfstring{$\ast$}{*} scelta\+\_\+destinazione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gestisce l\textquotesingle{}inserimento della destinazione da parte dell\textquotesingle{}utente e ne verifica la validità. 
+
+\begin{DoxyReturn}{Returns}
+Una stringa contenente la destinazione valida in stampatello.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+L\textquotesingle{}utente deve inserire una destinazione tra quelle elencate. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Se l\textquotesingle{}inserimento è corretto, la stringa viene restituita in maiuscolo; in caso contrario, la funzione si richiama ricorsivamente.
+\end{DoxyPostcond}
+\begin{DoxyNote}{Note}
+La stringa viene allocata dinamicamente e deve essere liberata successivamente. 
+\end{DoxyNote}
+\Hypertarget{_input-_output_8c_a2ff4536a9ed9be3c85abc93e30b6eb1e}\index{Input-\/Output.c@{Input-\/Output.c}!stampa\_banner\_benvenuto@{stampa\_banner\_benvenuto}}
+\index{stampa\_banner\_benvenuto@{stampa\_banner\_benvenuto}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{stampa\_banner\_benvenuto()}{stampa\_banner\_benvenuto()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_a2ff4536a9ed9be3c85abc93e30b6eb1e} 
+void stampa\+\_\+banner\+\_\+benvenuto (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Visualizza un banner di benvenuto colorato all\textquotesingle{}avvio del programma. 
+
+Stampa il banner iniziale di benvenuto all\textquotesingle{}avvio del programma.
+
+\begin{DoxyPostcond}{Postcondition}
+Il banner viene stampato a schermo con formattazione ASCII. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_ab10a612d1ef66317b3ba006c63918232}\index{Input-\/Output.c@{Input-\/Output.c}!stampa\_filtri\_ricerca@{stampa\_filtri\_ricerca}}
+\index{stampa\_filtri\_ricerca@{stampa\_filtri\_ricerca}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{stampa\_filtri\_ricerca()}{stampa\_filtri\_ricerca()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_ab10a612d1ef66317b3ba006c63918232} 
+void stampa\+\_\+filtri\+\_\+ricerca (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mostra le opzioni di filtro disponibili per la ricerca avanzata di voli. 
+
+\begin{DoxyPostcond}{Postcondition}
+Le opzioni vengono mostrate a schermo in ordine numerico. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_a7ea7b187daa15213d25325e95f032229}\index{Input-\/Output.c@{Input-\/Output.c}!stampa\_menu\_destinazioni@{stampa\_menu\_destinazioni}}
+\index{stampa\_menu\_destinazioni@{stampa\_menu\_destinazioni}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{stampa\_menu\_destinazioni()}{stampa\_menu\_destinazioni()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_a7ea7b187daa15213d25325e95f032229} 
+void stampa\+\_\+menu\+\_\+destinazioni (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mostra il menu di selezione delle destinazioni disponibili. 
+
+Mostra le destinazioni disponibili per la selezione.
+
+\begin{DoxyPostcond}{Postcondition}
+Viene stampata una lista formattata delle città disponibili per la selezione. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_af19db39fb5a1043df53d111553f1d1d3}\index{Input-\/Output.c@{Input-\/Output.c}!stampa\_menu\_principale@{stampa\_menu\_principale}}
+\index{stampa\_menu\_principale@{stampa\_menu\_principale}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{stampa\_menu\_principale()}{stampa\_menu\_principale()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_af19db39fb5a1043df53d111553f1d1d3} 
+void stampa\+\_\+menu\+\_\+principale (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mostra il menu principale con le opzioni disponibili. 
+
+Visualizza il menu principale con le opzioni disponibili.
+
+\begin{DoxyPostcond}{Postcondition}
+Le voci del menu vengono stampate sulla console. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_a3380e1631750a6d09398a744c61defb4}\index{Input-\/Output.c@{Input-\/Output.c}!stampa\_Posti\_Disponibili@{stampa\_Posti\_Disponibili}}
+\index{stampa\_Posti\_Disponibili@{stampa\_Posti\_Disponibili}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{stampa\_Posti\_Disponibili()}{stampa\_Posti\_Disponibili()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_a3380e1631750a6d09398a744c61defb4} 
+void stampa\+\_\+\+Posti\+\_\+\+Disponibili (\begin{DoxyParamCaption}\item[{unsigned int}]{array}{\mbox{[}$\,$\mbox{]}, }\item[{unsigned int}]{n\+\_\+posti}{}\end{DoxyParamCaption})}
+
+
+
+Stampa la mappa dei posti disponibili in un volo. 
+
+Mostra visivamente i posti disponibili suddivisi per fila.
+
+
+\begin{DoxyParams}{Parameters}
+{\em array} & Array di posti liberi. \\
+\hline
+{\em n\+\_\+posti} & Numero totale di posti disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+L\textquotesingle{}array deve essere valido e {\ttfamily n\+\_\+posti \texorpdfstring{$>$}{>} 0}. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Mostra visualmente la disponibilità dei posti suddivisi per fila. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_a73cc0e4b3df39c9a82e7aee3c14451e0}\index{Input-\/Output.c@{Input-\/Output.c}!stampa\_Prenotazioni@{stampa\_Prenotazioni}}
+\index{stampa\_Prenotazioni@{stampa\_Prenotazioni}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{stampa\_Prenotazioni()}{stampa\_Prenotazioni()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_a73cc0e4b3df39c9a82e7aee3c14451e0} 
+unsigned int stampa\+\_\+\+Prenotazioni (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{testa}{}\end{DoxyParamCaption})}
+
+
+
+Mostra tutte le prenotazioni effettuate. 
+
+Visualizza tutte le prenotazioni effettuate.
+
+
+\begin{DoxyParams}{Parameters}
+{\em testa} & Puntatore alla lista dei passeggeri. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Numero totale di prenotazioni stampate. 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+Ogni prenotazione è visualizzata con i relativi dettagli. 
+\end{DoxyPostcond}
+\Hypertarget{_input-_output_8c_ab48f81469071dd22aa5c67b366a37378}\index{Input-\/Output.c@{Input-\/Output.c}!stampaVolo@{stampaVolo}}
+\index{stampaVolo@{stampaVolo}!Input-\/Output.c@{Input-\/Output.c}}
+\doxysubsubsection{\texorpdfstring{stampaVolo()}{stampaVolo()}}
+{\footnotesize\ttfamily \label{_input-_output_8c_ab48f81469071dd22aa5c67b366a37378} 
+void stampa\+Volo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Pulisce solo la riga corrente del terminale senza toccare quelle precedenti. 
+
+Stampa tutte le informazioni dettagliate di un volo.
+
+Utilizza sequenze ANSI compatibili con sistemi Windows e Unix.
+
+Stampa le informazioni dettagliate di un volo.
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & Puntatore alla struttura del volo da stampare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+{\ttfamily v} deve essere un puntatore valido. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Le informazioni vengono mostrate con colori e formattazione. 
+\end{DoxyPostcond}

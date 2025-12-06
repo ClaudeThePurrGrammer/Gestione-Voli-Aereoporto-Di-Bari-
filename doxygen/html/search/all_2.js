@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['calcolo_5fbagaglio_5fa_5fmano_0',['calcolo_Bagaglio_A_Mano',['../_funzioni_8c.html#ac3cca6cfcd08ab7bc3c152e31bde946f',1,'calcolo_Bagaglio_A_Mano(float prezzo):&#160;Funzioni.c'],['../_funzioni_8h.html#ac3cca6cfcd08ab7bc3c152e31bde946f',1,'calcolo_Bagaglio_A_Mano(float prezzo):&#160;Funzioni.c']]],
+  ['calcolo_5fbagaglio_5fda_5fstiva_1',['calcolo_Bagaglio_Da_Stiva',['../_funzioni_8c.html#a381719db7874a17f1bc01bd43863dde0',1,'calcolo_Bagaglio_Da_Stiva(float prezzo):&#160;Funzioni.c'],['../_funzioni_8h.html#a381719db7874a17f1bc01bd43863dde0',1,'calcolo_Bagaglio_Da_Stiva(float prezzo):&#160;Funzioni.c']]],
+  ['cancellavolo_2',['cancellaVolo',['../_dati_8c.html#aeff54f8e2c6125e403e9b44efaef1fbc',1,'cancellaVolo(passptr *testa_persone):&#160;Dati.c'],['../_dati_8h.html#aeff54f8e2c6125e403e9b44efaef1fbc',1,'cancellaVolo(passptr *testa_persone):&#160;Dati.c']]],
+  ['categoria_3',['categoria',['../_funzioni_8h.html#a23907d6241b71c01de1e997504ad93b8',1,'Funzioni.h']]],
+  ['cerca_5fper_5fcompagnia_4',['cerca_Per_Compagnia',['../_funzioni_8c.html#a8121c0edd5287bacf816a50e921dd6d5',1,'cerca_Per_Compagnia(voloptr testa, passptr p, const char *target, const char *dest):&#160;Funzioni.c'],['../_funzioni_8h.html#a8121c0edd5287bacf816a50e921dd6d5',1,'cerca_Per_Compagnia(voloptr testa, passptr p, const char *target, const char *dest):&#160;Funzioni.c']]],
+  ['cerca_5fper_5fentrambe_5',['cerca_Per_Entrambe',['../_funzioni_8c.html#a7048d96d1a0658db65e4c954edec0cd9',1,'cerca_Per_Entrambe(voloptr testa, passptr p, float prezzo_max, const char *target, const char *dest):&#160;Funzioni.c'],['../_funzioni_8h.html#a7048d96d1a0658db65e4c954edec0cd9',1,'cerca_Per_Entrambe(voloptr testa, passptr p, float prezzo_max, const char *target, const char *dest):&#160;Funzioni.c']]],
+  ['cerca_5fper_5fprezzo_6',['cerca_Per_Prezzo',['../_funzioni_8c.html#a11c84871801d6ca7b5bef4836889bd56',1,'cerca_Per_Prezzo(voloptr testa, passptr p, float prezzo_max, const char *dest):&#160;Funzioni.c'],['../_funzioni_8h.html#a11c84871801d6ca7b5bef4836889bd56',1,'cerca_Per_Prezzo(voloptr testa, passptr p, float prezzo_max, const char *dest):&#160;Funzioni.c']]],
+  ['clear_5finput_5fbuffer_7',['clear_input_buffer',['../_input-_output_8c.html#a569ba2b1701b459754653701d8a49998',1,'clear_input_buffer():&#160;Input-Output.c'],['../_input-_output_8h.html#a569ba2b1701b459754653701d8a49998',1,'clear_input_buffer():&#160;Input-Output.c']]],
+  ['cognome_8',['cognome',['../struct_persona.html#adea8cbd63768d5edc43d29ee8fa52d66',1,'Persona']]],
+  ['comp_5flist_9',['comp_list',['../_dati_8h.html#a1b354b8f93a34e8399d0019048316c5c',1,'Dati.h']]],
+  ['compagnia_10',['compagnia',['../struct_volo.html#a9fa1ec0ddc7ab3193e4ed5011a95ac1d',1,'Volo']]],
+  ['confronta_5fdate_11',['confronta_Date',['../_dati_8c.html#a9360d47c10786ce1943e178d2ea41869',1,'confronta_Date(date d1, date d2):&#160;Dati.c'],['../_dati_8h.html#a9360d47c10786ce1943e178d2ea41869',1,'confronta_Date(date d1, date d2):&#160;Dati.c']]],
+  ['confronta_5forario_12',['confronta_orario',['../_dati_8c.html#aad78925d72c88707417f4fcc2cbe411d',1,'confronta_orario(tempo t1, tempo t2):&#160;Dati.c'],['../_dati_8h.html#aad78925d72c88707417f4fcc2cbe411d',1,'confronta_orario(tempo t1, tempo t2):&#160;Dati.c']]],
+  ['controlla_5fprenotazioni_13',['Controlla_Prenotazioni',['../_controlli_8c.html#a32ba80b8c212dc933218d19418bad195',1,'Controlla_Prenotazioni(passptr *testa_persone):&#160;Controlli.c'],['../_controlli_8h.html#a32ba80b8c212dc933218d19418bad195',1,'Controlla_Prenotazioni(passptr *testa_persone):&#160;Controlli.c']]],
+  ['controlli_2ec_14',['Controlli.c',['../_controlli_8c.html',1,'']]],
+  ['controlli_2eh_15',['Controlli.h',['../_controlli_8h.html',1,'']]],
+  ['controllo_5feta_16',['controllo_Eta',['../_controlli_8c.html#ad0cee67932e12db3305e5e6fb69d6e9d',1,'controllo_Eta(date nascita):&#160;Controlli.c'],['../_controlli_8h.html#ad0cee67932e12db3305e5e6fb69d6e9d',1,'controllo_Eta(date nascita):&#160;Controlli.c']]],
+  ['controllo_5fscelta_5fvolo_17',['controllo_Scelta_Volo',['../_controlli_8c.html#ab08b51f2458a9baef74683ec5374dd06',1,'controllo_Scelta_Volo(unsigned int trovati, unsigned int scelta):&#160;Controlli.c'],['../_controlli_8h.html#ab08b51f2458a9baef74683ec5374dd06',1,'controllo_Scelta_Volo(unsigned int trovati, unsigned int scelta):&#160;Controlli.c']]],
+  ['converte_5fstampatello_18',['converte_Stampatello',['../_controlli_8c.html#a3a06291f85eb2336e32c06f05a4c9318',1,'converte_Stampatello(char *str):&#160;Controlli.c'],['../_controlli_8h.html#a3a06291f85eb2336e32c06f05a4c9318',1,'converte_Stampatello(char *str):&#160;Controlli.c']]],
+  ['copia_5farray_19',['copia_array',['../_funzioni_8h.html#a8b4919f59f91ace899e43b01bc2d30da',1,'Funzioni.h']]],
+  ['crea_5fdata_20',['crea_Data',['../_dati_8c.html#a7239a1f60587094ec7bfdc442338c811',1,'crea_Data(int giorno, int mese, int anno):&#160;Dati.c'],['../_dati_8h.html#a7239a1f60587094ec7bfdc442338c811',1,'crea_Data(int giorno, int mese, int anno):&#160;Dati.c']]],
+  ['crea_5fnodo_5fpersona_21',['Crea_Nodo_Persona',['../_dati_8c.html#aa96837bfc5f39edb171c4513b485326d',1,'Dati.c']]],
+  ['crealista_5fvolo_22',['CreaLista_Volo',['../_dati_8c.html#ab3ca19a45c8fba56526e3b04ee6207ad',1,'Dati.c']]]
+];

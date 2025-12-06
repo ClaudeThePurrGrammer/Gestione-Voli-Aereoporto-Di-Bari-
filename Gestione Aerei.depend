@@ -1,0 +1,645 @@
+# depslib dependency file v1.0
+1746728036 source:c:\users\claud\desktop\gestione aerei\gestione aerei\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	<stddef.h>
+
+1746728879 c:\users\claud\desktop\gestione aerei\gestione aerei\funzioni.h
+
+1746729287 source:c:\users\claud\desktop\gestione aerei\gestione aerei\funzioni.c
+	<stdio.h>
+	<stdlib.h>
+
+1746743919 source:c:\users\claud\onedrive\gestione aerei\gestione aerei\funzioni.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1746728879 c:\users\claud\onedrive\gestione aerei\gestione aerei\funzioni.h
+
+1746744333 c:\users\claud\onedrive\gestione aerei\gestione aerei\dati.h
+
+1746730861 source:c:\users\claud\onedrive\gestione aerei\gestione aerei\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	<stddef.h>
+
+1746743919 source:c:\users\azzol\sync\funzioni.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1746728879 c:\users\azzol\sync\funzioni.h
+
+1746744441 c:\users\azzol\sync\dati.h
+
+1746730861 source:c:\users\azzol\sync\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	<stddef.h>
+
+1747686224 source:c:\users\claud\sync\gestione aerei\funzioni.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1746728879 c:\users\claud\sync\gestione aerei\funzioni.h
+
+1747409373 c:\users\claud\sync\gestione aerei\dati.h
+
+1747686535 source:c:\users\claud\sync\gestione aerei\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	<stddef.h>
+
+1747409367 source:c:\users\claud\sync\gestione aerei\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1747767210 source:c:\users\hp\sync\funzioni.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1746728879 c:\users\hp\sync\funzioni.h
+
+1748336082 c:\users\hp\sync\dati.h
+
+1748332495 source:c:\users\hp\sync\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	<stddef.h>
+
+1748333938 source:c:\users\hp\sync\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1750108368 source:c:\users\claud\desktop\gestione voli aereoporto di bari\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1748367052 c:\users\claud\desktop\gestione voli aereoporto di bari\funzioni.h
+
+1748370164 c:\users\claud\desktop\gestione voli aereoporto di bari\dati.h
+
+1748982911 source:c:\users\claud\desktop\gestione voli aereoporto di bari\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1748982912 source:c:\users\claud\desktop\gestione voli aereoporto di bari\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+
+1750411732 source:c:\users\hp\desktop\progetto\gestione voli aereoporto di bari\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1750412997 c:\users\hp\desktop\progetto\gestione voli aereoporto di bari\funzioni.h
+
+1750415733 c:\users\hp\desktop\progetto\gestione voli aereoporto di bari\dati.h
+
+1750413905 source:c:\users\hp\desktop\progetto\gestione voli aereoporto di bari\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1750410049 source:c:\users\hp\desktop\progetto\gestione voli aereoporto di bari\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+
+1750692814 source:c:\users\hp\downloads\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1750692814 c:\users\hp\downloads\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\funzioni.h
+
+1750696149 c:\users\hp\downloads\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\dati.h
+
+1750698213 source:c:\users\hp\downloads\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+
+1750698196 source:c:\users\hp\downloads\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1751021142 source:c:\users\hp\desktop\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1751021294 c:\users\hp\desktop\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\funzioni.h
+	"Dati.h"
+
+1751021293 c:\users\hp\desktop\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\dati.h
+
+1751020234 source:c:\users\hp\desktop\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1751021290 source:c:\users\hp\desktop\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1750928397 c:\users\hp\desktop\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\file.h
+
+1750930491 source:c:\users\hp\desktop\gestione voli aereoporto di bari-20250623t153255z-1-001\gestione voli aereoporto di bari\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1751028566 source:c:\users\caite\desktop\uni\gestione voli aereoporto di bari\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1751193460 c:\users\caite\desktop\uni\gestione voli aereoporto di bari\dati.h
+
+1751028566 source:c:\users\caite\desktop\uni\gestione voli aereoporto di bari\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1751202698 c:\users\caite\desktop\uni\gestione voli aereoporto di bari\funzioni.h
+	"Dati.h"
+
+1751028566 c:\users\caite\desktop\uni\gestione voli aereoporto di bari\file.h
+
+1751193413 source:c:\users\caite\desktop\uni\gestione voli aereoporto di bari\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1751203552 source:c:\users\caite\desktop\uni\gestione voli aereoporto di bari\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1752771623 source:c:\users\hp\desktop\gestione voli aereoporto di bari\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1752772745 c:\users\hp\desktop\gestione voli aereoporto di bari\file.h
+	"Dati.h"
+
+1752772694 c:\users\hp\desktop\gestione voli aereoporto di bari\funzioni.h
+	"Dati.h"
+
+1752772083 c:\users\hp\desktop\gestione voli aereoporto di bari\dati.h
+
+1752772332 source:c:\users\hp\desktop\gestione voli aereoporto di bari\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1752772694 source:c:\users\hp\desktop\gestione voli aereoporto di bari\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	<ctype.h>
+	"Funzioni.h"
+	"Dati.h"
+	"Input-Output.h"
+	"Controlli.h"
+
+1752773512 source:c:\users\hp\desktop\gestione voli aereoporto di bari\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1751721540 source:c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1751721540 c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari\dati.h
+
+1751728546 source:c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1751728204 c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari\funzioni.h
+	"Dati.h"
+
+1751721540 source:c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1751721540 c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari\file.h
+
+1751726417 source:c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1751712182 source:c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1751712151 c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari\dati.h
+
+1751712191 source:c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1751706962 c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari\funzioni.h
+	"Dati.h"
+
+1751703378 source:c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1751709400 c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari\file.h
+
+1751712812 source:c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1752764605 source:c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1752739634 c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\file.h
+
+1752761786 c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\funzioni.h
+	"Dati.h"
+
+1752764605 c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\dati.h
+
+1752744410 source:c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1752766614 source:c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	<ctype.h>
+	"Funzioni.h"
+	"Dati.h"
+	"Input-Output.h"
+	"Controlli.h"
+
+1752759180 source:c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1752674100 source:c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari (backup)\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1752507648 c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari (backup)\file.h
+
+1752568306 c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari (backup)\funzioni.h
+	"Dati.h"
+
+1752569035 c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari (backup)\dati.h
+
+1752523397 source:c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari (backup)\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1752672122 source:c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari (backup)\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	<ctype.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1752509828 source:c:\users\caite\desktop\uni\laboratorio\gestione voli aereoporto di bari (backup)\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1752137582 source:c:\users\caite\desktop\gestione voli aereoporto di bari (backup)\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1751899395 c:\users\caite\desktop\gestione voli aereoporto di bari (backup)\file.h
+
+1752068695 c:\users\caite\desktop\gestione voli aereoporto di bari (backup)\funzioni.h
+	"Dati.h"
+
+1751971676 c:\users\caite\desktop\gestione voli aereoporto di bari (backup)\dati.h
+
+1751902029 source:c:\users\caite\desktop\gestione voli aereoporto di bari (backup)\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1752139056 source:c:\users\caite\desktop\gestione voli aereoporto di bari (backup)\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	<ctype.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1751899564 source:c:\users\caite\desktop\gestione voli aereoporto di bari (backup)\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1752337630 source:c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari (backup)\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1752334094 c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari (backup)\file.h
+
+1752480143 c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari (backup)\funzioni.h
+	"Dati.h"
+
+1752337231 c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari (backup)\dati.h
+
+1752479913 source:c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari (backup)\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1752338059 source:c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari (backup)\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	<ctype.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1752334094 source:c:\users\azzol\onedrive\desktop\gestione voli aereoporto di bari (backup)\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1752512286 source:c:\users\claud\desktop\gestione voli aereoporto di bari (backup)\dati.c
+	<stdio.h>
+	<stdlib.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	<string.h>
+
+1752507648 c:\users\claud\desktop\gestione voli aereoporto di bari (backup)\file.h
+
+1752512070 c:\users\claud\desktop\gestione voli aereoporto di bari (backup)\funzioni.h
+	"Dati.h"
+
+1752523897 c:\users\claud\desktop\gestione voli aereoporto di bari (backup)\dati.h
+
+1752523397 source:c:\users\claud\desktop\gestione voli aereoporto di bari (backup)\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1752524285 source:c:\users\claud\desktop\gestione voli aereoporto di bari (backup)\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	<ctype.h>
+	"Funzioni.h"
+	"Dati.h"
+
+1752509828 source:c:\users\claud\desktop\gestione voli aereoporto di bari (backup)\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	<time.h>
+	<stddef.h>
+	"File.h"
+
+1752766206 source:c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\controlli.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"Dati.h"
+
+1752761898 c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\input-output.h
+	<stdio.h>
+	<stdlib.h>
+	"Dati.h"
+
+1752766197 c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\controlli.h
+	<stdio.h>
+	<stdlib.h>
+	"Dati.h"
+
+1752766614 source:c:\users\hp\desktop\gestione voli aereoporto di bari (backup)\input-output.c
+	<stdio.h>
+	<stdlib.h>
+	"Dati.h"
+
+1752773474 source:c:\users\hp\desktop\gestione voli aereoporto di bari\controlli.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"Dati.h"
+
+1752766614 source:c:\users\hp\desktop\gestione voli aereoporto di bari\input-output.c
+	<stdio.h>
+	<stdlib.h>
+	"Dati.h"
+
+1752761898 c:\users\hp\desktop\gestione voli aereoporto di bari\input-output.h
+	<stdio.h>
+	<stdlib.h>
+	"Dati.h"
+
+1752773497 c:\users\hp\desktop\gestione voli aereoporto di bari\controlli.h
+	<stdio.h>
+	<stdlib.h>
+	"Dati.h"
+
+1752933588 source:c:\users\hp\desktop\gestione voli aereoporto di bari finito\controlli.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"Dati.h"
+
+1752842404 c:\users\hp\desktop\gestione voli aereoporto di bari finito\dati.h
+
+1752845694 source:c:\users\hp\desktop\gestione voli aereoporto di bari finito\dati.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<time.h>
+	"File.h"
+	"Funzioni.h"
+	"Dati.h"
+	"Controlli.h"
+	"Input-Output.h"
+
+1752772745 c:\users\hp\desktop\gestione voli aereoporto di bari finito\file.h
+	"Dati.h"
+
+1752842440 c:\users\hp\desktop\gestione voli aereoporto di bari finito\funzioni.h
+	"Dati.h"
+
+1752842584 source:c:\users\hp\desktop\gestione voli aereoporto di bari finito\file.c
+	<stdlib.h>
+	<stdio.h>
+	"Dati.h"
+
+1752842453 source:c:\users\hp\desktop\gestione voli aereoporto di bari finito\funzioni.c
+	<stdio.h>
+	<time.h>
+	<stdlib.h>
+	<ctype.h>
+	<string.h>
+	"Funzioni.h"
+	"Dati.h"
+	"Input-Output.h"
+	"Controlli.h"
+	"File.h"
+
+1752933244 c:\users\hp\desktop\gestione voli aereoporto di bari finito\input-output.h
+	<stdio.h>
+	<stdlib.h>
+	"Dati.h"
+
+1752842482 c:\users\hp\desktop\gestione voli aereoporto di bari finito\controlli.h
+	<stdio.h>
+	<stdlib.h>
+	"Dati.h"
+
+1752830336 source:c:\users\hp\desktop\gestione voli aereoporto di bari finito\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Funzioni.h"
+	"Dati.h"
+	"File.h"
+	"Input-Output.h"
+	<time.h>
+	<stddef.h>
+
+1752933260 source:c:\users\hp\desktop\gestione voli aereoporto di bari finito\input-output.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"Dati.h"
+

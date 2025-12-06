@@ -1,0 +1,2797 @@
+main.c:
+#include <stdio.h>
+#include <stdlib.h>
+#include "Funzioni.h"
+#include "Dati.h"
+#include <time.h>
+#include <stddef.h>
+#include "File.h"
+/**
+ * @file MAIN.c
+ * @brief Sistema di gestione prenotazioni voli con assegnazione personalizzata.
+ *
+ * Il programma consente di simulare la prenotazione di voli aerei generando dinamicamente:
+ * - Lista di voli con compagnia, destinazione, data, orario, prezzo e posti disponibili
+ * - Registrazione dei passeggeri con nome, cognome, data di nascita e assegnazione del volo
+ * - Gestione del posto selezionato e calcolo di eventuali supplementi per il bagaglio
+ * - Ordinamento dei voli per data e gestione completa della memoria dinamica
+ * - Scrittura su file testuali per tracciare voli e prenotazioni effettuate
+ *
+ * Il programma è progettato in stile modulare, con ADT (tipi di dato astratto) e puntatori opachi,
+ * per mantenere un'architettura pulita, estensibile e compatibile con future aggiunte.
+ *
+ * @note Progetto sviluppato da:
+ * - Claudio Andriani
+ * - Vito Azzollini
+ * - Mattia Campi
+
+ */
+int main() {
+    /**
+     * @brief Pulisce il file delle prenotazioni precedenti (Persone.txt).
+     *
+     * Garantisce che il sistema parta da una situazione pulita.
+     */
+    pulisci_file_persone();
+
+    /**
+     * @brief Inizializza il generatore di numeri casuali.
+     *
+     * Necessario per creare date, orari, compagnie, e prezzi in modo randomico.
+     */
+    srand(time(NULL));
+
+    /**
+     * @brief Puntatore alla testa della lista dei voli disponibili.
+     */
+    voloptr testa = NULL;
+
+    /**
+     * @brief Puntatore alla testa della lista dei passeggeri registrati.
+     */
+    passptr testa_persone = NULL;
+
+    /**
+     * @brief Crea e popola la lista dei voli con dati casuali.
+     */
+    CreaLista_Volo(&testa);
+
+    /**
+     * @brief Salva i dati dei voli in formato testuale nel file Voli.txt.
+     */
+    Scrivi_Voli_File_Testo(testa);
+
+    /**
+     * @brief Ordina la lista dei voli secondo la data di partenza.
+     */
+    testa = Insertion_Sort_Data(testa);
+
+    /**
+     * @brief Pulisce lo schermo per dare un effetto visivo ordinato.
+     */
+    pulisci_schermo();
+
+    /**
+     * @brief Stampa il banner di benvenuto all’avvio del sistema.
+     */
+    stampa_banner_benvenuto();
+
+    /**
+     * @brief Avvia il menu principale e consente le interazioni con l’utente.
+     * @return Aggiorna la lista dei passeggeri a seconda delle operazioni scelte.
+     */
+    pulisci_schermo();
+    testa_persone = menu(testa, testa_persone);
+
+    /**
+     * @brief Termina correttamente il programma.
+     */
+    return 0;
+}
+
+____________________________
+funzioni.c:
+#include <stdio.h>
+#include<time.h>
+#include <stdlib.h>
+#include <ctype.h>
+#include "Funzioni.h"
+#include "Dati.h"
+#include "Input-Output.h"
+#include "Controlli.h"
+#define POSTI_PER_FILA 6
+#define MAX_POSTI 54
+
+
+
+/**
+ * @brief Mostra il menu principale e gestisce le operazioni selezionate dall’utente.
+ * @param[in] testa Puntatore alla lista dei voli disponibili.
+ * @param[in] testa_persone Puntatore alla lista dei passeggeri.
+ * @return Lista aggiornata dei passeggeri.
+ */
+passptr menu(voloptr testa, passptr testa_persone) {
+    unsigned int scelta = 0;
+
+    do {
+        stampa_menu_principale();
+        scelta = is_unsigned_int();
+
+        switch (scelta) {
+            case 1: {
+                printf("\n\033[32mRicerca volo per destinazione\033[0m\n");
+                char* valore = scelta_destinazione();              // input città
+                testa_persone = Ricerca(valore, testa, testa_persone); // esegue ricerca
+                free(valore);
+                break;
+            }
+
+            case 2: {
+                testa_persone = cancellaVolo(&testa_persone);                      // mostra biglietti
+                break;
+            }
+
+            case 3: {
+                Controlla_Prenotazioni(&testa_persone);
+                pulisci_schermo();
+                break;
+            }
+
+            case 4: {
+                puts("\n\033[33m[*] Chiusura programma...\033[0m\n");
+                break;
+            }
+
+            default: {
+                puts("\033[31mERROR: Scelta non valida.\033[0m");
+                pulisci_schermo();
+                return menu(testa, testa_persone); // restart
+            }
+        }
+    } while (scelta != 4);
+
+    return testa_persone; // restituisce la testa aggiornata
+}
+
+/**
+ * @brief Ricerca i voli in base alla destinazione inserita.
+ * @param[in] destinazione Stringa della destinazione da cercare.
+ * @param[in] testa Lista dei voli disponibili.
+ * @param[in] testa_persone Lista dei passeggeri.
+ * @return Lista aggiornata dei passeggeri dopo eventuale prenotazione o filtro.
+ */
+passptr Ricerca(const char* destinazione, voloptr testa, passptr testa_persone) {
+    unsigned int trovati = 0;
+    voloptr tmp = testa;
+    voloptr array_filtrati[Numero_Voli];
+
+    // === Scansione voli ===
+    while (tmp != NULL) {
+        if (strcmp(estrai_destinazione(tmp), destinazione) == 0) {
+            printf("\n\033[36m--- Volo %u ---\033[0m\n", trovati + 1);
+            stampaVolo(tmp);
+            array_filtrati[trovati] = tmp;
+            trovati++;
+        }
+        tmp = estrai_nodo_successivo(tmp);
+    }
+
+    // === Nessun volo trovato ===
+    if (trovati == 0) {
+        printf("\033[33mNessun volo per \"%s\"\033[0m\n", destinazione);
+        char* risp = malloc(10);
+        if (!risp) return testa_persone;
+
+        do {
+            printf("Vuoi cercare altro? (SI/NO): ");
+            risp = is_str(risp);
+            converte_Stampatello(risp);
+
+            if (strcmp(risp, "SI") == 0) {
+                free(risp);
+                char* nuova = scelta_destinazione();
+                testa_persone = Ricerca(nuova, testa, testa_persone);
+                free(nuova);
+                return testa_persone;
+            } else if (strcmp(risp, "NO") == 0) {
+                break;
+            } else {
+                invalid_Input();
+            }
+        } while (strcmp(risp, "NO") != 0);
+
+        free(risp);
+    }
+
+    // === Voli trovati ===
+    else {
+        printf("\nVuoi filtrare ulteriormente?\n");
+        char* risp = malloc(10);
+        if (!risp) return testa_persone;
+
+        do {
+            printf("(SI/NO): ");
+            risp = is_str(risp);
+            converte_Stampatello(risp);
+
+            if (strcmp(risp, "SI") == 0) {
+                free(risp);
+                testa_persone = menu_Sottoricerca(testa, testa_persone, destinazione);
+                return testa_persone;
+            } else if (strcmp(risp, "NO") == 0) {
+                testa_persone = Prenota_Volo(array_filtrati, testa_persone, trovati);
+                Scrivi_Voli_File_Testo(testa);
+                break;
+            } else {
+                invalid_Input();
+            }
+        } while (strcmp(risp, "NO") != 0);
+
+        free(risp);
+    }
+
+    return testa_persone;
+}
+
+/**
+ * @brief Ordina la lista dei voli per data e orario in modo crescente.
+ * @param[in] testa Lista dei voli non ordinata.
+ * @return Lista dei voli ordinata.
+ * @note Utilizza algoritmo Insertion Sort combinato con confronto tra date e orari.
+ */
+voloptr Insertion_Sort_Data(voloptr testa) {
+    voloptr ordinata = NULL;
+
+    while (testa != NULL) {
+        voloptr tmp = testa;
+        testa = estrai_nodo_successivo(testa);
+
+        if (ordinata == NULL) {
+            assegna_nodo_successivo(tmp, NULL);
+            ordinata = tmp;
+        } else {
+            voloptr cerca = ordinata;
+            voloptr precedente = NULL;
+
+            // Scorri ordinata finché la data è minore, o se uguale controlla anche orario
+            while (cerca != NULL &&
+                  (confronta_Date(estrai_data(tmp), estrai_data(cerca)) > 0 ||
+                   (confronta_Date(estrai_data(tmp), estrai_data(cerca)) == 0 &&
+                    confronta_orario(estrai_orario(tmp), estrai_orario(cerca)) > 0))) {
+                precedente = cerca;
+                cerca = estrai_nodo_successivo(cerca);
+            }
+
+            if (precedente == NULL) {
+                assegna_nodo_successivo(tmp, ordinata);
+                ordinata = tmp;
+            } else {
+                assegna_nodo_successivo(tmp, estrai_nodo_successivo(precedente));
+                assegna_nodo_successivo(precedente, tmp);
+            }
+        }
+    }
+
+    return ordinata;
+}
+
+
+/**
+ * @brief Mostra il menu secondario per applicare filtri alla ricerca di voli.
+ * @param[in] testa Puntatore alla lista dei voli disponibili.
+ * @param[in] p Puntatore alla lista dei passeggeri.
+ * @param[in] dest_fissa Destinazione fissata dalla ricerca precedente.
+ * @return Lista aggiornata dei passeggeri dopo il filtro.
+ */
+passptr menu_Sottoricerca(voloptr testa, passptr p, const char* dest_fissa) {
+    int risposta;
+    char* scelta_Comp = malloc(name_size * sizeof(char));
+    if (!scelta_Comp) {
+        puts("\033[31mErrore allocazione memoria per scelta compagnia.\033[0m");
+    }
+
+    float prezzo;
+
+    stampa_filtri_ricerca();
+    risposta = is_int();
+
+    switch (risposta) {
+        case 1:
+            printf("\n\033[37mInserisci compagnia:\033[0m ");
+            scelta_Comp = is_str(scelta_Comp);
+            converte_Stampatello(scelta_Comp);
+            p = cerca_Per_Compagnia(testa, p, scelta_Comp, dest_fissa);
+            break;
+
+        case 2:
+            printf("\n\033[37mInserisci prezzo massimo:\033[0m ");
+            prezzo = is_float();
+            p = cerca_Per_Prezzo(testa, p, prezzo, dest_fissa);
+            break;
+
+        case 3:
+            printf("\n\033[37mInserisci compagnia:\033[0m ");
+            scelta_Comp = is_str(scelta_Comp);
+            converte_Stampatello(scelta_Comp);
+            printf("\033[37mInserisci prezzo massimo:\033[0m ");
+            prezzo = is_float();
+            p = cerca_Per_Entrambe(testa, p, prezzo, scelta_Comp, dest_fissa);
+            break;
+
+        default:
+            puts("\033[31mScelta non valida.\033[0m");
+            return menu_Sottoricerca(testa, p, dest_fissa);
+    }
+
+    return p;
+}
+
+/**
+ * @brief Filtra la lista dei voli per compagnia e destinazione.
+ * @param[in] testa Lista dei voli disponibili.
+ * @param[in] p Lista dei passeggeri.
+ * @param[in] target Nome della compagnia da cercare.
+ * @param[in] dest Destinazione da mantenere fissa.
+ * @return Lista aggiornata dei passeggeri dopo prenotazione.
+ */
+passptr cerca_Per_Compagnia(voloptr testa, passptr p, const char* target, const char* dest) {
+    int trovati = 0;
+    voloptr tmp = testa;
+    voloptr array_filtrati[Numero_Voli];
+
+    while (tmp != NULL) {
+        if (strcmp(estrai_compagnia(tmp), target) == 0 &&
+            strcmp(estrai_destinazione(tmp), dest) == 0) {
+            printf("\n\033[36m--- Volo %u ---\033[0m\n", trovati + 1);
+            stampaVolo(tmp);
+            array_filtrati[trovati] = tmp;
+            trovati++;
+        }
+        tmp = estrai_nodo_successivo(tmp);
+    }
+
+    if (trovati == 0) {
+        printf("\033[37mNessun volo trovato per la compagnia \"%s\"\033[0m\n", target);
+    } else {
+        p = Prenota_Volo(array_filtrati, p, trovati);
+        Scrivi_Voli_File_Testo(testa);
+    }
+
+    return p;
+}
+
+/**
+ * @brief Filtra la lista dei voli per prezzo massimo e destinazione.
+ * @param[in] testa Lista dei voli disponibili.
+ * @param[in] p Lista dei passeggeri.
+ * @param[in] prezzo_max Prezzo massimo accettabile.
+ * @param[in] dest Destinazione fissa.
+ * @return Lista aggiornata dei passeggeri.
+ */
+passptr cerca_Per_Prezzo(voloptr testa, passptr p, float prezzo_max, const char* dest) {
+    int trovati = 0;
+    voloptr tmp = testa;
+    voloptr array_filtrati[Numero_Voli];
+
+    while (tmp != NULL) {
+        if (estrai_prezzo(tmp) <= prezzo_max &&
+            strcmp(estrai_destinazione(tmp), dest) == 0) {
+            printf("\n\033[36m--- Volo %u ---\033[0m\n", trovati + 1);
+            stampaVolo(tmp);
+            array_filtrati[trovati] = tmp;
+            trovati++;
+        }
+        tmp = estrai_nodo_successivo(tmp);
+    }
+
+    if (trovati == 0) {
+        printf("\033[37mNessun volo entro %.2f EUR.\033[0m\n", prezzo_max);
+    } else {
+        p = Prenota_Volo(array_filtrati, p, trovati);
+        Scrivi_Voli_File_Testo(testa);
+    }
+
+    return p;
+}
+
+/**
+ * @brief Filtra i voli che rispettano compagnia, prezzo massimo e destinazione.
+ * @param[in] testa Lista dei voli disponibili.
+ * @param[in] p Lista dei passeggeri.
+ * @param[in] prezzo_max Prezzo massimo accettabile.
+ * @param[in] target Nome della compagnia.
+ * @param[in] dest Destinazione fissa.
+ * @return Lista aggiornata dei passeggeri.
+ */
+passptr cerca_Per_Entrambe(voloptr testa, passptr p, float prezzo_max, const char* target, const char* dest) {
+    int trovati = 0;
+    voloptr tmp = testa;
+    voloptr array_filtrati[Numero_Voli];
+
+    while (tmp != NULL) {
+        if (estrai_prezzo(tmp) <= prezzo_max &&
+            strcmp(estrai_compagnia(tmp), target) == 0 &&
+            strcmp(estrai_destinazione(tmp), dest) == 0) {
+            printf("\n\033[36m--- Volo %u ---\033[0m\n", trovati + 1);
+            stampaVolo(tmp);
+            array_filtrati[trovati] = tmp;
+            trovati++;
+        }
+        tmp = estrai_nodo_successivo(tmp);
+    }
+
+    if (trovati == 0) {
+        printf("\033[37mNessun volo per compagnia \"%s\" entro %.2f EUR.\033[0m\n", target, prezzo_max);
+    } else {
+        p = Prenota_Volo(array_filtrati, p, trovati);
+        Scrivi_Voli_File_Testo(testa);
+    }
+
+    return p;
+}
+
+
+/**
+ * @brief Genera in modo casuale un array di posti disponibili unici.
+ * @param[in] posti_Per_Volo Numero di posti da generare (1–54).
+ * @return Puntatore all'array allocato contenente i numeri dei posti.
+ * @note Evita duplicati e rispetta il limite massimo di 54 posti.
+ */
+unsigned int* genera_Posti_Liberi(unsigned int posti_Per_Volo) {
+    if (posti_Per_Volo == 0 || posti_Per_Volo > 54) {
+        printf("Numero di posti non valido.\n");
+        return NULL;
+    }
+
+    unsigned int* array_Posti_Liberi = malloc(posti_Per_Volo * sizeof(unsigned int));
+    if (array_Posti_Liberi == NULL) {
+        perror("Errore allocazione memoria");
+        return NULL;
+    }
+
+    int i = 0;
+    while (i < posti_Per_Volo) {
+        unsigned int posto = (rand() % 54) + 1;
+
+        if (!gia_Presente(array_Posti_Liberi, i, posto)) {
+            array_Posti_Liberi[i++] = posto;
+        }
+    }
+
+    return array_Posti_Liberi;
+}
+
+/**
+ * @brief Consente all'utente di scegliere manualmente un posto disponibile.
+ * @param[in] array Array contenente i posti disponibili.
+ * @param[in] posti_Per_Volo Numero di posti disponibili.
+ * @return Il numero di posto selezionato manualmente.
+ */
+unsigned int assegna_Posto_Manuale(unsigned int array[], unsigned int posti_Per_Volo) {
+    int valido = 0;
+    unsigned int scelta = 0;
+
+    while (valido != 1) {
+        stampa_Posti_Disponibili(array , posti_Per_Volo) ;
+        printf("Scegli posto:\n");
+
+        scelta = is_unsigned_int();
+
+        for (int i = 0; i < posti_Per_Volo; i++) {
+            if (scelta == array[i]) {
+                valido = 1;
+                break;
+            }
+        }
+
+        if (valido == 0)
+            printf("\033[31mPosto non disponibile. Riprova.\033[0m\n\n");
+    }
+
+    printf("Posto %u assegnato.\n", scelta);
+    return scelta;
+}
+
+/**
+ * @brief Assegna automaticamente un posto disponibile scelto casualmente.
+ * @param[in] array Array contenente i posti disponibili.
+ * @param[in] posti_Per_Volo Numero dei posti totali disponibili.
+ * @return Numero del posto assegnato automaticamente.
+ * @note Ricorre finché non seleziona un posto valido.
+ */
+unsigned int assegna_Posto_Automatico(unsigned int array[], unsigned int posti_Per_Volo) {
+    unsigned int scelta = (rand() % 54) + 1;
+    for (int i = 0; i < posti_Per_Volo; i++) {
+        if (scelta == array[i])
+            return scelta;
+    }
+    return assegna_Posto_Automatico(array , posti_Per_Volo);
+}
+
+/**
+ * @brief Rimuove un posto selezionato dall'array, aggiornando il conteggio totale.
+ * @param[in,out] array Array contenente i posti disponibili.
+ * @param[in,out] n_posti Puntatore al numero dei posti disponibili (verrà decrementato).
+ * @param[in] scelta Numero del posto da rimuovere.
+ */
+void rimuovi_Posto(unsigned int array[], unsigned int* n_posti, unsigned int scelta) {
+    if (array == NULL || *n_posti == 0) {
+        puts("\033[31mImpossibile rimuovere il posto. Array vuoto.\033[0m");
+        return;
+    }
+
+    int index = -1;
+    for (unsigned int i = 0; i < *n_posti; i++) {
+        if (array[i] == scelta) {
+            index = i;
+            break;
+        }
+    }
+
+    if (index == -1) {
+        printf("\033[31mPosto %u non trovato.\033[0m\n", scelta);
+        return;
+    }
+
+    for (unsigned int i = index; i < *n_posti - 1; i++) {
+        array[i] = array[i + 1];
+    }
+
+    (*n_posti)--;
+
+    printf("\033[36mPosto %u rimosso con successo.\033[0m\n", scelta);
+}
+
+/**
+ * @brief Gestisce la prenotazione di passeggeri su uno dei voli filtrati.
+ * @param[in] v Array di voli filtrati disponibili.
+ * @param[in] testa_persone Lista attuale dei passeggeri.
+ * @param[in] trovati Numero di voli disponibili nel filtro.
+ * @return Lista aggiornata dei passeggeri.
+ */
+passptr Prenota_Volo(voloptr v[], passptr testa_persone, unsigned int trovati) {
+    printf("\n\033[36mVuoi prenotare un volo?\033[0m ");
+    voloptr volo_scelto = NULL;
+    char* risp = malloc(10);
+    if (!risp) return testa_persone;
+
+    do {
+        printf("(SI/NO): ");
+        risp = is_str(risp);
+        converte_Stampatello(risp);
+
+        if (strcmp(risp, "SI") == 0) {
+            free(risp);
+            volo_scelto = scegli_Volo(v, trovati);
+
+            char* risposta = malloc(10);
+            if (!risposta) return testa_persone;
+
+            int num_passeggeri = 0;
+            do {
+                printf("\nQuanti passeggeri vuoi prenotare? ");
+                num_passeggeri = is_int();
+
+                if (num_passeggeri <= 0) {
+                    puts("\033[31mDevi inserire almeno un passeggero.\033[0m");
+                    continue;
+                }
+
+                if (num_passeggeri > (int)estrai_posti(volo_scelto)) {
+                    do {
+                        printf("I posti rimasti sono %u. Vuoi prenotare comunque? (SI/NO): ",
+                               estrai_posti(volo_scelto));
+                        risposta = is_str(risposta);
+                        converte_Stampatello(risposta);
+
+                        if (strcmp(risposta, "SI") == 0) {
+                            num_passeggeri = estrai_posti(volo_scelto);
+                            break;
+                        } else if (strcmp(risposta, "NO") == 0) {
+                            printf("\n\033[33mPrenotazione annullata.\033[0m\n");
+                            free(risposta);
+                            return testa_persone;
+                        } else {
+                            puts("\033[31mInput non valido. Inserisci SI o NO.\033[0m");
+                        }
+                    } while (1);
+                }
+
+            } while (num_passeggeri <= 0);
+
+            free(risposta);
+
+            for (unsigned int i = 0; i < num_passeggeri; i++) {
+                printf("\n--- Inserimento passeggero %u ---\n", i + 1);
+                Crea_Nodo_Persona(&testa_persone, volo_scelto);
+            }
+
+            Scrivi_Persone_File_Testo(testa_persone, volo_scelto);
+            return testa_persone;
+        }
+
+        else if (strcmp(risp, "NO") == 0) {
+            free(risp);
+            return testa_persone;
+        }
+
+        else {
+            puts("\033[31mInput non valido. Inserisci SI o NO.\033[0m");
+        }
+
+    } while (strcmp(risp, "NO") != 0);
+
+    free(risp);
+    return testa_persone;
+}
+
+
+/**
+ * @brief Calcola il sovrapprezzo per il bagaglio a mano.
+ * @param[in] prezzo Prezzo base del biglietto.
+ * @return Incremento sul prezzo del biglietto (10%).
+ */
+float calcolo_Bagaglio_A_Mano(float prezzo) {
+    return 0.10 * prezzo;
+}
+
+/**
+ * @brief Calcola il sovrapprezzo del bagaglio da stiva in base al peso.
+ * @param[in] prezzo Prezzo base del biglietto.
+ * @return Sovrapprezzo applicato in base al peso, oppure 0 se rifiutato.
+ * @note Peso < 10kg → +12%; Peso ≥ 10kg → +18%; Peso > 23kg → conferma da utente.
+ */
+float calcolo_Bagaglio_Da_Stiva(float prezzo) {
+    char* risp = malloc(10);
+    if (!risp) {
+        perror("Errore allocazione memoria");
+        return 0;
+    }
+
+    float peso;
+
+    do {
+        printf("\n\033[37mInserisci peso del bagaglio:\033[0m ");
+        peso = is_float();
+
+        if (peso <= 0) {
+            puts("\033[31mPeso non valido. Riprova.\033[0m");
+        }
+
+        else if (peso > 23.00) {
+            puts("\033[31mPeso troppo alto. Vuoi reinserire? (SI/NO)\033[0m");
+
+            do {
+                risp = is_str(risp);
+                converte_Stampatello(risp);
+
+                if (!is_alpha_string(risp)) {
+                    invalid_Input();
+                    continue;
+                }
+
+                if (strcmp(risp, "NO") == 0) {
+                    printf("\033[33mNessun incremento di prezzo.\033[0m\n");
+                    free(risp);
+                    return 0;
+                } else if (strcmp(risp, "SI") == 0)
+                    break;
+                else
+                    invalid_Input();
+
+            } while (1);
+        }
+
+        else if (peso < 10.00) {
+            free(risp);
+            return 0.12 * prezzo;
+        }
+
+        else {
+            free(risp);
+            return 0.18 * prezzo;
+        }
+
+    } while ((peso <= 0 || peso > 23.00));
+
+    free(risp);
+    return 0;
+}
+
+/**
+ * @brief Reinserisce un posto rimosso nell’array dei posti disponibili, mantenendo ordinamento.
+ * @param[in,out] array Array contenente i posti.
+ * @param[in,out] n_posti Puntatore al numero attuale di posti (verrà incrementato).
+ * @param[in] posto Posto da reinserire.
+ */
+void reinserisci_posto_ordinato(unsigned int array[], unsigned int* n_posti, unsigned int posto) {
+    int i = 0;
+
+    // Trova posizione di inserimento
+    while (i < *n_posti && array[i] < posto)
+        i++;
+
+    // Shift a destra
+    for (int j = *n_posti; j > i; j--) {
+        array[j] = array[j - 1];
+    }
+
+    array[i] = posto;
+    (*n_posti)++;
+}
+
+____________________________
+funzioni.h:
+#ifndef FUNZIONI_H_INCLUDED
+#define FUNZIONI_H_INCLUDED
+#include "Dati.h"
+
+/**
+ * @enum categoria
+ * @brief Enumerazione delle categorie disponibili per la ricerca dei voli.
+ */
+enum categoria {
+    COMPAGNIA,
+    DESTINAZIONE,
+    PREZZO
+};
+
+/**
+ * @brief Interfaccia principale del menu utente.
+ * @param[in] testa Lista dei voli disponibili.
+ * @param[in] testa_persone Lista attuale dei passeggeri.
+ * @return Lista aggiornata dei passeggeri dopo eventuali modifiche.
+ */
+passptr menu(voloptr testa, passptr testa_persone);
+
+/**
+ * @brief Effettua la ricerca dei voli in base alla destinazione.
+ * @param[in] destinazione Destinazione da ricercare.
+ * @param[in] testa Testa della lista dei voli.
+ * @param[in] testa_persone Lista attuale dei passeggeri.
+ * @return Lista passeggeri aggiornata.
+ */
+passptr Ricerca(const char* destinazione, voloptr testa, passptr testa_persone);
+
+/**
+ * @brief Ordina la lista dei voli per data e orario.
+ * @param[in] testa Lista dei voli da ordinare.
+ * @return Lista dei voli ordinata per data.
+ */
+voloptr Insertion_Sort_Data(voloptr testa);
+
+/**
+ * @brief Ordina la lista dei voli solo per orario.
+ * @param[in] testa Lista dei voli da ordinare.
+ * @return Lista dei voli ordinata per orario.
+ * @note Funzione dichiarata ma non implementata nel file associato.
+ */
+voloptr Insertion_Sort_Orario(voloptr testa);
+
+/**
+ * @brief Avvia la ricerca avanzata con criteri aggiuntivi.
+ * @param[in] testa Lista dei voli disponibili.
+ * @param[in] p Lista attuale dei passeggeri.
+ * @param[in] dest_fissa Destinazione selezionata nel filtro principale.
+ * @return Lista passeggeri aggiornata.
+ */
+passptr menu_Sottoricerca(voloptr testa, passptr p, const char* dest_fissa);
+
+/**
+ * @brief Cerca voli filtrando per compagnia e destinazione.
+ * @param[in] testa Lista dei voli.
+ * @param[in] p Lista dei passeggeri.
+ * @param[in] target Compagnia da cercare.
+ * @param[in] dest Destinazione da mantenere fissa.
+ * @return Lista passeggeri aggiornata.
+ */
+passptr cerca_Per_Compagnia(voloptr testa, passptr p, const char* target, const char* dest);
+
+/**
+ * @brief Cerca voli filtrando per prezzo massimo e destinazione.
+ * @param[in] testa Lista dei voli.
+ * @param[in] p Lista dei passeggeri.
+ * @param[in] prezzo_max Prezzo massimo accettabile.
+ * @param[in] dest Destinazione da mantenere fissa.
+ * @return Lista passeggeri aggiornata.
+ */
+passptr cerca_Per_Prezzo(voloptr testa, passptr p, float prezzo_max, const char* dest);
+
+/**
+ * @brief Cerca voli filtrando sia per compagnia che per prezzo massimo.
+ * @param[in] testa Lista dei voli.
+ * @param[in] p Lista dei passeggeri.
+ * @param[in] prezzo_max Prezzo massimo accettabile.
+ * @param[in] target Compagnia da cercare.
+ * @param[in] dest Destinazione fissa.
+ * @return Lista passeggeri aggiornata.
+ */
+passptr cerca_Per_Entrambe(voloptr testa, passptr p, float prezzo_max, const char* target, const char* dest);
+
+/**
+ * @brief Genera in modo casuale un array di posti disponibili.
+ * @param[in] posti_Per_Volo Numero totale di posti da generare.
+ * @return Array di posti generato dinamicamente.
+ */
+unsigned int* genera_Posti_Liberi(unsigned int posti_Per_Volo);
+
+/**
+ * @brief Permette all’utente di scegliere manualmente un posto.
+ * @param[in] array Array dei posti disponibili.
+ * @param[in] posti_Per_Volo Numero dei posti disponibili.
+ * @return Posto selezionato.
+ */
+unsigned int assegna_Posto_Manuale(unsigned int array[], unsigned int posti_Per_Volo);
+
+/**
+ * @brief Assegna automaticamente un posto disponibile casuale.
+ * @param[in] array Array dei posti disponibili.
+ * @param[in] posti_Per_Volo Numero dei posti disponibili.
+ * @return Posto selezionato.
+ */
+unsigned int assegna_Posto_Automatico(unsigned int array[], unsigned int posti_Per_Volo);
+
+/**
+ * @brief Crea una copia dell'array dei posti disponibili.
+ * @param[in] array Array originale.
+ * @param[in] n_posti Numero di elementi da copiare.
+ * @return Nuovo array copiato.
+ */
+unsigned int* copia_array(unsigned int array[], unsigned int n_posti);
+
+/**
+ * @brief Rimuove un posto selezionato dall’array dei posti disponibili.
+ * @param[in,out] array Array dei posti disponibili da modificare.
+ * @param[in,out] n_posti Puntatore al numero attuale dei posti (verrà decrementato).
+ * @param[in] scelta Posto da rimuovere.
+ */
+void rimuovi_Posto(unsigned int array[], unsigned int* n_posti, unsigned int scelta);
+
+/**
+ * @brief Gestisce la prenotazione del volo selezionato da parte dell’utente.
+ * @param[in] v Array di voli disponibili.
+ * @param[in] testa_persone Testa della lista passeggeri.
+ * @param[in] trovati Numero di voli filtrati disponibili.
+ * @return Lista aggiornata dei passeggeri.
+ */
+passptr Prenota_Volo(voloptr v[], passptr testa_persone, unsigned int trovati);
+
+/**
+ * @brief Associa un volo ad un biglietto in base alla data.
+ * @param[in] v Lista dei voli disponibili.
+ * @param[in] giorno Giorno della partenza.
+ * @param[in] mese Mese della partenza.
+ * @return Puntatore al volo associato.
+ * @note Funzione dichiarata ma non definita nel file di implementazione.
+ */
+voloptr associa_Biglietto(voloptr v, unsigned int giorno, unsigned int mese);
+
+/**
+ * @brief Calcola il costo aggiuntivo per il bagaglio da stiva.
+ * @param[in] prezzo Prezzo base del biglietto.
+ * @return Sovrapprezzo calcolato.
+ */
+float calcolo_Bagaglio_Da_Stiva(float prezzo);
+
+/**
+ * @brief Calcola il costo aggiuntivo per il bagaglio a mano.
+ * @param[in] prezzo Prezzo base del biglietto.
+ * @return Sovrapprezzo calcolato.
+ */
+float calcolo_Bagaglio_A_Mano(float prezzo);
+
+/**
+ * @brief Reinserisce un posto nell'array mantenendo l'ordine crescente.
+ * @param[in,out] array Array dei posti disponibili.
+ * @param[in,out] n_posti Puntatore al numero di posti disponibili (verrà incrementato).
+ * @param[in] posto Posto da reinserire.
+ */
+void reinserisci_posto_ordinato(unsigned int array[], unsigned int* n_posti, unsigned int posto);
+
+#endif // FUNZIONI_H_INCLUDED
+
+____________________________
+dati.c:
+#include <stdio.h>
+#include <stdlib.h>
+#include "File.h"
+#include "Funzioni.h"
+#include "Dati.h"
+#include <string.h>
+
+// ===== STRUTTURE DATI =====
+
+struct DATA {
+    unsigned int giorno;
+    unsigned int mese;
+    unsigned int anno;
+};
+
+struct ORARIO {
+    unsigned int ora;
+    unsigned int minuti;
+};
+
+struct Persona {
+    char nome[name_size];
+    char cognome[name_size];
+    date nascita;
+    voloptr biglietto;
+    unsigned int id_posto;
+    float prezzo_Pagato;
+    struct Persona *passptr;
+};
+
+struct Volo {
+    char compagnia[name_size];
+    unsigned int n_posti;
+    unsigned int* array_posti;
+    char destinazione[dest_size];
+    date data;
+    tempo orario;
+    float prezzo;
+    struct Volo *voloptr;
+};
+// ==========================
+
+/**
+ * @brief Genera una data valida casuale per un volo.
+ *
+ * La funzione alloca dinamicamente una struttura `date` e assegna giorno, mese e anno
+ * tenendo conto dei limiti del calendario (compresi anni bisestili).
+ *
+ * @return date Puntatore alla struttura `DATA` contenente la data generata.
+ */
+
+date define_data() {
+    date x = (date)malloc(sizeof(struct DATA));
+    if (x == NULL) {
+        printf("\033[31mErrore di allocazione della memoria\033[0m\n");
+        return NULL;
+    }
+
+    x->anno = 2025 + rand() % (2028 - 2025 + 1);
+    x->mese = (rand() % 12) + 1;
+    int date_flag = -1;
+
+    // Logica per giorni validi in base al mese
+    if (x->mese == 2 && x->anno % 4 != 0)         date_flag = 2;
+    else if (x->mese == 2 && x->anno % 4 == 0)    date_flag = 3;
+    else if (x->mese == 4 || x->mese == 6 || x->mese == 9 || x->mese == 11) date_flag = 1;
+    else date_flag = 0;
+
+    switch (date_flag) {
+        case 0: x->giorno = (rand() % 31) + 1; break;
+        case 1: x->giorno = (rand() % 30) + 1; break;
+        case 2: x->giorno = (rand() % 28) + 1; break;
+        case 3: x->giorno = (rand() % 29) + 1; break;
+    }
+
+    return x;
+}
+
+/**
+ * @brief Calcola un prezzo casuale per un volo.
+ *
+ * Il prezzo è generato usando rand(), all'interno di un range prestabilito.
+ *
+ * @return float Prezzo generato casualmente per il volo.
+ */
+float define_prezzo() {
+    float prezzo = 50.00 + rand() / (399.99 - 50.00 + 1.00);
+    return prezzo;
+}
+
+/**
+ * @brief Genera un orario casuale.
+ *
+ * Crea dinamicamente un oggetto `tempo` con valori validi per ora e minuti.
+ *
+ * @return tempo Puntatore alla struttura `ORARIO` allocata.
+ */
+tempo define_ora() {
+    tempo x = (tempo)malloc(sizeof(struct ORARIO));
+    x->ora = rand() % 24;
+    x->minuti = rand() % 60;
+    return x;
+}
+/**
+ * @brief Genera un orario casuale.
+ *
+ * Crea dinamicamente un oggetto `tempo` con valori validi per ora e minuti.
+ *
+ * @return tempo Puntatore alla struttura `ORARIO` allocata.
+ */
+const char* define_compagnia(enum comp_list comp) {
+    switch (comp) {
+        case RYANAIR:    return "RYANAIR";
+        case EASYJET:    return "EASYJET";
+        case WIZZ_AIR:   return "WIZZ_AIR";
+        case ITAIRWAYS:  return "ITAIRWAYS";
+        case LUFTHANSA:  return "LUFTHANSA";
+        default:         return "COMPAGNIA SCONOSCIUTA";
+    }
+}
+/**
+ * @brief Restituisce la destinazione testuale in base all'enum.
+ *
+ * Funzione che estrae una destinazione casuale in formato stringa.
+ *
+ * @param[in] dest Valore enumerato della destinazione.
+ * @return const char* Nome della destinazione.
+ */
+const char* define_destinazione(enum dest_list dest) {
+    switch (dest = rand() % 8) {
+        case MILANO:       return "MILANO";
+        case ROMA:         return "ROMA";
+        case SOFIA:        return "SOFIA";
+        case BERLINO:      return "BERLINO";
+        case LONDRA:       return "LONDRA";
+        case BARCELLONA:   return "BARCELLONA";
+        case MOSCA:        return "MOSCA";
+        case PARIGI:       return "PARIGI";
+        default:           return "DESTINAZIONE SCONOSCIUTA";
+    }
+}
+/**
+ * @brief Genera casualmente il numero di posti disponibili per un volo.
+ *
+ * @return unsigned int Numero di posti (minimo 1, massimo 54).
+ */
+
+unsigned int define_posti()
+{
+    unsigned int posti = (rand() % 54) + 1 ;
+
+    return posti;
+}
+/**
+ * @brief Gestisce l'assegnazione del posto al passeggero.
+ *
+ * Include scelta manuale o automatica. Aggiorna array dei posti e prezzo.
+ *
+ * @param[in] v Puntatore al volo.
+ * @param[in,out] p Puntatore al passeggero.
+ * @return unsigned int Numero del posto assegnato.
+ */
+
+unsigned int define_Posto(voloptr v, passptr p) {
+    unsigned int scelta = 0;
+
+    if (v->array_posti == NULL) {
+        printf("\033[31m[!] Errore nella generazione dei posti liberi.\033[0m\n");
+        return 0;
+    }
+
+
+    switch (scelta_Assegna_Posto()) {
+        case 1:
+            scelta = assegna_Posto_Manuale(v->array_posti, v->n_posti);
+            p->prezzo_Pagato = p->prezzo_Pagato + (0.07 * v->prezzo);
+            printf("\033[33m[+7%%] Prezzo aggiornato: %.2f EUR\033[0m\n", p->prezzo_Pagato);
+            break;
+        case 2:
+            scelta = assegna_Posto_Automatico(v->array_posti, v->n_posti);
+            break;
+    }
+
+    printf("\n\033[32mPosto selezionato: %u\033[0m\n", scelta);
+
+    // Aggiorna array e stampa
+    rimuovi_Posto(v->array_posti, &(v->n_posti), scelta);
+    stampa_Posti_Disponibili(v->array_posti, v->n_posti);
+
+    return scelta;
+}
+/**
+ * @brief Richiede l'inserimento del nome da parte dell'utente.
+ *
+ * Alloca dinamicamente una stringa e usa `fgets()` per acquisire l'input.
+ * Rimuove il newline finale e restituisce il nome.
+ *
+ * @return char* Puntatore alla stringa contenente il nome.
+ */
+char* define_nome() {
+    char* nome = (char*)malloc(name_size * sizeof(char));
+    if (nome == NULL) {
+        puts("\033[31m[!] Errore allocazione nome.\033[0m");
+        return NULL;
+    }
+
+    printf("\nInserisci \033[36mnome\033[0m del passeggero: ");
+    fgets(nome,name_size,stdin);
+    rimuovi_newline(nome);
+    return nome;
+}
+/**
+ * @brief Richiede l'inserimento del cognome da parte dell'utente.
+ *
+ * Alloca dinamicamente una stringa, acquisisce input via `fgets()` e rimuove
+ * il newline finale.
+ *
+ * @return char* Puntatore alla stringa contenente il cognome.
+ */
+char* define_cognome() {
+    char* cognome = (char*)malloc(name_size * sizeof(char));
+    if (cognome == NULL) {
+        puts("\033[31m[!] Errore allocazione cognome.\033[0m");
+        return NULL;
+    }
+
+    printf("Inserisci \033[36mcognome\033[0m del passeggero: ");
+    fgets(cognome,name_size,stdin);
+    rimuovi_newline(cognome);
+    return cognome;
+}
+/**
+ * @brief Richiede e valida la data di nascita inserita manualmente dall'utente.
+ *
+ * La funzione verifica giorno, mese e anno usando `is_int()` e controlla che
+ * la data sia valida. In caso contrario, richiede nuovo inserimento.
+ *
+ * @return date Puntatore alla struttura `DATA` compilata e allocata.
+ */
+date define_Data_Nascita() {
+    date nuova_data = (date)malloc(sizeof(struct DATA));
+    if (nuova_data == NULL) {
+        perror("\033[31mErrore allocazione data di nascita\033[0m");
+        return NULL;
+    }
+
+    int giorno, mese, anno;
+    int valida = 0;
+
+    do {
+        printf("\nInserisci \033[36mgiorno\033[0m di nascita (1-31): ");
+        giorno = is_int();
+
+        printf("Inserisci \033[36mmese\033[0m di nascita (1-12): ");
+        mese = is_int();
+
+        printf("Inserisci \033[36manno\033[0m di nascita (1900-2025): ");
+        anno = is_int();
+
+        if (data_Valida(giorno , mese , anno)==0) {
+            valida = 1;
+        } else {
+            printf("\033[31m[!] Data non valida. Riprova.\033[0m\n");
+        }
+
+    } while (!valida);
+
+    nuova_data->giorno = giorno;
+    nuova_data->mese = mese;
+    nuova_data->anno = anno;
+
+    return nuova_data;
+}
+/**
+ * @brief Estrae la compagnia dal volo.
+ * @param[in] v Puntatore al volo.
+ * @return Stringa contenente la compagnia.
+ */
+const char* estrai_compagnia(voloptr v) {
+    return (v != NULL) ? v->compagnia : NULL;
+}
+/**
+ * @brief Estrae la destinazione dal volo.
+ * @param[in] v Puntatore al volo.
+ * @return Stringa contenente la destinazione.
+ */
+const char* estrai_destinazione(voloptr v) {
+    return (v != NULL) ? v->destinazione : NULL;
+}
+/**
+ * @brief Estrae il numero di posti disponibili.
+ * @param[in] v Puntatore al volo.
+ * @return Numero di posti disponibili.
+ */
+unsigned int estrai_posti(voloptr v) {
+    return (v != NULL) ? v->n_posti : 0;
+}
+/**
+ * @brief Estrae il prezzo associato a un volo.
+ *
+ * Se il volo è valido, restituisce il prezzo memorizzato nel campo `prezzo`.
+ *
+ * @param[in] v Puntatore alla struttura del volo.
+ * @return Prezzo del volo, o 0.0 se il volo è nullo.
+ */
+float estrai_prezzo(voloptr v) {
+    return (v != NULL) ? v->prezzo : 0.0f;
+}
+/**
+ * @brief Estrae il giorno dalla data del volo.
+ *
+ * @param[in] v Puntatore alla struttura del volo.
+ * @return Giorno (1-31), o -1 se il volo o la data sono nulli.
+ */
+int estrai_giorno(voloptr v) {
+    return (v != NULL && v->data != NULL) ? v->data->giorno : -1;
+}
+/**
+ * @brief Estrae il mese dalla data del volo.
+ *
+ * @param[in] v Puntatore alla struttura del volo.
+ * @return Mese (1-12), o -1 se il volo o la data sono nulli.
+ */
+int estrai_mese(voloptr v) {
+    return (v != NULL && v->data != NULL) ? v->data->mese : -1;
+}
+/**
+ * @brief Estrae l'anno dalla data del volo.
+ *
+ * @param[in] v Puntatore alla struttura del volo.
+ * @return Anno valido (es. 2025), o -1 se la data è assente.
+ */
+int estrai_anno(voloptr v) {
+    return (v != NULL && v->data != NULL) ? v->data->anno : -1;
+}
+/**
+ * @brief Estrae la data completa del volo.
+ *
+ * @param[in] v Puntatore alla struttura del volo.
+ * @return Puntatore alla struttura `date`, o NULL se non presente.
+ */
+date estrai_data(voloptr v) {
+    return (v != NULL) ? v->data : NULL;
+}
+/**
+ * @brief Estrae il giorno di nascita da una struttura `date`.
+ *
+ * @param[in] p Puntatore alla data.
+ * @return Giorno numerico, o 0 se non valido.
+ */
+
+int estrai_giorno_nascita(date p) {
+    return (p != NULL) ? p->giorno : 0;
+}
+/**
+ * @brief Estrae il mese di nascita da una struttura `date`.
+ *
+ * @param[in] p Puntatore alla data.
+ * @return Mese numerico, o 0 se non valido.
+ */
+
+int estrai_mese_nascita(date p) {
+    return (p != NULL) ? p->mese : 0;
+}
+/**
+ * @brief Estrae l’anno di nascita da una struttura `date`.
+ *
+ * @param[in] p Puntatore alla data.
+ * @return Anno numerico, o 0 se non valido.
+ */
+int estrai_anno_nascita(date p) {
+    return (p != NULL) ? p->anno : 0;
+}
+/**
+ * @brief Estrae la data di nascita da una struttura Persona.
+ *
+ * @param[in] p Puntatore alla persona.
+ * @return Puntatore alla struttura `date`, o NULL se non presente.
+ */
+date estrai_data_nascita(passptr p) {
+    return (p != NULL) ? p->nascita : NULL;
+}
+/**
+ * @brief Estrae l’orario di partenza (ora) del volo.
+ *
+ * @param[in] v Puntatore alla struttura del volo.
+ * @return Ora (0–23), o -1 se l’orario non è definito.
+ */
+int estrai_ora(voloptr v) {
+    return (v != NULL && v->orario != NULL) ? v->orario->ora : -1;
+}
+/**
+ * @brief Estrae i minuti dell’orario di partenza.
+ *
+ * @param[in] v Puntatore al volo.
+ * @return Minuti (0–59), o -1 se non disponibili.
+ */
+
+int estrai_minuti(voloptr v) {
+    return (v != NULL && v->orario != NULL) ? v->orario->minuti : -1;
+}
+/**
+ * @brief Estrae la struttura `tempo` (orario) del volo.
+ *
+ * @param[in] v Puntatore alla struttura del volo.
+ * @return Puntatore alla struttura `ORARIO`, o NULL se non presente.
+ */
+tempo estrai_orario(voloptr v) {
+    return (v != NULL) ? v->orario : NULL;
+}
+/**
+ * @brief Estrae il nome del passeggero.
+ *
+ * @param[in] p Puntatore alla struttura Persona.
+ * @return Stringa contenente il nome, o NULL se non definito.
+ */
+const char* estrai_Nome_Persona(passptr p) {
+    return (p != NULL) ? p->nome : NULL;
+}
+/**
+ * @brief Estrae il cognome del passeggero.
+ *
+ * @param[in] v Puntatore alla struttura Persona.
+ * @return Stringa contenente il cognome, o NULL se non definito.
+ */
+const char* estrai_Cognome_Persona(passptr p) {
+    return (p != NULL) ? p->cognome : NULL;
+}
+/**
+ * @brief Estrae l’ID del posto assegnato a un passeggero.
+ *
+ * @param[in] v Puntatore alla struttura Persona.
+ * @return Numero di posto assegnato, o 0 se non presente.
+ */
+unsigned int estrai_Id_Posto_Persona(passptr p) {
+    return (p != NULL) ? p->id_posto : 0;
+}
+/**
+ * @brief Estrae il volo associato al passeggero.
+ *
+ * @param[in] p Puntatore alla struttura Persona.
+ * @return Puntatore al volo selezionato, o NULL se non presente.
+ */
+voloptr estrai_indirizzo_biglietto(passptr p) {
+    return (p != NULL) ? p->biglietto : NULL;
+}
+/**
+ * @brief Estrae il prezzo effettivamente pagato dal passeggero.
+ *
+ * @param[in] p Puntatore alla struttura Persona.
+ * @return Prezzo pagato, o 0.0 se non valido.
+ */
+float estrai_prezzo_pagato(passptr p) {
+    return (p != NULL) ? p->prezzo_Pagato : 0.0f;
+}
+/**
+ * @brief Estrae il passeggero successivo nella lista.
+ *
+ * @param[in] v Puntatore al passeggero corrente.
+ * @return Puntatore alla struttura Persona successiva, o NULL.
+ */
+passptr estrai_Persona_Successiva(passptr p) {
+    return (p != NULL) ? p->passptr : NULL;
+}
+/**
+ * @brief Estrae il volo successivo nella lista dei voli.
+ *
+ * @param[in] v Puntatore al volo corrente.
+ * @return Puntatore al volo successivo, o NULL se fine lista.
+ */
+voloptr estrai_nodo_successivo(voloptr v) {
+    return (v != NULL) ? v->voloptr : NULL;
+}
+/**
+ * @brief Restituisce il volo corrente (identità).
+ *
+ * Funzione di utilità per ottenere il puntatore stesso, se non nullo.
+ *
+ * @param[in] v Puntatore al volo.
+ * @return Puntatore al volo (se non NULL), altrimenti NULL.
+ */
+voloptr estrai_nodo_attuale(voloptr v) {
+    return (v != NULL) ? v : NULL;
+}
+/**
+ * @brief Assegna un volo a un passeggero.
+ *
+ * Imposta il campo `biglietto` del passeggero con il volo selezionato.
+ *
+ * @param[in,out] p Puntatore al passeggero.
+ * @param[in] selezionato Puntatore al volo scelto.
+ */
+void assegna_biglietto(passptr p, voloptr selezionato) {
+    if (p != NULL && selezionato != NULL) {
+        p->biglietto = selezionato;   // memorizza indirizzo del volo
+    }
+}
+
+
+// === Collega un volo al successivo nella lista ===
+void assegna_nodo_successivo(voloptr v, voloptr successivo) {
+    if (v != NULL) {
+        v->voloptr = successivo;   // imposta il prossimo volo
+    }
+}
+/**
+ * @brief Genera e crea una lista di voli.
+ *
+ * Alloca dinamicamente nodi volo con dati casuali (compagnia, destinazione, data, orario, prezzo, posti).
+ * Inserisce ogni nodo nella lista collegata mantenendo ordine di creazione.
+ *
+ * @param[out] tPtr Puntatore alla testa della lista voli.
+ */
+void CreaLista_Volo(voloptr *tPtr) {
+    srand((unsigned int)time(NULL));
+
+    for (int i = 0; i < Numero_Voli; i++) {
+        enum comp_list comp = rand() % 5;
+        enum dest_list dest = rand() % 8;
+
+        voloptr nuovoPtr, precPtr, corrPtr;
+        precPtr = NULL;
+        corrPtr = *tPtr;
+
+        nuovoPtr = (voloptr)malloc(sizeof(struct Volo));
+        if (nuovoPtr != NULL) {
+            // == Assegna dati al volo ==
+            strcpy(nuovoPtr->compagnia, define_compagnia(comp));
+            strcpy(nuovoPtr->destinazione, define_destinazione(dest));
+            nuovoPtr->data = define_data();
+            nuovoPtr->orario = define_ora();
+            nuovoPtr->prezzo = define_prezzo();
+            nuovoPtr->n_posti = define_posti();
+            nuovoPtr->array_posti = genera_Posti_Liberi(nuovoPtr->n_posti);
+
+            nuovoPtr->voloptr = NULL;
+
+            // Inserimento in lista
+            while (corrPtr != NULL) {
+                precPtr = corrPtr;
+                corrPtr = corrPtr->voloptr;
+            }
+
+            if (precPtr == NULL) {
+                nuovoPtr->voloptr = *tPtr;
+                *tPtr = nuovoPtr;
+            } else {
+                precPtr->voloptr = nuovoPtr;
+                nuovoPtr->voloptr = corrPtr;
+            }
+
+        } else {
+            puts("\033[31m[!] ERRORE: Mancanza di memoria.\033[0m");
+        }
+    }
+}
+/**
+ * @brief Crea una nuova struttura `DATA` con giorno, mese e anno.
+ *
+ * Alloca memoria e imposta i valori forniti manualmente.
+ *
+ * @param[in] giorno Giorno (1–31).
+ * @param[in] mese Mese (1–12).
+ * @param[in] anno Anno (1900–2025).
+ * @return Puntatore alla nuova struttura `date`.
+ */
+date crea_Data(int giorno, int mese, int anno) {
+    date nuova_data = (date)malloc(sizeof(struct DATA));
+    if (nuova_data != NULL) {
+        nuova_data->giorno = giorno;
+        nuova_data->mese = mese;
+        nuova_data->anno = anno;
+    }
+    return nuova_data;
+}
+/**
+ * @brief Confronta due date in ordine cronologico.
+ *
+ * Verifica l’ordine tra due strutture `date` comparando anno, mese e giorno.
+ *
+ * @param[in] d1 Prima data.
+ * @param[in] d2 Seconda data.
+ * @return -1 se d1 < d2, 1 se d1 > d2, 0 se uguali.
+ */
+int confronta_Date(date d1, date d2) {
+    if (d1->anno != d2->anno)
+        return (d1->anno < d2->anno) ? -1 : 1;
+
+    if (d1->mese != d2->mese)
+        return (d1->mese < d2->mese) ? -1 : 1;
+
+    if (d1->giorno != d2->giorno)
+        return (d1->giorno < d2->giorno) ? -1 : 1;
+
+    return 0; // date uguali
+}
+/**
+ * @brief Confronta due orari.
+ *
+ * Ordina due strutture `tempo` secondo ora e minuti.
+ *
+ * @param[in] t1 Primo orario.
+ * @param[in] t2 Secondo orario.
+ * @return -1 se t1 < t2, 1 se t1 > t2, 0 se uguali.
+ */
+int confronta_orario(tempo t1, tempo t2) {
+    if (t1->ora != t2->ora)
+        return (t1->ora < t2->ora) ? -1 : 1;
+
+    if (t1->minuti != t2->minuti)
+        return (t1->minuti < t2->minuti) ? -1 : 1;
+
+    return 0; // orari uguali
+}
+/**
+ * @brief Crea e inserisce un nodo passeggero nella lista.
+ *
+ * Raccoglie nome, cognome, data di nascita, assegna posto e calcola prezzo.
+ * Inserisce il passeggero in coda alla lista.
+ *
+ * @param[out] tPtr Puntatore alla testa della lista passeggeri.
+ * @param[in] v Volo selezionato.
+ * @param[in] postiCasuali Array di posti liberi.
+ * @param[in] lunghezzaPostiCausali Numero di posti totali.
+ */
+void Crea_Nodo_Persona(passptr* tPtr, voloptr v, int postiCasuali[], int lunghezzaPostiCausali) {
+
+    passptr nuovoPtr = (passptr)malloc(sizeof(struct Persona));
+    if (nuovoPtr == NULL) {
+        puts("\033[31mERROR: Mancanza di memoria.\033[0m");
+        return;
+    }
+
+    nuovoPtr->biglietto = v;
+
+
+    char* temp_nome = define_nome();
+    char* temp_cognome = define_cognome();
+    if (!temp_nome || !temp_cognome) {
+        puts("\033[31mErrore: impossibile creare passeggero.\033[0m");
+        free(nuovoPtr);
+        return;
+    }
+
+    strcpy(nuovoPtr->nome, temp_nome);
+    strcpy(nuovoPtr->cognome, temp_cognome);
+    free(temp_nome);
+    free(temp_cognome);
+
+
+    nuovoPtr->nascita = define_Data_Nascita();
+
+
+    int esito_Eta;
+    do {
+        esito_Eta = controllo_Eta(nuovoPtr->nascita);
+        switch (esito_Eta) {
+            case 0: {
+                float scontato = v->prezzo * 0.75f;
+                printf("\033[33mPrezzo scontato 25%%: %.2f EUR\033[0m\n", scontato);
+                nuovoPtr->prezzo_Pagato = scontato;
+                break;
+            }
+            case 1:
+                nuovoPtr->prezzo_Pagato = v->prezzo;
+                printf("\033[32mPrezzo: %.2f EUR\033[0m\n", nuovoPtr->prezzo_Pagato);
+                break;
+            case 2:
+                puts("\033[31mData non valida, reinserisci.\033[0m");
+                if (nuovoPtr->nascita != NULL) free(nuovoPtr->nascita);
+                nuovoPtr->nascita = define_Data_Nascita();
+                break;
+        }
+    } while (esito_Eta == 2);
+
+
+    nuovoPtr->id_posto = define_Posto(v, nuovoPtr);
+    nuovoPtr->prezzo_Pagato += Bagaglio(nuovoPtr , v);
+    printf(" %0.2f\n" , nuovoPtr->prezzo_Pagato);
+
+
+
+    nuovoPtr->passptr = NULL;
+    if (*tPtr == NULL) {
+        *tPtr = nuovoPtr;
+    } else {
+        passptr corrPtr = *tPtr;
+        while (corrPtr->passptr != NULL)
+            corrPtr = corrPtr->passptr;
+        corrPtr->passptr = nuovoPtr;
+    }
+}
+/**
+ * @brief Calcola incremento di prezzo in base al bagaglio scelto.
+ *
+ * Determina la maggiorazione in base a bagaglio a mano o da stiva.
+ * Restituisce l’incremento da sommare al prezzo.
+ *
+ * @param[in] p Puntatore al passeggero.
+ * @param[in] v Puntatore al volo.
+ * @return float Incremento di prezzo.
+ */
+float Bagaglio(passptr p, voloptr v) {
+    float incremento = 0 ;
+    switch (Inserisci_Bagaglio()) {
+        case 0:
+            printf("\nNessun incremento di prezzo.\n");
+            return incremento ;
+
+        case 1: {
+            incremento = calcolo_Bagaglio_A_Mano(v->prezzo);
+            printf("Il prezzo modificato e' :  ");
+            return incremento ;
+        }
+
+        case 2: {
+            incremento = calcolo_Bagaglio_Da_Stiva(v->prezzo);
+            printf("Il prezzo modificato e'  :  ");
+            return incremento ;
+
+        }
+    }
+}
+/**
+ * @brief Cancella una prenotazione selezionata dall’utente.
+ *
+ * Rimuove un nodo passeggero dalla lista e reinserisce il posto nel volo.
+ * Aggiorna il file delle prenotazioni.
+ *
+ * @param[in,out] testa_persone Puntatore alla testa della lista passeggeri.
+ * @return Lista aggiornata dopo rimozione.
+ */
+passptr cancellaVolo(passptr* testa_persone) {
+    if (testa_persone == NULL || *testa_persone == NULL) {
+        puts("\n\033[33mNessun passeggero da visualizzare.\033[0m\n");
+        return *testa_persone;
+    }
+
+    unsigned int numeroBiglietti = stampa_Prenotazioni(*testa_persone);
+    printf("\n\033[36mTotale biglietti: %u\033[0m\n", numeroBiglietti);
+    printf("Quale prenotazione vuoi eliminare: ");
+
+    unsigned int Scelta = is_unsigned_int();
+    if (Scelta < 1 || Scelta > numeroBiglietti) {
+        printf("\033[31mScelta %u non valida (1–%u)\033[0m\n", Scelta, numeroBiglietti);
+        return *testa_persone;
+    }
+
+    passptr tmp = *testa_persone;
+    passptr prec = NULL;
+
+    // Navigazione fino al nodo da eliminare
+    for (unsigned int i = 1; i < Scelta; i++) {
+        prec = tmp;
+        tmp = estrai_Persona_Successiva(tmp);
+    }
+
+    if (tmp != NULL) {
+        voloptr rif = estrai_indirizzo_biglietto(tmp);
+
+        if (rif != NULL) {
+            reinserisci_posto_ordinato(rif->array_posti, &(rif->n_posti), tmp->id_posto);
+            tmp->biglietto = NULL;
+        }
+
+        if (prec == NULL)
+            *testa_persone = tmp->passptr;
+        else
+            prec->passptr = tmp->passptr;
+
+        free(tmp);
+
+        pulisci_file_persone();
+        Scrivi_Persone_File_Testo(*testa_persone, rif);
+
+        puts("\033[32mPrenotazione eliminata. Posto reso disponibile.\033[0m");
+    }
+
+    return *testa_persone;
+}
+/**
+ * @brief Libera la memoria occupata dalla lista dei voli.
+ *
+ * Rimuove ogni nodo volo, inclusi data, orario e array posti allocati.
+ *
+ * @param[in,out] testa Puntatore alla testa della lista voli.
+ */
+void libera_lista_voli(voloptr* testa) {
+    voloptr corrente = *testa;
+    while (corrente != NULL) {
+        voloptr temp = corrente;
+        corrente = corrente->voloptr;
+
+        if (temp->data) free(temp->data);
+        if (temp->orario) free(temp->orario);
+        if (temp->array_posti) free(temp->array_posti);
+        free(temp);
+    }
+    *testa = NULL;
+}
+/**
+ * @brief Libera la memoria occupata dalla lista dei passeggeri.
+ *
+ * Rimuove ogni nodo persona e la rispettiva data di nascita allocata.
+ *
+ * @param[in,out] testa Puntatore alla testa della lista passeggeri.
+ */
+void libera_lista_passeggeri(passptr* testa) {
+    passptr corrente = *testa;
+    while (corrente != NULL) {
+        passptr temp = corrente;
+        corrente = corrente->passptr;
+
+        if (temp->nascita) free(temp->nascita);
+        free(temp);
+    }
+    *testa = NULL;
+}
+
+____________________________
+dati.h:
+#ifndef DATI_H_INCLUDED
+#define DATI_H_INCLUDED
+
+/**
+ * @file Dati.h
+ * @brief Definizione delle strutture principali del sistema di prenotazione voli.
+ *
+ * Questo header definisce i tipi di dato astratti relativi ai passeggeri e ai voli,
+ * le costanti dimensione, gli alias per i puntatori e gli elenchi di valori enumerati
+ * per compagnie e destinazioni.
+ */
+
+/**
+ * @brief Numero totale dei voli disponibili generati nel sistema.
+ */
+#define Numero_Voli 30
+
+/**
+ * @brief Dimensione massima per stringhe relative a nome e compagnia.
+ */
+#define name_size 30
+
+/**
+ * @brief Dimensione massima per stringhe relative alla destinazione.
+ */
+#define dest_size 30
+
+/**
+ * @brief Elenco delle compagnie aeree supportate nel sistema.
+ */
+enum comp_list {
+    RYANAIR,
+    EASYJET,
+    WIZZ_AIR,
+    ITAIRWAYS,
+    LUFTHANSA
+};
+
+/**
+ * @brief Elenco delle destinazioni disponibili nel sistema.
+ */
+enum dest_list {
+    MILANO,
+    ROMA,
+    SOFIA,
+    BERLINO,
+    LONDRA,
+    BARCELLONA,
+    MOSCA,
+    PARIGI
+};
+
+/**
+ * @brief Alias per un puntatore alla struttura Volo.
+ */
+typedef struct Volo* aereo;
+
+/**
+ * @brief Alias alternativo per un puntatore a Volo (più descrittivo).
+ */
+typedef aereo voloptr;
+
+/**
+ * @brief Alias per un puntatore alla struttura DATA (usata per date).
+ */
+typedef struct DATA* date;
+
+/**
+ * @brief Alias per un puntatore alla struttura ORARIO (usata per orari).
+ */
+typedef struct ORARIO* tempo;
+
+/**
+ * @brief Alias per un puntatore alla struttura Persona.
+ */
+typedef struct Persona* passeggero;
+
+/**
+ * @brief Alias alternativo per un puntatore a Persona.
+ */
+typedef passeggero passptr;
+/**
+ * @brief Genera una data casuale valida per un volo.
+ *
+ * La funzione alloca dinamicamente una struttura `date` e assegna giorno, mese e anno
+ * tenendo conto delle regole del calendario, inclusi gli anni bisestili.
+ * I valori vengono generati in modo pseudocasuale, con range limitato tra il 2025 e il 2028.
+ *
+ * @return date Puntatore alla struttura `DATA` contenente la data generata.
+ */
+date define_data();
+/**
+ * @brief Estrae la compagnia aerea associata a un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Nome della compagnia come stringa.
+ */
+const char* estrai_compagnia(voloptr v);
+/**
+ * @brief Estrae la destinazione associata a un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Nome della destinazione come stringa.
+ */
+const char* estrai_destinazione(voloptr v);
+
+/**
+ * @brief Estrae il numero di posti disponibili per un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Numero di posti disponibili.
+ */
+unsigned int estrai_posti(voloptr v);
+/**
+ * @brief Estrae il prezzo del volo.
+ * @param[in] v Puntatore al volo.
+ * @return Prezzo del volo.
+ */
+float estrai_prezzo(voloptr v);
+
+/**
+ * @brief Estrae il giorno dalla data di un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Giorno numerico.
+ */
+int estrai_giorno(voloptr v);
+/**
+ * @brief Estrae il mese dalla data di un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Mese numerico.
+ */
+int estrai_mese(voloptr v);
+/**
+ * @brief Estrae l’anno dalla data di un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Anno numerico.
+ */
+int estrai_anno(voloptr v);
+
+/**
+ * @brief Estrae il giorno di nascita da una struttura `date`.
+ * @param[in] p Puntatore alla struttura `date`.
+ * @return Giorno numerico.
+ */
+int estrai_giorno_nascita(date p);
+/**
+ * @brief Estrae il mese di nascita da una struttura `date`.
+ * @param[in] p Puntatore alla struttura `date`.
+ * @return Mese numerico.
+ */
+int estrai_mese_nascita(date p);
+/**
+ * @brief Estrae l’anno di nascita da una struttura `date`.
+ * @param[in] p Puntatore alla struttura `date`.
+ * @return Anno numerico.
+ */
+int estrai_anno_nascita(date p);
+/**
+ * @brief Estrae la data di nascita da una persona.
+ * @param[in] p Puntatore al passeggero.
+ * @return Puntatore alla struttura `date`.
+ */
+date estrai_data_nascita(passptr p);
+/**
+ * @brief Estrae la data di partenza da un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Puntatore alla struttura `date`.
+ */
+date estrai_data(voloptr v);
+/**
+ * @brief Estrae l’orario (ora) di partenza da un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Valore numerico dell’ora.
+ */
+int estrai_ora(voloptr v);
+/**
+ * @brief Estrae i minuti dell’orario di partenza.
+ * @param[in] v Puntatore al volo.
+ * @return Valore numerico dei minuti.
+ */
+int estrai_minuti(voloptr v);
+/**
+ * @brief Estrae la struttura orario di un volo.
+ * @param[in] v Puntatore al volo.
+ * @return Puntatore alla struttura orario.
+ */
+tempo estrai_orario(voloptr v);
+/**
+ * @brief Estrae il nome del passeggero.
+ * @param[in] p Puntatore alla persona.
+ * @return Stringa con il nome.
+ */
+const char* estrai_Nome_Persona(passptr p);
+/**
+ * @brief Estrae il cognome del passeggero.
+ * @param[in] p Puntatore alla persona.
+ * @return Stringa con il cognome.
+ */
+const char* estrai_Cognome_Persona(passptr p);
+/**
+ * @brief Genera una data di nascita valida inserita manualmente dall'utente.
+ * @return date Puntatore alla struttura data allocata e compilata.
+ */
+ date define_Data_Nascita() ;
+/**
+ * @brief Estrae l’ID del posto assegnato a un passeggero.
+ * @param[in] p Puntatore alla persona.
+ * @return Numero del posto.
+ */
+unsigned int estrai_Id_Posto_Persona(passptr p);
+/**
+ * @brief Estrae il volo associato a un passeggero.
+ * @param[in] p Puntatore alla persona.
+ * @return Puntatore al volo.
+ */
+voloptr estrai_indirizzo_biglietto(passptr p);
+/**
+ * @brief Estrae il prezzo pagato dal passeggero.
+ * @param[in] p Puntatore alla persona.
+ * @return Valore del prezzo.
+ */
+float estrai_prezzo_pagato(passptr p);
+/**
+ * @brief Estrae la persona successiva nella lista passeggeri.
+ * @param[in] v Puntatore alla persona corrente.
+ * @return Puntatore alla persona successiva.
+ */
+passptr estrai_Persona_Successiva(passptr p);
+/**
+ * @brief Estrae il volo successivo nella lista dei voli.
+ * @param[in] p Puntatore al volo corrente.
+ * @return Puntatore al volo successivo.
+ */
+voloptr estrai_nodo_successivo(voloptr v);
+/**
+ * @brief Assegna il volo selezionato al passeggero.
+ * @param[in,out] p Puntatore al passeggero.
+ * @param[in] selezionato Puntatore al volo scelto.
+ */
+void assegna_biglietto(passptr p, voloptr selezionato);
+/**
+ * @brief Collega il volo `v` al volo successivo.
+ * @param[in,out] v Puntatore al volo da collegare.
+ * @param[in] successivo Puntatore al volo successivo.
+ */
+void assegna_nodo_successivo(voloptr v, voloptr successivo);
+/**
+ * @brief Crea una nuova struttura data con giorno, mese e anno.
+ * @param[in] giorno Giorno numerico.
+ * @param[in] mese Mese numerico.
+ * @param[in] anno Anno numerico.
+ * @return Puntatore alla nuova struttura `date`.
+ */
+date crea_Data(int giorno, int mese, int anno);
+/**
+ * @brief Confronta due date.
+ * @param[in] d1 Prima data.
+ * @param[in] d2 Seconda data.
+ * @return -1 se d1 è precedente, 1 se è successiva, 0 se uguali.
+ */
+int confronta_Date(date d1, date d2);
+/**
+ * @brief Confronta due orari.
+ * @param[in] t1 Primo orario.
+ * @param[in] t2 Secondo orario.
+ * @return -1 se t1 è precedente, 1 se è successivo, 0 se uguali.
+ */
+int confronta_orario(tempo t1, tempo t2);
+/**
+ * @brief Cancella un volo dalla lista prenotazioni.
+ * @param[in,out] testa_persone Puntatore alla testa della lista passeggeri.
+ * @return Lista aggiornata dopo la rimozione.
+ */
+passptr cancellaVolo(passptr *testa_persone);
+/**
+ * @brief Calcola l’incremento sul prezzo per bagagli aggiuntivi.
+ * @param[in] p Puntatore alla persona.
+ * @param[in] v Puntatore al volo.
+ * @return Incremento del prezzo.
+ */
+float Bagaglio(passptr p, voloptr v);
+/**
+ * @brief Libera la memoria dinamica associata alla lista dei voli.
+ *
+ * La funzione scorre tutta la lista dei voli, liberando ogni nodo e le relative
+ * strutture dinamiche (data, orario, array posti). Alla fine, imposta la testa a NULL.
+ *
+ * @param[in,out] testa Puntatore alla testa della lista voli.
+ */
+void libera_lista_voli(voloptr* testa);
+/**
+ * @brief Libera la memoria dinamica associata alla lista dei passeggeri.
+ *
+ * La funzione scorre la lista dei passeggeri, liberando ogni nodo e la relativa
+ * data di nascita allocata. Alla fine, imposta la testa a NULL.
+ *
+ * @param[in,out] testa Puntatore alla testa della lista passeggeri.
+ */
+void libera_lista_passeggeri(passptr* testa);
+
+
+
+
+#endif // DATI_H_INCLUDED
+
+____________________________
+controlli.c:
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "Dati.h"
+
+
+/**
+ * @brief Acquisisce un valore float dall'input utente, verificandone la correttezza.
+ *
+ * @return Il valore float validato.
+ *
+ * @post In caso di errore, viene richiesto un nuovo input.
+ */
+float is_float() {
+    int controllo;
+    char extra;
+    float variabile;
+
+    while (1) {
+        controllo = scanf("%f%c", &variabile, &extra);
+        if (controllo == 2 && extra == '\n')
+            return variabile;
+        else {
+            puts("\033[31mERROR: Input non valido, riprova.\033[0m\n");
+            clear_input_buffer();
+            printf("Nuovo inserimento: ");
+            return is_float();
+        }
+    }
+    return variabile;
+}
+
+/**
+ * @brief Acquisisce un intero positivo dall'utente, verificandone la validità.
+ *
+ * @return Valore intero positivo inserito.
+ *
+ * @post In caso di input errato, viene richiesta una nuova immissione.
+ */
+unsigned int is_unsigned_int() {
+    int controllo;
+    char extra;
+    unsigned int variabile;
+
+    while (1) {
+        controllo = scanf("%u%c", &variabile, &extra);
+        if (controllo == 2 && extra == '\n')
+            return variabile;
+        else {
+            puts("\033[31mERROR: Input non valido, riprova.\033[0m\n");
+            clear_input_buffer();
+            printf("Nuovo inserimento: ");
+            return is_unsigned_int();
+        }
+    }
+    return variabile;
+}
+
+/**
+ * @brief Acquisisce un intero (non necessariamente positivo) dall'utente con controllo.
+ *
+ * @return Valore intero inserito.
+ *
+ * @post Se l’input non è valido, viene ripetuta l’acquisizione.
+ */
+int is_int() {
+    int controllo;
+    char extra;
+    int variabile;
+
+    while (1) {
+        controllo = scanf("%u%c", &variabile, &extra);  // usa %u per compatibilità
+        if (controllo == 2 && extra == '\n')
+            return variabile;
+        else {
+            puts("\033[31mERROR: Input non valido, riprova.\033[0m\n");
+            clear_input_buffer();
+            printf("Nuovo inserimento: ");
+            return is_int();
+        }
+    }
+    return variabile;
+}
+
+/**
+ * @brief Verifica se una stringa contiene solo lettere dell'alfabeto.
+ *
+ * @param str Stringa da analizzare.
+ * @return 1 se la stringa è alfabetica, 0 altrimenti.
+ */
+unsigned int is_alpha_string(const char *str) {
+    while (*str) {
+        if (!isalpha((unsigned char)*str))
+            return 0;
+        str++;
+    }
+    return 1;
+}
+
+/**
+ * @brief Acquisisce una stringa valida dall’utente con controllo.
+ *
+ * @param valore Puntatore a buffer stringa.
+ * @return Puntatore alla stringa acquisita.
+ *
+ * @pre Il buffer `valore` deve essere allocato.
+ * @post La stringa viene salvata in `valore`.
+ */
+char* is_str(char* valore) {
+
+    if (valore == NULL) return 0 ;
+
+    int controllo = scanf("%s", valore);
+
+    if (controllo != 1) {
+        puts("\033[31mERROR: Input non valido. Riprova.\033[0m");
+        clear_input_buffer();
+        return is_str(valore);
+    }
+
+    return valore;
+}
+
+/**
+ * @brief Converte una stringa in stampatello (maiuscolo).
+ *
+ * @param str Stringa da convertire.
+ * @return Puntatore alla stringa convertita.
+ *
+ * @note Modifica in-place il contenuto della stringa.
+ */
+char* converte_Stampatello(char* str) {
+    for (int i = 0; str[i] != '\0'; i++)
+        str[i] = toupper((unsigned char)str[i]);
+    return str;
+}
+
+
+/**
+ * @brief Verifica se la scelta del volo è valida in base ai voli disponibili.
+ *
+ * @param trovati Numero totale di voli filtrati.
+ * @param scelta Numero scelto dall’utente.
+ * @return 1 se la scelta è errata, altrimenti 0.
+ */
+unsigned int controllo_Scelta_Volo(unsigned int trovati, unsigned int scelta) {
+    unsigned int flag = 0;
+    if (scelta > trovati || (int)scelta < 0) {
+        flag = 1;
+        printf("\033[31mNumero volo %u non valido.\033[0m\n", scelta);
+    }
+    return flag;
+}
+
+/**
+ * @brief Controlla se la destinazione è tra quelle disponibili.
+ *
+ * @param str Destinazione inserita.
+ * @return 0 se valida, 1 altrimenti.
+ */
+int str_valida(const char* str) {
+    if (strcmp(str, "MILANO") == 0 ||
+        strcmp(str, "ROMA") == 0 ||
+        strcmp(str, "SOFIA") == 0 ||
+        strcmp(str, "BERLINO") == 0 ||
+        strcmp(str, "LONDRA") == 0 ||
+        strcmp(str, "BARCELLONA") == 0 ||
+        strcmp(str, "MOSCA") == 0 ||
+        strcmp(str, "PARIGI") == 0)
+        return 0;
+
+    return 1;
+}
+
+/**
+ * @brief Verifica se un valore è già presente nell'array.
+ *
+ * @param array Array in cui cercare.
+ * @param lunghezza Numero di elementi nell'array.
+ * @param valore Valore da verificare.
+ * @return 1 se il valore è presente, 0 se è unico.
+ *
+ * @pre L'array deve essere valido e contenere almeno `lunghezza` elementi.
+ * @post La funzione restituisce un flag booleano che indica se il valore è duplicato.
+ *
+ * @note Utile per evitare duplicati nella generazione dei posti liberi.
+ */
+unsigned int gia_Presente(unsigned int array[], int lunghezza, unsigned int valore) {
+    for (int i = 0; i < lunghezza; i++) {
+        if (array[i] == valore) {
+            return 1;  // Trovato un duplicato
+        }
+    }
+    return 0;  // Valore unico
+}
+
+/**
+ * @brief Verifica se la data è valida in base al calendario gregoriano.
+ *
+ * @param giorno Giorno da controllare.
+ * @param mese Mese da controllare.
+ * @param anno Anno da controllare.
+ * @return 1 se la data è valida, 0 altrimenti.
+ */
+ unsigned int giorno_valido(unsigned int giorno, unsigned int mese, unsigned int anno) {
+    int giorni_per_mese[] = { 0, 31, 28, 31, 30, 31, 30,
+                              31, 31, 30, 31, 30, 31 };
+
+    if (mese == 2 && ((anno % 4 == 0 && anno % 100 != 0) || (anno % 400 == 0)))
+        giorni_per_mese[2] = 29;
+
+    if (mese < 1 || mese > 12)
+        return 0;
+
+    if (giorno < 1 || giorno > giorni_per_mese[mese])
+        return 0;
+
+    return 1;
+}
+
+/**
+ * @brief Determina la categoria d’età dell’utente in base alla data di nascita.
+ *
+ * @param nascita Puntatore alla data di nascita.
+ * @return 0 se <14 anni, 1 se >=14 anni, 2 se data non valida.
+ */
+unsigned int controllo_Eta(date nascita) {
+    if (nascita == NULL)
+        return 2;
+
+    time_t t = time(NULL);
+    struct tm* oggi = localtime(&t);
+
+    int anno_corrente = oggi->tm_year + 1900;
+    int mese_corrente = oggi->tm_mon + 1;
+    int giorno_corrente = oggi->tm_mday;
+
+    unsigned int giorno = estrai_giorno_nascita(nascita);
+    unsigned int mese = estrai_mese_nascita(nascita);
+    unsigned int anno = estrai_anno_nascita(nascita);
+
+    if (!giorno_valido(giorno, mese, anno))
+        return 2;
+
+    if (anno < (anno_corrente - 120) || anno > anno_corrente)
+        return 2;
+
+    if (anno == anno_corrente) {
+        if (mese > mese_corrente || (mese == mese_corrente && giorno > giorno_corrente))
+            return 2;
+    }
+
+    int eta = anno_corrente - anno;
+    if (mese > mese_corrente || (mese == mese_corrente && giorno > giorno_corrente))
+        eta--;
+
+    if (eta < 0 || eta > 120)
+        return 2;
+
+    return (eta < 14) ? 0 : 1;
+}
+
+/**
+ * @brief Controlla i limiti formali di una data.
+ *
+ * @param giorno Giorno.
+ * @param mese Mese.
+ * @param anno Anno.
+ * @return 0 se la data rispetta i limiti, altrimenti valore indefinito.
+ */
+int data_Valida (int giorno , int mese  , int anno ){
+
+    if(giorno >= 1 && giorno <= 31 &&
+            mese >= 1 && mese <= 12 &&
+            anno >= 1900 && anno <= 2025)
+    return 0 ;
+}
+
+/**
+ * @brief Stampa tutte le prenotazioni attualmente salvate.
+ *
+ * @param testa_persone Puntatore alla lista dei passeggeri.
+ * @post Viene visualizzato l’elenco con dettagli.
+ */
+void Controlla_Prenotazioni(passptr* testa_persone) {
+
+    if (testa_persone == NULL || *testa_persone == NULL) {
+        puts("\n\033[33mNessuna prenotazione da visualizzare.\033[0m\n");
+        return;
+    }
+
+    stampa_Prenotazioni(*testa_persone);
+}
+
+____________________________
+controlli.h:
+#ifndef CONTROLLI_H_INCLUDED
+#define CONTROLLI_H_INCLUDED
+#include <stdio.h>
+#include <stdlib.h>
+#include "Dati.h"
+
+/**
+ * @brief Controlla che l’input inserito sia un float valido.
+ * @return Valore float acquisito.
+ */
+float is_float();
+
+/**
+ * @brief Controlla che l’input sia un intero senza segno valido.
+ * @return Valore intero positivo acquisito.
+ */
+unsigned int is_unsigned_int();
+/**
+ * @brief Controlla che l’input sia un intero valido.
+ * @return Valore intero acquisito.
+ */
+int is_int();
+
+/**
+ * @brief Verifica che una stringa sia composta solo da lettere.
+ * @param str Stringa da analizzare.
+ * @return 1 se la stringa è alfabetica, 0 altrimenti.
+ */
+unsigned int is_alpha_string(const char *str);
+
+/**
+ * @brief Acquisisce una stringa da input con validazione.
+ * @param valore Buffer di destinazione.
+ * @return Puntatore alla stringa acquisita.
+ */
+char* is_str(char* valore);
+
+/**
+ * @brief Converte una stringa in maiuscolo.
+ * @param str Stringa da convertire.
+ * @return Puntatore alla stringa modificata.
+ */
+char* converte_Stampatello(char* str);
+
+/**
+ * @brief Verifica se la scelta del volo è valida rispetto al numero totale.
+ * @param trovati Numero totale di voli disponibili.
+ * @param scelta Scelta dell’utente.
+ * @return 1 se la scelta è errata, 0 se corretta.
+ */
+unsigned int controllo_Scelta_Volo(unsigned int trovati, unsigned int scelta);
+
+/**
+ * @brief Verifica se la destinazione inserita è valida.
+ * @param str Stringa contenente la destinazione.
+ * @return 0 se valida, 1 se non riconosciuta.
+ */
+int str_valida(const char* str);
+
+/**
+ * @brief Controlla se la data è valida secondo calendario gregoriano.
+ * @param giorno Giorno da verificare.
+ * @param mese Mese da verificare.
+ * @param anno Anno da verificare.
+ * @return 1 se valida, 0 altrimenti.
+ */
+unsigned int giorno_valido(unsigned int giorno, unsigned int mese, unsigned int anno);
+
+/**
+ * @brief Determina se l’età del passeggero è <14 o >=14 anni.
+ * @param nascita Data di nascita.
+ * @return 0 se <14 anni, 1 se >=14 anni, 2 se errore.
+ */
+unsigned int controllo_Eta(date nascita);
+
+/**
+ * @brief Verifica che la data rientri nei limiti imposti dal sistema.
+ * @param giorno Giorno.
+ * @param mese Mese.
+ * @param anno Anno.
+ * @return 0 se valida, valore indefinito altrimenti.
+ */
+int data_Valida(int giorno, int mese, int anno);
+
+/**
+ * @brief Visualizza tutte le prenotazioni esistenti.
+ * @param testa_persone Puntatore alla testa della lista passeggeri.
+ */
+void Controlla_Prenotazioni(passptr* testa_persone);
+#endif // CONTROLLI_H_INCLUDED
+
+____________________________
+input-output.c:
+#include <stdio.h>
+#include <stdlib.h>
+#include<string.h>
+#include "Dati.h"
+#define POSTI_PER_FILA 6
+#define MAX_POSTI 54
+
+/**
+ * @brief Visualizza un banner di benvenuto colorato all'avvio del programma.
+ *
+ * @post Il banner viene stampato a schermo con formattazione ASCII.
+ */
+void stampa_banner_benvenuto() {
+    printf("\n");
+    printf("=====================================\n");
+    printf("      \033[32mSISTEMA DI PRENOTAZIONE\033[0m        \n");
+    printf("        \033[36mBenvenuto a bordo!\033[0m           \n");
+    printf("=====================================\n\n");
+}
+/**
+ * @brief Mostra il menu principale con le opzioni disponibili.
+ *
+ * @post Le voci del menu vengono stampate sulla console.
+ */
+void stampa_menu_principale() {
+    printf("\n");
+    printf("====================================\n");
+    printf("*        \033[36mMENU PRINCIPALE\033[0m           *\n");
+    printf("====================================\n");
+    puts("1) Ricerca voli per categoria");
+    puts("2) Annulla prenotazione del volo");
+    puts("3) Visualizza prenotazioni");
+    puts("4) Termina esecuzione");
+    printf("\nScelta: ");
+}
+/**
+ * @brief Gestisce l'inserimento della destinazione da parte dell'utente e ne verifica la validità.
+ *
+ * @return Una stringa contenente la destinazione valida in stampatello.
+ *
+ * @pre L'utente deve inserire una destinazione tra quelle elencate.
+ * @post Se l'inserimento è corretto, la stringa viene restituita in maiuscolo;
+ *       in caso contrario, la funzione si richiama ricorsivamente.
+ *
+ * @note La stringa viene allocata dinamicamente e deve essere liberata successivamente.
+ */
+char* scelta_destinazione() {
+    unsigned int flag_str = 0;
+    char* str = (char*)malloc(30 * sizeof(char));
+
+    do {
+
+        stampa_menu_destinazioni();
+        scanf("%s", str);
+        converte_Stampatello(str);
+
+        if (str_valida(str) == 0) {
+            flag_str = 0;
+        } else {
+            flag_str = 1;
+            puts("\033[31mERROR: destinazione non valida.\033[0m\n");
+            pulisci_schermo();
+            return scelta_destinazione(); // ricorsione
+        }
+    } while (flag_str == 1);
+
+    return str;
+}
+
+/**
+ * @brief Mostra il menu di selezione delle destinazioni disponibili.
+ *
+ * @post Viene stampata una lista formattata delle città disponibili per la selezione.
+ */
+void stampa_menu_destinazioni() {
+    printf("\n");
+    printf("=====================================\n");
+    printf("*     \033[36mSELEZIONE DESTINAZIONE\033[0m        *\n");
+    printf("=====================================\n");
+    puts("MILANO - ROMA - SOFIA - BERLINO");
+    puts("LONDRA - BARCELLONA - MOSCA - PARIGI");
+    printf("\nInserisci destinazione: ");
+}
+
+/**
+ * @brief Pulisce il buffer dell'input standard per evitare letture sporche.
+ *
+ * @post Eventuali caratteri residui nella stdin vengono scartati.
+ */
+void clear_input_buffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+/**
+ * @brief Esegue una pausa visiva e pulisce il terminale.
+ *
+ * @post Il contenuto della console viene rimosso.
+ */
+void pulisci_schermo(){
+    system ("pause");
+    system("cls");
+}
+
+/**
+ * @brief Stampa le informazioni dettagliate di un volo.
+ *
+ * @param v Puntatore alla struttura del volo da stampare.
+ * @pre `v` deve essere un puntatore valido.
+ * @post Le informazioni vengono mostrate con colori e formattazione.
+ */
+void stampaVolo(voloptr v) {
+    printf("\033[36mCompagnia:\033[0m %s\n", estrai_compagnia(v));
+    printf("\033[36mDestinazione:\033[0m %s\n", estrai_destinazione(v));
+    printf("\033[36mData:\033[0m %02d/%02d/%04d\n", estrai_giorno(v), estrai_mese(v), estrai_anno(v));
+    printf("\033[36mOrario:\033[0m %02d:%02d\n", estrai_ora(v), estrai_minuti(v));
+    printf("\033[36mPrezzo:\033[0m %.2f EUR\n", estrai_prezzo(v));
+    printf("\033[36mPosti:\033[0m %u\n", estrai_posti(v));
+}
+
+/**
+ * @brief Informa l'utente che l'input fornito non è valido.
+ *
+ * @post Viene stampato un messaggio di errore generico.
+ */
+void invalid_Input() {
+    puts("\033[31mInput non valido. Inserisci SI o NO.\033[0m");
+}
+
+/**
+ * @brief Mostra le opzioni di filtro disponibili per la ricerca avanzata di voli.
+ *
+ * @post Le opzioni vengono mostrate a schermo in ordine numerico.
+ */
+void stampa_filtri_ricerca() {
+    printf("=====================================\n");
+    printf("*\033[36m        FILTRI DI RICERCA          \033[0m*\n");
+    printf("=====================================\n");
+    printf("1. Compagnia\n");
+    printf("2. Prezzo massimo\n");
+    printf("3. Entrambe\n");
+}
+
+/**
+ * @brief Chiede all'utente come vuole che il posto venga assegnato.
+ *
+ * @return 1 se manuale, 2 se automatico.
+ * @post La scelta viene validata prima di essere restituita.
+ */
+unsigned int scelta_Assegna_Posto (){
+    printf("\n(1)Vuoi scegliere il posto manualmente(aumento di prezzo del 7%%)\n(2)Vuoi che ti venga assegnato automaticamente\n");
+    unsigned int scelta;
+    do {
+        scelta = is_unsigned_int();
+        if (scelta!=1&&scelta!=2)
+        puts("\033[31mERROR: Invalid input, try again\033[0m");
+    }while(scelta!=1&&scelta!=2);
+    return scelta;
+}
+
+/**
+ * @brief Permette all'utente di selezionare un volo tra quelli disponibili.
+ *
+ * @param v Array di voli filtrati.
+ * @param trovati Numero di voli disponibili.
+ * @return Il volo selezionato.
+ * @post La selezione viene validata ricorsivamente se errata.
+ */
+voloptr scegli_Volo(voloptr v[], unsigned int trovati) {
+    unsigned int i;
+    printf("\nSeleziona il numero del volo: ");
+    i = is_unsigned_int();
+
+    if (controllo_Scelta_Volo(trovati, i) == 1) {
+        return scegli_Volo(v, trovati);  // ricorsione se input errato
+    } else {
+        return v[i - 1];  // selezione corretta
+    }
+}
+
+
+/**
+ * @brief Stampa la mappa dei posti disponibili in un volo.
+ *
+ * @param array Array di posti liberi.
+ * @param n_posti Numero totale di posti disponibili.
+ * @pre L'array deve essere valido e `n_posti > 0`.
+ * @post Mostra visualmente la disponibilità dei posti suddivisi per fila.
+ */
+void stampa_Posti_Disponibili(unsigned int array[], unsigned int n_posti) {
+    if (array == NULL || n_posti == 0) {
+        printf("\033[33mNessun posto disponibile.\033[0m\n");
+        return;
+    }
+
+    int mappa[MAX_POSTI + 1] = {0};
+
+    for (unsigned int i = 0; i < n_posti; i++) {
+        if (array[i] > 0 && array[i] <= MAX_POSTI) {
+            mappa[array[i]] = 1;
+        }
+    }
+
+    printf("\n\033[36m=== MAPPA POSTI DISPONIBILI ===\033[0m\n");
+
+    char fila = 'A';
+    for (unsigned int i = 1; i <= MAX_POSTI; i += POSTI_PER_FILA) {
+        printf("Fila %c  ", fila++);
+
+        for (unsigned int j = 0; j < POSTI_PER_FILA && (i + j) <= MAX_POSTI; j++) {
+            unsigned int posto = i + j;
+
+            if (mappa[posto] == 1)
+                printf("%2u", posto);
+            else
+                printf("\033[31m X\033[0m");  // posto occupato
+
+            if (j < POSTI_PER_FILA - 1 && (i + j + 1) <= MAX_POSTI)
+                printf(" | ");
+        }
+        printf("\n---------------------------------------\n");
+    }
+}
+
+/**
+ * @brief Chiede all'utente se ha bagagli da aggiungere e quale tipo.
+ *
+ * @return Codice della scelta effettuata: 0, 1 o 2.
+ * @post La scelta viene validata.
+ */
+unsigned int Inserisci_Bagaglio() {
+    unsigned int scelta;
+
+    printf("\n\033[36mHai bagagli da aggiungere?\033[0m\n");
+    printf("\033[37m0) No\033[0m\n");
+    printf("\033[37m1) Bagaglio a mano (+10%%)\033[0m\n");
+    printf("\033[37m2) Bagaglio da stiva (<10kg: +12%%, >10kg: +18%%)\033[0m\n");
+
+    do {
+        scelta = is_unsigned_int();
+
+        if (scelta != 0 && scelta != 1 && scelta != 2)
+            puts("\033[31mInput non valido. Riprova.\033[0m");
+
+    } while (scelta != 0 && scelta != 1 && scelta != 2);
+
+    return scelta;
+}
+
+/**
+ * @brief Mostra tutte le prenotazioni effettuate.
+ *
+ * @param testa Puntatore alla lista dei passeggeri.
+ * @return Numero totale di prenotazioni stampate.
+ * @post Ogni prenotazione è visualizzata con i relativi dettagli.
+ */
+unsigned int stampa_Prenotazioni(passptr testa) {
+    unsigned int count = 0;
+
+    if (testa == NULL) {
+        puts("\033[37mNessuna prenotazione disponibile.\033[0m");
+        return 0;
+    }
+
+    printf("\n\033[36m=== ELENCO PRENOTAZIONI ===\033[0m\n");
+
+    passptr tmp = testa;
+    while (tmp != NULL) {
+        printf("\nPrenotazione %u\n", ++count);
+        printf("Nome: %s\n", estrai_Nome_Persona(tmp));
+        printf("Cognome: %s\n", estrai_Cognome_Persona(tmp));
+
+        date nascita = estrai_data_nascita(tmp);
+        printf("Nascita: %02u/%02u/%04u\n",
+               estrai_giorno_nascita(nascita),
+               estrai_mese_nascita(nascita),
+               estrai_anno_nascita(nascita));
+
+        voloptr volo = estrai_indirizzo_biglietto(tmp);
+        if (volo != NULL) {
+            printf("Compagnia: %s\n", estrai_compagnia(volo));
+            printf("Destinazione: %s\n", estrai_destinazione(volo));
+            printf("Posto: %u\n", estrai_Id_Posto_Persona(tmp));
+            printf("Prezzo pagato: %.2f EUR\n", estrai_prezzo_pagato(tmp));
+        }
+
+        tmp = estrai_Persona_Successiva(tmp);
+    }
+
+    return count;
+}
+/**
+ * @brief Rimuove il carattere newline da una stringa acquisita con `fgets`.
+ *
+ * @param str Puntatore alla stringa da modificare.
+ * @post Il terminatore '\n' viene sostituito con '\0', se presente.
+ */
+void rimuovi_newline(char* str) {
+    if (str != NULL)
+        str[strcspn(str, "\n")] = '\0';
+}
+
+____________________________
+input_output.h:
+#ifndef INPUT-OUTPUT_H_INCLUDED
+#define INPUT-OUTPUT_H_INCLUDED
+#include <stdio.h>
+#include <stdlib.h>
+#include "Dati.h"
+
+/**
+ * @brief Stampa il banner iniziale di benvenuto all'avvio del programma.
+ */
+void stampa_banner_benvenuto();
+/**
+ * @brief Visualizza il menu principale con le opzioni disponibili.
+ */
+void stampa_menu_principale();
+/**
+ * @brief Pulisce il buffer dell'input standard per evitare letture indesiderate.
+ */
+void clear_input_buffer();
+
+/**
+ * @brief Esegue una pausa visiva e pulisce il contenuto del terminale.
+ */
+void pulisci_schermo();
+
+/**
+ * @brief Stampa tutte le informazioni dettagliate di un volo.
+ * @param v Puntatore alla struttura del volo da visualizzare.
+ */
+void stampaVolo(voloptr);
+/**
+ * @brief Gestisce l'inserimento della destinazione da parte dell'utente e ne verifica la validità.
+ * @return Puntatore a stringa contenente la destinazione validata.
+ */
+char* scelta_destinazione();
+/**
+ * @brief Mostra le destinazioni disponibili per la selezione.
+ */
+void stampa_menu_destinazioni();
+/**
+ * @brief Visualizza un messaggio generico per input non valido.
+ */
+void invalid_Input();
+/**
+ * @brief Mostra le opzioni di filtro disponibili per la ricerca avanzata di voli.
+ */
+void stampa_filtri_ricerca();
+/**
+ * @brief Chiede all'utente la modalità di assegnazione del posto.
+ * @return 1 per scelta manuale, 2 per assegnazione automatica.
+ */
+unsigned int scelta_Assegna_Posto ();
+
+/**
+ * @brief Consente all'utente di scegliere il volo da una lista disponibile.
+ * @param v Array di voli filtrati.
+ * @param trovati Numero di voli disponibili.
+ * @return Puntatore al volo selezionato.
+ */
+voloptr scegli_Volo(voloptr v[], unsigned int trovati);
+/**
+ * @brief Mostra visivamente i posti disponibili suddivisi per fila.
+ * @param array Array contenente i posti liberi.
+ * @param n_posti Numero totale di posti disponibili.
+ */
+void stampa_Posti_Disponibili(unsigned int array[], unsigned int n_posti);
+/**
+ * @brief Chiede all'utente se vuole aggiungere bagagli e quale tipo.
+ * @return Codice della scelta: 0, 1 o 2.
+ */
+unsigned int Inserisci_Bagaglio();
+/**
+ * @brief Visualizza tutte le prenotazioni effettuate.
+ * @param testa Puntatore alla lista dei passeggeri.
+ * @return Numero totale di prenotazioni stampate.
+ */
+unsigned int stampa_Prenotazioni(passptr);
+/**
+ * @brief Rimuove il carattere newline da una stringa acquisita con fgets.
+ * @param str Puntatore alla stringa da modificare.
+ */
+void rimuovi_newline(char*);
+
+#endif // INPUT-OUTPUT_H_INCLUDED
+
+____________________________

@@ -1,0 +1,77 @@
+\doxysection{Persona Struct Reference}
+\hypertarget{struct_persona}{}\label{struct_persona}\index{Persona@{Persona}}
+
+
+Rappresenta un passeggero con dati anagrafici e volo associato.  
+
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{struct_persona_ac6b5e345172f6b2b8251d84ef72011c3}{nome}} \mbox{[}\mbox{\hyperlink{_dati_8h_a73e89d677e610f47bc1785d13795ada0}{name\+\_\+size}}\mbox{]}
+\item 
+char \mbox{\hyperlink{struct_persona_adea8cbd63768d5edc43d29ee8fa52d66}{cognome}} \mbox{[}\mbox{\hyperlink{_dati_8h_a73e89d677e610f47bc1785d13795ada0}{name\+\_\+size}}\mbox{]}
+\item 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} \mbox{\hyperlink{struct_persona_aa5be1d2a9f4ec0dd6dfbec6aab9f61b5}{nascita}}
+\item 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \mbox{\hyperlink{struct_persona_a6a4f4afee95bf071228299a0993f1cc0}{biglietto}}
+\item 
+unsigned int \mbox{\hyperlink{struct_persona_ac4622866cff9c6a16379cf296d3555e0}{id\+\_\+posto}}
+\item 
+float \mbox{\hyperlink{struct_persona_a504ec65a6c177693d764c8536119d3d9}{prezzo\+\_\+\+Pagato}}
+\item 
+struct \mbox{\hyperlink{struct_persona}{Persona}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_persona_a141893c5fee0c35ce60ab90cfff246cf}{passptr}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Rappresenta un passeggero con dati anagrafici e volo associato. 
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_persona_a6a4f4afee95bf071228299a0993f1cc0}\index{Persona@{Persona}!biglietto@{biglietto}}
+\index{biglietto@{biglietto}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{biglietto}{biglietto}}
+{\footnotesize\ttfamily \label{struct_persona_a6a4f4afee95bf071228299a0993f1cc0} 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} Persona\+::biglietto}
+
+\doxylink{struct_volo}{Volo} associato alla prenotazione. \Hypertarget{struct_persona_adea8cbd63768d5edc43d29ee8fa52d66}\index{Persona@{Persona}!cognome@{cognome}}
+\index{cognome@{cognome}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{cognome}{cognome}}
+{\footnotesize\ttfamily \label{struct_persona_adea8cbd63768d5edc43d29ee8fa52d66} 
+char Persona\+::cognome\mbox{[}\mbox{\hyperlink{_dati_8h_a73e89d677e610f47bc1785d13795ada0}{name\+\_\+size}}\mbox{]}}
+
+Cognome del passeggero. \Hypertarget{struct_persona_ac4622866cff9c6a16379cf296d3555e0}\index{Persona@{Persona}!id\_posto@{id\_posto}}
+\index{id\_posto@{id\_posto}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{id\_posto}{id\_posto}}
+{\footnotesize\ttfamily \label{struct_persona_ac4622866cff9c6a16379cf296d3555e0} 
+unsigned int Persona\+::id\+\_\+posto}
+
+Numero del posto assegnato. \Hypertarget{struct_persona_aa5be1d2a9f4ec0dd6dfbec6aab9f61b5}\index{Persona@{Persona}!nascita@{nascita}}
+\index{nascita@{nascita}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{nascita}{nascita}}
+{\footnotesize\ttfamily \label{struct_persona_aa5be1d2a9f4ec0dd6dfbec6aab9f61b5} 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} Persona\+::nascita}
+
+Data di nascita (puntatore a {\ttfamily \doxylink{struct_d_a_t_a}{DATA}}). \Hypertarget{struct_persona_ac6b5e345172f6b2b8251d84ef72011c3}\index{Persona@{Persona}!nome@{nome}}
+\index{nome@{nome}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{nome}{nome}}
+{\footnotesize\ttfamily \label{struct_persona_ac6b5e345172f6b2b8251d84ef72011c3} 
+char Persona\+::nome\mbox{[}\mbox{\hyperlink{_dati_8h_a73e89d677e610f47bc1785d13795ada0}{name\+\_\+size}}\mbox{]}}
+
+Nome del passeggero. \Hypertarget{struct_persona_a141893c5fee0c35ce60ab90cfff246cf}\index{Persona@{Persona}!passptr@{passptr}}
+\index{passptr@{passptr}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{passptr}{passptr}}
+{\footnotesize\ttfamily \label{struct_persona_a141893c5fee0c35ce60ab90cfff246cf} 
+struct \mbox{\hyperlink{struct_persona}{Persona}}\texorpdfstring{$\ast$}{*} Persona\+::passptr}
+
+Collegamento al prossimo passeggero nella lista. \Hypertarget{struct_persona_a504ec65a6c177693d764c8536119d3d9}\index{Persona@{Persona}!prezzo\_Pagato@{prezzo\_Pagato}}
+\index{prezzo\_Pagato@{prezzo\_Pagato}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{prezzo\_Pagato}{prezzo\_Pagato}}
+{\footnotesize\ttfamily \label{struct_persona_a504ec65a6c177693d764c8536119d3d9} 
+float Persona\+::prezzo\+\_\+\+Pagato}
+
+Prezzo finale pagato dal passeggero. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\mbox{\hyperlink{_dati_8c}{Dati.\+c}}\end{DoxyCompactItemize}

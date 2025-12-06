@@ -1,0 +1,53 @@
+\doxysection{C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\+Funzioni.h}
+\hypertarget{_funzioni_8h_source}{}\label{_funzioni_8h_source}\mbox{\hyperlink{_funzioni_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ FUNZIONI\_H\_INCLUDED}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ FUNZIONI\_H\_INCLUDED}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_dati_8h}{Dati.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_funzioni_8h_a23907d6241b71c01de1e997504ad93b8}{categoria}}\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ COMPAGNIA,}
+\DoxyCodeLine{00023\ \ \ \ \ DESTINAZIONE,}
+\DoxyCodeLine{00024\ \ \ \ \ PREZZO}
+\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00033\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_funzioni_8h_abe131b652be34faa5044c4f7f007386d}{menu}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ testa,\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ testa\_persone);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00042\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_funzioni_8h_a65b89e39df7e6c80d2a6650abf7b62bf}{Ricerca}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ destinazione,\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ testa,\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ testa\_persone);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00049\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ \mbox{\hyperlink{_funzioni_8h_ae00e10d9c5739c14c6ed73f6173b1d75}{Insertion\_Sort\_Data}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ testa);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00057\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ \mbox{\hyperlink{_funzioni_8h_a89329ff48ac74bbf2e90b13e68dc0e49}{Insertion\_Sort\_Orario}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ testa);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00066\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_funzioni_8h_a6730ec2e396840960c2f1976fa11f19e}{menu\_Sottoricerca}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ testa,\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dest\_fissa);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00076\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_funzioni_8h_a8121c0edd5287bacf816a50e921dd6d5}{cerca\_Per\_Compagnia}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ testa,\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ target,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dest);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00086\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_funzioni_8h_a11c84871801d6ca7b5bef4836889bd56}{cerca\_Per\_Prezzo}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ testa,\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p,\ \textcolor{keywordtype}{float}\ prezzo\_max,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dest);}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00097\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_funzioni_8h_a7048d96d1a0658db65e4c954edec0cd9}{cerca\_Per\_Entrambe}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ testa,\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p,\ \textcolor{keywordtype}{float}\ prezzo\_max,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ target,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dest);}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00104\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}*\ \mbox{\hyperlink{_funzioni_8h_ae30dac325b99ed31c42c2c1c284b47be}{genera\_Posti\_Liberi}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ posti\_Per\_Volo);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00112\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_funzioni_8h_abaff3fa0ab05317274e5ff97532d870f}{assegna\_Posto\_Manuale}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ array[],\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ posti\_Per\_Volo);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00120\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_funzioni_8h_a73831ce314439f26f7f8ea1213095cb4}{assegna\_Posto\_Automatico}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ array[],\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ posti\_Per\_Volo);}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00128\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}*\ \mbox{\hyperlink{_funzioni_8h_a8b4919f59f91ace899e43b01bc2d30da}{copia\_array}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ array[],\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ n\_posti);}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00136\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_funzioni_8h_a3ad5701b13e68e49ce45bea258a7a264}{rimuovi\_Posto}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ array[],\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}*\ n\_posti,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ scelta);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00145\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_funzioni_8h_a6beadc457b263e54db190efb1001f8d0}{Prenota\_Volo}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v[],\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ testa\_persone,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ trovati);}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00155\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ \mbox{\hyperlink{_funzioni_8h_ac29553129e3ef20673eacdd912b35966}{associa\_Biglietto}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ giorno,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ mese);}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00162\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{_funzioni_8h_a381719db7874a17f1bc01bd43863dde0}{calcolo\_Bagaglio\_Da\_Stiva}}(\textcolor{keywordtype}{float}\ prezzo);}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00169\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{_funzioni_8h_ac3cca6cfcd08ab7bc3c152e31bde946f}{calcolo\_Bagaglio\_A\_Mano}}(\textcolor{keywordtype}{float}\ prezzo);}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00177\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_funzioni_8h_a26c233f65524be6c275876a104e8161e}{reinserisci\_posto\_ordinato}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ array[],\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}*\ n\_posti,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ posto);}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ FUNZIONI\_H\_INCLUDED}}
+
+\end{DoxyCode}

@@ -1,0 +1,988 @@
+\doxysection{C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\+Dati.c File Reference}
+\hypertarget{_dati_8c}{}\label{_dati_8c}\index{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/Dati.c@{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/Dati.c}}
+
+
+Implementazione delle funzioni di gestione delle strutture dati principali.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include "{}File.\+h"{}}\newline
+{\ttfamily \#include "{}Funzioni.\+h"{}}\newline
+{\ttfamily \#include "{}Dati.\+h"{}}\newline
+{\ttfamily \#include "{}Controlli.\+h"{}}\newline
+{\ttfamily \#include "{}Input-\/\+Output.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_d_a_t_a}{DATA}}
+\begin{DoxyCompactList}\small\item\em Rappresenta una data del calendario (giorno, mese, anno). \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{struct_o_r_a_r_i_o}{ORARIO}}
+\begin{DoxyCompactList}\small\item\em Rappresenta l\textquotesingle{}orario di partenza di un volo. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{struct_persona}{Persona}}
+\begin{DoxyCompactList}\small\item\em Rappresenta un passeggero con dati anagrafici e volo associato. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{struct_volo}{Volo}}
+\begin{DoxyCompactList}\small\item\em Rappresenta un volo aereo con informazioni dettagliate. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} \mbox{\hyperlink{_dati_8c_aefb97e44a601b27d3020d22db714d4f7}{define\+\_\+data}} ()
+\begin{DoxyCompactList}\small\item\em Genera una data valida casuale per un volo. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{_dati_8c_a31e0ebb707e21391761c466cd3a90c5f}{define\+\_\+prezzo}} ()
+\begin{DoxyCompactList}\small\item\em Calcola un prezzo casuale per un volo. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}} \mbox{\hyperlink{_dati_8c_ac94ebdad3a61a12211d96eabc6863e6e}{define\+\_\+ora}} ()
+\begin{DoxyCompactList}\small\item\em Genera un orario casuale. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_dati_8c_a2a247fc2f687d23b572a9e4ffff838d3}{define\+\_\+compagnia}} (enum \mbox{\hyperlink{_dati_8h_a1b354b8f93a34e8399d0019048316c5c}{comp\+\_\+list}} comp)
+\begin{DoxyCompactList}\small\item\em Genera un orario casuale. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_dati_8c_aa768d6d6d53de07a69144ea32943878a}{define\+\_\+destinazione}} (enum \mbox{\hyperlink{_dati_8h_af9170d5ffc1685d0ff2b6dd0d27754b7}{dest\+\_\+list}} dest)
+\begin{DoxyCompactList}\small\item\em Restituisce la destinazione testuale in base all\textquotesingle{}enum. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_dati_8c_a4b8c3527c3655d25f418f0af6f9b1631}{define\+\_\+posti}} ()
+\begin{DoxyCompactList}\small\item\em Genera casualmente il numero di posti disponibili per un volo. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_dati_8c_ac0d5a49d7dea26fcbb6e1a248ea3d636}{define\+\_\+\+Posto}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v, \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p)
+\begin{DoxyCompactList}\small\item\em Gestisce l\textquotesingle{}assegnazione del posto al passeggero. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_dati_8c_a7eb88a981f60c34366628a2cb8c15a8e}{define\+\_\+nome}} ()
+\begin{DoxyCompactList}\small\item\em Richiede l\textquotesingle{}inserimento del nome da parte dell\textquotesingle{}utente. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_dati_8c_a767216edc27d037512e4c84e99beb283}{define\+\_\+cognome}} ()
+\begin{DoxyCompactList}\small\item\em Richiede l\textquotesingle{}inserimento del cognome da parte dell\textquotesingle{}utente. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} \mbox{\hyperlink{_dati_8c_a464c8fb6f1b293a1ca604962b414b079}{define\+\_\+\+Data\+\_\+\+Nascita}} ()
+\begin{DoxyCompactList}\small\item\em Richiede e valida la data di nascita inserita manualmente dall\textquotesingle{}utente. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_dati_8c_a666d265b9b49e93e226c1704ee46a886}{estrai\+\_\+compagnia}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae la compagnia dal volo. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_dati_8c_a4895ef576ceffcfa5ea28f68beb04418}{estrai\+\_\+destinazione}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae la destinazione dal volo. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_dati_8c_afebaae5e00d9f26ea0bb6cfdc200ecc7}{estrai\+\_\+posti}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae il numero di posti disponibili. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{_dati_8c_a4df16b48fe8e31324b195ceef45ad70f}{estrai\+\_\+prezzo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae il prezzo associato a un volo. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_a1a5a710656dab9639afdff2c4c3a8722}{estrai\+\_\+giorno}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae il giorno dalla data del volo. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_a7302c57342e4079545bf0708bcdd0231}{estrai\+\_\+mese}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae il mese dalla data del volo. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_af669a5fc765c87c1a5f111c571b7475b}{estrai\+\_\+anno}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae l\textquotesingle{}anno dalla data del volo. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} \mbox{\hyperlink{_dati_8c_ab1071c6dbc96e818c1a9c2cbc9cf164e}{estrai\+\_\+data}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae la data completa del volo. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_adc640629f2fb041bb29ddb40aa6f7c1f}{estrai\+\_\+giorno\+\_\+nascita}} (\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} p)
+\begin{DoxyCompactList}\small\item\em Estrae il giorno di nascita da una struttura {\ttfamily date}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_af5e96da981ed423113df365d934e5a20}{estrai\+\_\+mese\+\_\+nascita}} (\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} p)
+\begin{DoxyCompactList}\small\item\em Estrae il mese di nascita da una struttura {\ttfamily date}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_a639a08d6729a1f1e15c5c252ccb93759}{estrai\+\_\+anno\+\_\+nascita}} (\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} p)
+\begin{DoxyCompactList}\small\item\em Estrae l’anno di nascita da una struttura {\ttfamily date}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} \mbox{\hyperlink{_dati_8c_acd24541b07ce0fe5f93ed7b883bb9027}{estrai\+\_\+data\+\_\+nascita}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p)
+\begin{DoxyCompactList}\small\item\em Estrae la data di nascita da una struttura \doxylink{struct_persona}{Persona}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_a007e81c95594d8a29265a978b70b2866}{estrai\+\_\+ora}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae l’orario di partenza (ora) del volo. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_a16971ed2f1d809153232d1e0eb4ac6ef}{estrai\+\_\+minuti}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae i minuti dell’orario di partenza. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}} \mbox{\hyperlink{_dati_8c_a54043bfb7aa0d674269b029cb8ebcdfc}{estrai\+\_\+orario}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae la struttura {\ttfamily tempo} (orario) del volo. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_dati_8c_a3a6fd8e2fe4de96a26d47ed3cc226b09}{estrai\+\_\+\+Nome\+\_\+\+Persona}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p)
+\begin{DoxyCompactList}\small\item\em Estrae il nome del passeggero. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_dati_8c_a5f5844e284ac8168b98c04f38c6783b1}{estrai\+\_\+\+Cognome\+\_\+\+Persona}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p)
+\begin{DoxyCompactList}\small\item\em Estrae il cognome del passeggero. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_dati_8c_abc8abf8abc5a139696f64e06b9ea5461}{estrai\+\_\+\+Id\+\_\+\+Posto\+\_\+\+Persona}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p)
+\begin{DoxyCompactList}\small\item\em Estrae l’\+ID del posto assegnato a un passeggero. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \mbox{\hyperlink{_dati_8c_acf86eec8e65b86ce5147fa1ca5ebbb58}{estrai\+\_\+indirizzo\+\_\+biglietto}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p)
+\begin{DoxyCompactList}\small\item\em Estrae il volo associato al passeggero. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{_dati_8c_a135cec998e99e7789835dce5022dca90}{estrai\+\_\+prezzo\+\_\+pagato}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p)
+\begin{DoxyCompactList}\small\item\em Estrae il prezzo effettivamente pagato dal passeggero. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_dati_8c_a0781218f9d42e621e064a11ce854ef0b}{estrai\+\_\+\+Persona\+\_\+\+Successiva}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p)
+\begin{DoxyCompactList}\small\item\em Estrae il passeggero successivo nella lista. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \mbox{\hyperlink{_dati_8c_a9374e989bdd79219c09d6530ae9061f4}{estrai\+\_\+nodo\+\_\+successivo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Estrae il volo successivo nella lista dei voli. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \mbox{\hyperlink{_dati_8c_a7018537f80b6f2181f4975500faeb788}{estrai\+\_\+nodo\+\_\+attuale}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Restituisce il volo corrente (identità). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_dati_8c_a4977b10d63e91d808e2eb06d025a4bb4}{assegna\+\_\+biglietto}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p, \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} selezionato)
+\begin{DoxyCompactList}\small\item\em Assegna un volo a un passeggero. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_dati_8c_a0626239740e491902f056ceb35c6095d}{assegna\+\_\+nodo\+\_\+successivo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v, \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} successivo)
+\begin{DoxyCompactList}\small\item\em Collega il volo {\ttfamily v} al volo successivo. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_dati_8c_ab3ca19a45c8fba56526e3b04ee6207ad}{Crea\+Lista\+\_\+\+Volo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \texorpdfstring{$\ast$}{*}t\+Ptr)
+\begin{DoxyCompactList}\small\item\em Genera e crea una lista di voli. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} \mbox{\hyperlink{_dati_8c_a7239a1f60587094ec7bfdc442338c811}{crea\+\_\+\+Data}} (int giorno, int mese, int anno)
+\begin{DoxyCompactList}\small\item\em Crea una nuova struttura {\ttfamily \doxylink{struct_d_a_t_a}{DATA}} con giorno, mese e anno. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_a9360d47c10786ce1943e178d2ea41869}{confronta\+\_\+\+Date}} (\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} d1, \mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} d2)
+\begin{DoxyCompactList}\small\item\em Confronta due date in ordine cronologico. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_dati_8c_aad78925d72c88707417f4fcc2cbe411d}{confronta\+\_\+orario}} (\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}} t1, \mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}} t2)
+\begin{DoxyCompactList}\small\item\em Confronta due orari. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_dati_8c_aa96837bfc5f39edb171c4513b485326d}{Crea\+\_\+\+Nodo\+\_\+\+Persona}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \texorpdfstring{$\ast$}{*}t\+Ptr, \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v, int posti\+Casuali\mbox{[}$\,$\mbox{]}, int lunghezza\+Posti\+Causali)
+\begin{DoxyCompactList}\small\item\em Crea e inserisce un nodo passeggero nella lista. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{_dati_8c_a992b3814df4f5d31d7bf4ac0d12e9dcf}{Bagaglio}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} p, \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} v)
+\begin{DoxyCompactList}\small\item\em Calcola incremento di prezzo in base al bagaglio scelto. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \mbox{\hyperlink{_dati_8c_aeff54f8e2c6125e403e9b44efaef1fbc}{cancella\+Volo}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \texorpdfstring{$\ast$}{*}testa\+\_\+persone)
+\begin{DoxyCompactList}\small\item\em Cancella una prenotazione selezionata dall’utente. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_dati_8c_a8048bd67acfb3a79a2a2cacb8d628115}{libera\+\_\+lista\+\_\+voli}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \texorpdfstring{$\ast$}{*}testa)
+\begin{DoxyCompactList}\small\item\em Libera la memoria occupata dalla lista dei voli. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_dati_8c_a81a6b804d708cb2ad7359e0118bc4386}{libera\+\_\+lista\+\_\+passeggeri}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \texorpdfstring{$\ast$}{*}testa)
+\begin{DoxyCompactList}\small\item\em Libera la memoria occupata dalla lista dei passeggeri. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementazione delle funzioni di gestione delle strutture dati principali. 
+
+Questo file contiene tutte le funzioni relative a\+:
+\begin{DoxyItemize}
+\item Generazione randomica di voli e passeggeri
+\item Allocazione dinamica delle strutture {\ttfamily \doxylink{struct_volo}{Volo}}, {\ttfamily \doxylink{struct_persona}{Persona}}, {\ttfamily \doxylink{struct_d_a_t_a}{DATA}}, {\ttfamily \doxylink{struct_o_r_a_r_i_o}{ORARIO}}
+\item Funzioni di estrazione, confronto e navigazione nelle liste
+\item Assegnazione dei posti e calcolo del prezzo finale
+\item Gestione completa delle prenotazioni e della memoria
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Le funzioni qui definite operano sulle strutture astratte descritte in {\ttfamily \doxylink{_dati_8h}{Dati.\+h}}. 
+\end{DoxyNote}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_dati_8c_a4977b10d63e91d808e2eb06d025a4bb4}\index{Dati.c@{Dati.c}!assegna\_biglietto@{assegna\_biglietto}}
+\index{assegna\_biglietto@{assegna\_biglietto}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{assegna\_biglietto()}{assegna\_biglietto()}}
+{\footnotesize\ttfamily \label{_dati_8c_a4977b10d63e91d808e2eb06d025a4bb4} 
+void assegna\+\_\+biglietto (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{, }\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{selezionato}{}\end{DoxyParamCaption})}
+
+
+
+Assegna un volo a un passeggero. 
+
+Assegna il volo selezionato al passeggero.
+
+Imposta il campo {\ttfamily biglietto} del passeggero con il volo selezionato.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em p} & Puntatore al passeggero. \\
+\hline
+\mbox{\texttt{ in}}  & {\em selezionato} & Puntatore al volo scelto. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_dati_8c_a0626239740e491902f056ceb35c6095d}\index{Dati.c@{Dati.c}!assegna\_nodo\_successivo@{assegna\_nodo\_successivo}}
+\index{assegna\_nodo\_successivo@{assegna\_nodo\_successivo}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{assegna\_nodo\_successivo()}{assegna\_nodo\_successivo()}}
+{\footnotesize\ttfamily \label{_dati_8c_a0626239740e491902f056ceb35c6095d} 
+void assegna\+\_\+nodo\+\_\+successivo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{, }\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{successivo}{}\end{DoxyParamCaption})}
+
+
+
+Collega il volo {\ttfamily v} al volo successivo. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em v} & Puntatore al volo da collegare. \\
+\hline
+\mbox{\texttt{ in}}  & {\em successivo} & Puntatore al volo successivo. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_dati_8c_a992b3814df4f5d31d7bf4ac0d12e9dcf}\index{Dati.c@{Dati.c}!Bagaglio@{Bagaglio}}
+\index{Bagaglio@{Bagaglio}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{Bagaglio()}{Bagaglio()}}
+{\footnotesize\ttfamily \label{_dati_8c_a992b3814df4f5d31d7bf4ac0d12e9dcf} 
+float Bagaglio (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{, }\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Calcola incremento di prezzo in base al bagaglio scelto. 
+
+Calcola l�incremento sul prezzo per bagagli aggiuntivi.
+
+Determina la maggiorazione in base a bagaglio a mano o da stiva. Restituisce l’incremento da sommare al prezzo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & Puntatore al passeggero. \\
+\hline
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+float Incremento di prezzo. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_aeff54f8e2c6125e403e9b44efaef1fbc}\index{Dati.c@{Dati.c}!cancellaVolo@{cancellaVolo}}
+\index{cancellaVolo@{cancellaVolo}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{cancellaVolo()}{cancellaVolo()}}
+{\footnotesize\ttfamily \label{_dati_8c_aeff54f8e2c6125e403e9b44efaef1fbc} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} cancella\+Volo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \texorpdfstring{$\ast$}{*}}]{testa\+\_\+persone}{}\end{DoxyParamCaption})}
+
+
+
+Cancella una prenotazione selezionata dall’utente. 
+
+Cancella un volo dalla lista prenotazioni.
+
+Rimuove un nodo passeggero dalla lista e reinserisce il posto nel volo. Aggiorna il file delle prenotazioni.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em testa\+\_\+persone} & Puntatore alla testa della lista passeggeri. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lista aggiornata dopo rimozione. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a9360d47c10786ce1943e178d2ea41869}\index{Dati.c@{Dati.c}!confronta\_Date@{confronta\_Date}}
+\index{confronta\_Date@{confronta\_Date}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{confronta\_Date()}{confronta\_Date()}}
+{\footnotesize\ttfamily \label{_dati_8c_a9360d47c10786ce1943e178d2ea41869} 
+int confronta\+\_\+\+Date (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}}]{d1}{, }\item[{\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}}]{d2}{}\end{DoxyParamCaption})}
+
+
+
+Confronta due date in ordine cronologico. 
+
+Confronta due date.
+
+Verifica l’ordine tra due strutture {\ttfamily date} comparando anno, mese e giorno.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em d1} & Prima data. \\
+\hline
+\mbox{\texttt{ in}}  & {\em d2} & Seconda data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+-\/1 se d1 \texorpdfstring{$<$}{<} d2, 1 se d1 \texorpdfstring{$>$}{>} d2, 0 se uguali. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_aad78925d72c88707417f4fcc2cbe411d}\index{Dati.c@{Dati.c}!confronta\_orario@{confronta\_orario}}
+\index{confronta\_orario@{confronta\_orario}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{confronta\_orario()}{confronta\_orario()}}
+{\footnotesize\ttfamily \label{_dati_8c_aad78925d72c88707417f4fcc2cbe411d} 
+int confronta\+\_\+orario (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}}}]{t1}{, }\item[{\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}}}]{t2}{}\end{DoxyParamCaption})}
+
+
+
+Confronta due orari. 
+
+Ordina due strutture {\ttfamily tempo} secondo ora e minuti.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em t1} & Primo orario. \\
+\hline
+\mbox{\texttt{ in}}  & {\em t2} & Secondo orario. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+-\/1 se t1 \texorpdfstring{$<$}{<} t2, 1 se t1 \texorpdfstring{$>$}{>} t2, 0 se uguali. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a7239a1f60587094ec7bfdc442338c811}\index{Dati.c@{Dati.c}!crea\_Data@{crea\_Data}}
+\index{crea\_Data@{crea\_Data}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{crea\_Data()}{crea\_Data()}}
+{\footnotesize\ttfamily \label{_dati_8c_a7239a1f60587094ec7bfdc442338c811} 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} crea\+\_\+\+Data (\begin{DoxyParamCaption}\item[{int}]{giorno}{, }\item[{int}]{mese}{, }\item[{int}]{anno}{}\end{DoxyParamCaption})}
+
+
+
+Crea una nuova struttura {\ttfamily \doxylink{struct_d_a_t_a}{DATA}} con giorno, mese e anno. 
+
+Crea una nuova struttura data con giorno, mese e anno.
+
+Alloca memoria e imposta i valori forniti manualmente.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em giorno} & Giorno (1–31). \\
+\hline
+\mbox{\texttt{ in}}  & {\em mese} & Mese (1–12). \\
+\hline
+\mbox{\texttt{ in}}  & {\em anno} & Anno (1900–2025). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla nuova struttura {\ttfamily date}. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_aa96837bfc5f39edb171c4513b485326d}\index{Dati.c@{Dati.c}!Crea\_Nodo\_Persona@{Crea\_Nodo\_Persona}}
+\index{Crea\_Nodo\_Persona@{Crea\_Nodo\_Persona}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{Crea\_Nodo\_Persona()}{Crea\_Nodo\_Persona()}}
+{\footnotesize\ttfamily \label{_dati_8c_aa96837bfc5f39edb171c4513b485326d} 
+void Crea\+\_\+\+Nodo\+\_\+\+Persona (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \texorpdfstring{$\ast$}{*}}]{t\+Ptr}{, }\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{, }\item[{int}]{posti\+Casuali}{\mbox{[}$\,$\mbox{]}, }\item[{int}]{lunghezza\+Posti\+Causali}{}\end{DoxyParamCaption})}
+
+
+
+Crea e inserisce un nodo passeggero nella lista. 
+
+Raccoglie nome, cognome, data di nascita, assegna posto e calcola prezzo. Inserisce il passeggero in coda alla lista.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em t\+Ptr} & Puntatore alla testa della lista passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em v} & \doxylink{struct_volo}{Volo} selezionato. \\
+\hline
+\mbox{\texttt{ in}}  & {\em posti\+Casuali} & Array di posti liberi. \\
+\hline
+\mbox{\texttt{ in}}  & {\em lunghezza\+Posti\+Causali} & Numero di posti totali. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_dati_8c_ab3ca19a45c8fba56526e3b04ee6207ad}\index{Dati.c@{Dati.c}!CreaLista\_Volo@{CreaLista\_Volo}}
+\index{CreaLista\_Volo@{CreaLista\_Volo}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{CreaLista\_Volo()}{CreaLista\_Volo()}}
+{\footnotesize\ttfamily \label{_dati_8c_ab3ca19a45c8fba56526e3b04ee6207ad} 
+void Crea\+Lista\+\_\+\+Volo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \texorpdfstring{$\ast$}{*}}]{t\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Genera e crea una lista di voli. 
+
+Alloca dinamicamente nodi volo con dati casuali (compagnia, destinazione, data, orario, prezzo, posti). Inserisce ogni nodo nella lista collegata mantenendo ordine di creazione.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em t\+Ptr} & Puntatore alla testa della lista voli. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_dati_8c_a767216edc27d037512e4c84e99beb283}\index{Dati.c@{Dati.c}!define\_cognome@{define\_cognome}}
+\index{define\_cognome@{define\_cognome}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_cognome()}{define\_cognome()}}
+{\footnotesize\ttfamily \label{_dati_8c_a767216edc27d037512e4c84e99beb283} 
+char \texorpdfstring{$\ast$}{*} define\+\_\+cognome (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Richiede l\textquotesingle{}inserimento del cognome da parte dell\textquotesingle{}utente. 
+
+Alloca dinamicamente una stringa, acquisisce input via {\ttfamily fgets()} e rimuove il newline finale.
+
+\begin{DoxyReturn}{Returns}
+char\texorpdfstring{$\ast$}{*} Puntatore alla stringa contenente il cognome. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a2a247fc2f687d23b572a9e4ffff838d3}\index{Dati.c@{Dati.c}!define\_compagnia@{define\_compagnia}}
+\index{define\_compagnia@{define\_compagnia}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_compagnia()}{define\_compagnia()}}
+{\footnotesize\ttfamily \label{_dati_8c_a2a247fc2f687d23b572a9e4ffff838d3} 
+const char \texorpdfstring{$\ast$}{*} define\+\_\+compagnia (\begin{DoxyParamCaption}\item[{enum \mbox{\hyperlink{_dati_8h_a1b354b8f93a34e8399d0019048316c5c}{comp\+\_\+list}}}]{comp}{}\end{DoxyParamCaption})}
+
+
+
+Genera un orario casuale. 
+
+Crea dinamicamente un oggetto {\ttfamily tempo} con valori validi per ora e minuti.
+
+\begin{DoxyReturn}{Returns}
+tempo Puntatore alla struttura {\ttfamily \doxylink{struct_o_r_a_r_i_o}{ORARIO}} allocata. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_aefb97e44a601b27d3020d22db714d4f7}\index{Dati.c@{Dati.c}!define\_data@{define\_data}}
+\index{define\_data@{define\_data}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_data()}{define\_data()}}
+{\footnotesize\ttfamily \label{_dati_8c_aefb97e44a601b27d3020d22db714d4f7} 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} define\+\_\+data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Genera una data valida casuale per un volo. 
+
+Genera una data casuale valida per un volo.
+
+La funzione alloca dinamicamente una struttura {\ttfamily date} e assegna giorno, mese e anno tenendo conto dei limiti del calendario (compresi anni bisestili).
+
+\begin{DoxyReturn}{Returns}
+date Puntatore alla struttura {\ttfamily \doxylink{struct_d_a_t_a}{DATA}} contenente la data generata. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a464c8fb6f1b293a1ca604962b414b079}\index{Dati.c@{Dati.c}!define\_Data\_Nascita@{define\_Data\_Nascita}}
+\index{define\_Data\_Nascita@{define\_Data\_Nascita}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_Data\_Nascita()}{define\_Data\_Nascita()}}
+{\footnotesize\ttfamily \label{_dati_8c_a464c8fb6f1b293a1ca604962b414b079} 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} define\+\_\+\+Data\+\_\+\+Nascita (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Richiede e valida la data di nascita inserita manualmente dall\textquotesingle{}utente. 
+
+Genera una data di nascita valida inserita manualmente dall\textquotesingle{}utente.
+
+La funzione verifica giorno, mese e anno usando {\ttfamily \doxylink{_controlli_8c_a5b5ad2907db74d27491c692a02634ae9}{is\+\_\+int()}} e controlla che la data sia valida. In caso contrario, richiede nuovo inserimento.
+
+\begin{DoxyReturn}{Returns}
+date Puntatore alla struttura {\ttfamily \doxylink{struct_d_a_t_a}{DATA}} compilata e allocata. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_aa768d6d6d53de07a69144ea32943878a}\index{Dati.c@{Dati.c}!define\_destinazione@{define\_destinazione}}
+\index{define\_destinazione@{define\_destinazione}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_destinazione()}{define\_destinazione()}}
+{\footnotesize\ttfamily \label{_dati_8c_aa768d6d6d53de07a69144ea32943878a} 
+const char \texorpdfstring{$\ast$}{*} define\+\_\+destinazione (\begin{DoxyParamCaption}\item[{enum \mbox{\hyperlink{_dati_8h_af9170d5ffc1685d0ff2b6dd0d27754b7}{dest\+\_\+list}}}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la destinazione testuale in base all\textquotesingle{}enum. 
+
+Funzione che estrae una destinazione casuale in formato stringa.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em dest} & Valore enumerato della destinazione. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+const char\texorpdfstring{$\ast$}{*} Nome della destinazione. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a7eb88a981f60c34366628a2cb8c15a8e}\index{Dati.c@{Dati.c}!define\_nome@{define\_nome}}
+\index{define\_nome@{define\_nome}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_nome()}{define\_nome()}}
+{\footnotesize\ttfamily \label{_dati_8c_a7eb88a981f60c34366628a2cb8c15a8e} 
+char \texorpdfstring{$\ast$}{*} define\+\_\+nome (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Richiede l\textquotesingle{}inserimento del nome da parte dell\textquotesingle{}utente. 
+
+Alloca dinamicamente una stringa e usa {\ttfamily fgets()} per acquisire l\textquotesingle{}input. Rimuove il newline finale e restituisce il nome.
+
+\begin{DoxyReturn}{Returns}
+char\texorpdfstring{$\ast$}{*} Puntatore alla stringa contenente il nome. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_ac94ebdad3a61a12211d96eabc6863e6e}\index{Dati.c@{Dati.c}!define\_ora@{define\_ora}}
+\index{define\_ora@{define\_ora}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_ora()}{define\_ora()}}
+{\footnotesize\ttfamily \label{_dati_8c_ac94ebdad3a61a12211d96eabc6863e6e} 
+\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}} define\+\_\+ora (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Genera un orario casuale. 
+
+Crea dinamicamente un oggetto {\ttfamily tempo} con valori validi per ora e minuti.
+
+\begin{DoxyReturn}{Returns}
+tempo Puntatore alla struttura {\ttfamily \doxylink{struct_o_r_a_r_i_o}{ORARIO}} allocata. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a4b8c3527c3655d25f418f0af6f9b1631}\index{Dati.c@{Dati.c}!define\_posti@{define\_posti}}
+\index{define\_posti@{define\_posti}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_posti()}{define\_posti()}}
+{\footnotesize\ttfamily \label{_dati_8c_a4b8c3527c3655d25f418f0af6f9b1631} 
+unsigned int define\+\_\+posti (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Genera casualmente il numero di posti disponibili per un volo. 
+
+\begin{DoxyReturn}{Returns}
+unsigned int Numero di posti (minimo 1, massimo 54). 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_ac0d5a49d7dea26fcbb6e1a248ea3d636}\index{Dati.c@{Dati.c}!define\_Posto@{define\_Posto}}
+\index{define\_Posto@{define\_Posto}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_Posto()}{define\_Posto()}}
+{\footnotesize\ttfamily \label{_dati_8c_ac0d5a49d7dea26fcbb6e1a248ea3d636} 
+unsigned int define\+\_\+\+Posto (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{, }\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Gestisce l\textquotesingle{}assegnazione del posto al passeggero. 
+
+Include scelta manuale o automatica. Aggiorna array dei posti e prezzo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al volo. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em p} & Puntatore al passeggero. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+unsigned int Numero del posto assegnato. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a31e0ebb707e21391761c466cd3a90c5f}\index{Dati.c@{Dati.c}!define\_prezzo@{define\_prezzo}}
+\index{define\_prezzo@{define\_prezzo}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{define\_prezzo()}{define\_prezzo()}}
+{\footnotesize\ttfamily \label{_dati_8c_a31e0ebb707e21391761c466cd3a90c5f} 
+float define\+\_\+prezzo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Calcola un prezzo casuale per un volo. 
+
+Il prezzo è generato usando rand(), all\textquotesingle{}interno di un range prestabilito.
+
+\begin{DoxyReturn}{Returns}
+float Prezzo generato casualmente per il volo. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_af669a5fc765c87c1a5f111c571b7475b}\index{Dati.c@{Dati.c}!estrai\_anno@{estrai\_anno}}
+\index{estrai\_anno@{estrai\_anno}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_anno()}{estrai\_anno()}}
+{\footnotesize\ttfamily \label{_dati_8c_af669a5fc765c87c1a5f111c571b7475b} 
+int estrai\+\_\+anno (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae l\textquotesingle{}anno dalla data del volo. 
+
+Estrae l�anno dalla data di un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura del volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Anno valido (es. 2025), o -\/1 se la data è assente. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a639a08d6729a1f1e15c5c252ccb93759}\index{Dati.c@{Dati.c}!estrai\_anno\_nascita@{estrai\_anno\_nascita}}
+\index{estrai\_anno\_nascita@{estrai\_anno\_nascita}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_anno\_nascita()}{estrai\_anno\_nascita()}}
+{\footnotesize\ttfamily \label{_dati_8c_a639a08d6729a1f1e15c5c252ccb93759} 
+int estrai\+\_\+anno\+\_\+nascita (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae l’anno di nascita da una struttura {\ttfamily date}. 
+
+Estrae l�anno di nascita da una struttura {\ttfamily date}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & Puntatore alla data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Anno numerico, o 0 se non valido. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a5f5844e284ac8168b98c04f38c6783b1}\index{Dati.c@{Dati.c}!estrai\_Cognome\_Persona@{estrai\_Cognome\_Persona}}
+\index{estrai\_Cognome\_Persona@{estrai\_Cognome\_Persona}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_Cognome\_Persona()}{estrai\_Cognome\_Persona()}}
+{\footnotesize\ttfamily \label{_dati_8c_a5f5844e284ac8168b98c04f38c6783b1} 
+const char \texorpdfstring{$\ast$}{*} estrai\+\_\+\+Cognome\+\_\+\+Persona (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il cognome del passeggero. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura \doxylink{struct_persona}{Persona}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Stringa contenente il cognome, o NULL se non definito. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a666d265b9b49e93e226c1704ee46a886}\index{Dati.c@{Dati.c}!estrai\_compagnia@{estrai\_compagnia}}
+\index{estrai\_compagnia@{estrai\_compagnia}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_compagnia()}{estrai\_compagnia()}}
+{\footnotesize\ttfamily \label{_dati_8c_a666d265b9b49e93e226c1704ee46a886} 
+const char \texorpdfstring{$\ast$}{*} estrai\+\_\+compagnia (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae la compagnia dal volo. 
+
+Estrae la compagnia aerea associata a un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Stringa contenente la compagnia. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_ab1071c6dbc96e818c1a9c2cbc9cf164e}\index{Dati.c@{Dati.c}!estrai\_data@{estrai\_data}}
+\index{estrai\_data@{estrai\_data}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_data()}{estrai\_data()}}
+{\footnotesize\ttfamily \label{_dati_8c_ab1071c6dbc96e818c1a9c2cbc9cf164e} 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} estrai\+\_\+data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae la data completa del volo. 
+
+Estrae la data di partenza da un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura del volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla struttura {\ttfamily date}, o NULL se non presente. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_acd24541b07ce0fe5f93ed7b883bb9027}\index{Dati.c@{Dati.c}!estrai\_data\_nascita@{estrai\_data\_nascita}}
+\index{estrai\_data\_nascita@{estrai\_data\_nascita}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_data\_nascita()}{estrai\_data\_nascita()}}
+{\footnotesize\ttfamily \label{_dati_8c_acd24541b07ce0fe5f93ed7b883bb9027} 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} estrai\+\_\+data\+\_\+nascita (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae la data di nascita da una struttura \doxylink{struct_persona}{Persona}. 
+
+Estrae la data di nascita da una persona.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & Puntatore alla persona. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla struttura {\ttfamily date}, o NULL se non presente. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a4895ef576ceffcfa5ea28f68beb04418}\index{Dati.c@{Dati.c}!estrai\_destinazione@{estrai\_destinazione}}
+\index{estrai\_destinazione@{estrai\_destinazione}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_destinazione()}{estrai\_destinazione()}}
+{\footnotesize\ttfamily \label{_dati_8c_a4895ef576ceffcfa5ea28f68beb04418} 
+const char \texorpdfstring{$\ast$}{*} estrai\+\_\+destinazione (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae la destinazione dal volo. 
+
+Estrae la destinazione associata a un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Stringa contenente la destinazione. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a1a5a710656dab9639afdff2c4c3a8722}\index{Dati.c@{Dati.c}!estrai\_giorno@{estrai\_giorno}}
+\index{estrai\_giorno@{estrai\_giorno}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_giorno()}{estrai\_giorno()}}
+{\footnotesize\ttfamily \label{_dati_8c_a1a5a710656dab9639afdff2c4c3a8722} 
+int estrai\+\_\+giorno (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il giorno dalla data del volo. 
+
+Estrae il giorno dalla data di un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura del volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Giorno (1-\/31), o -\/1 se il volo o la data sono nulli. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_adc640629f2fb041bb29ddb40aa6f7c1f}\index{Dati.c@{Dati.c}!estrai\_giorno\_nascita@{estrai\_giorno\_nascita}}
+\index{estrai\_giorno\_nascita@{estrai\_giorno\_nascita}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_giorno\_nascita()}{estrai\_giorno\_nascita()}}
+{\footnotesize\ttfamily \label{_dati_8c_adc640629f2fb041bb29ddb40aa6f7c1f} 
+int estrai\+\_\+giorno\+\_\+nascita (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il giorno di nascita da una struttura {\ttfamily date}. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & Puntatore alla data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Giorno numerico, o 0 se non valido. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_abc8abf8abc5a139696f64e06b9ea5461}\index{Dati.c@{Dati.c}!estrai\_Id\_Posto\_Persona@{estrai\_Id\_Posto\_Persona}}
+\index{estrai\_Id\_Posto\_Persona@{estrai\_Id\_Posto\_Persona}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_Id\_Posto\_Persona()}{estrai\_Id\_Posto\_Persona()}}
+{\footnotesize\ttfamily \label{_dati_8c_abc8abf8abc5a139696f64e06b9ea5461} 
+unsigned int estrai\+\_\+\+Id\+\_\+\+Posto\+\_\+\+Persona (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae l’\+ID del posto assegnato a un passeggero. 
+
+Estrae l�\+ID del posto assegnato a un passeggero.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura \doxylink{struct_persona}{Persona}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Numero di posto assegnato, o 0 se non presente. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_acf86eec8e65b86ce5147fa1ca5ebbb58}\index{Dati.c@{Dati.c}!estrai\_indirizzo\_biglietto@{estrai\_indirizzo\_biglietto}}
+\index{estrai\_indirizzo\_biglietto@{estrai\_indirizzo\_biglietto}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_indirizzo\_biglietto()}{estrai\_indirizzo\_biglietto()}}
+{\footnotesize\ttfamily \label{_dati_8c_acf86eec8e65b86ce5147fa1ca5ebbb58} 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} estrai\+\_\+indirizzo\+\_\+biglietto (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il volo associato al passeggero. 
+
+Estrae il volo associato a un passeggero.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & Puntatore alla struttura \doxylink{struct_persona}{Persona}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore al volo selezionato, o NULL se non presente. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a7302c57342e4079545bf0708bcdd0231}\index{Dati.c@{Dati.c}!estrai\_mese@{estrai\_mese}}
+\index{estrai\_mese@{estrai\_mese}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_mese()}{estrai\_mese()}}
+{\footnotesize\ttfamily \label{_dati_8c_a7302c57342e4079545bf0708bcdd0231} 
+int estrai\+\_\+mese (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il mese dalla data del volo. 
+
+Estrae il mese dalla data di un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura del volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mese (1-\/12), o -\/1 se il volo o la data sono nulli. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_af5e96da981ed423113df365d934e5a20}\index{Dati.c@{Dati.c}!estrai\_mese\_nascita@{estrai\_mese\_nascita}}
+\index{estrai\_mese\_nascita@{estrai\_mese\_nascita}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_mese\_nascita()}{estrai\_mese\_nascita()}}
+{\footnotesize\ttfamily \label{_dati_8c_af5e96da981ed423113df365d934e5a20} 
+int estrai\+\_\+mese\+\_\+nascita (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il mese di nascita da una struttura {\ttfamily date}. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & Puntatore alla data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mese numerico, o 0 se non valido. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a16971ed2f1d809153232d1e0eb4ac6ef}\index{Dati.c@{Dati.c}!estrai\_minuti@{estrai\_minuti}}
+\index{estrai\_minuti@{estrai\_minuti}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_minuti()}{estrai\_minuti()}}
+{\footnotesize\ttfamily \label{_dati_8c_a16971ed2f1d809153232d1e0eb4ac6ef} 
+int estrai\+\_\+minuti (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae i minuti dell’orario di partenza. 
+
+Estrae i minuti dell�orario di partenza.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Minuti (0–59), o -\/1 se non disponibili. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a7018537f80b6f2181f4975500faeb788}\index{Dati.c@{Dati.c}!estrai\_nodo\_attuale@{estrai\_nodo\_attuale}}
+\index{estrai\_nodo\_attuale@{estrai\_nodo\_attuale}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_nodo\_attuale()}{estrai\_nodo\_attuale()}}
+{\footnotesize\ttfamily \label{_dati_8c_a7018537f80b6f2181f4975500faeb788} 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} estrai\+\_\+nodo\+\_\+attuale (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il volo corrente (identità). 
+
+Funzione di utilità per ottenere il puntatore stesso, se non nullo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore al volo (se non NULL), altrimenti NULL. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a9374e989bdd79219c09d6530ae9061f4}\index{Dati.c@{Dati.c}!estrai\_nodo\_successivo@{estrai\_nodo\_successivo}}
+\index{estrai\_nodo\_successivo@{estrai\_nodo\_successivo}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_nodo\_successivo()}{estrai\_nodo\_successivo()}}
+{\footnotesize\ttfamily \label{_dati_8c_a9374e989bdd79219c09d6530ae9061f4} 
+\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} estrai\+\_\+nodo\+\_\+successivo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il volo successivo nella lista dei voli. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al volo corrente. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore al volo successivo, o NULL se fine lista. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a3a6fd8e2fe4de96a26d47ed3cc226b09}\index{Dati.c@{Dati.c}!estrai\_Nome\_Persona@{estrai\_Nome\_Persona}}
+\index{estrai\_Nome\_Persona@{estrai\_Nome\_Persona}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_Nome\_Persona()}{estrai\_Nome\_Persona()}}
+{\footnotesize\ttfamily \label{_dati_8c_a3a6fd8e2fe4de96a26d47ed3cc226b09} 
+const char \texorpdfstring{$\ast$}{*} estrai\+\_\+\+Nome\+\_\+\+Persona (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il nome del passeggero. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & Puntatore alla struttura \doxylink{struct_persona}{Persona}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Stringa contenente il nome, o NULL se non definito. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a007e81c95594d8a29265a978b70b2866}\index{Dati.c@{Dati.c}!estrai\_ora@{estrai\_ora}}
+\index{estrai\_ora@{estrai\_ora}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_ora()}{estrai\_ora()}}
+{\footnotesize\ttfamily \label{_dati_8c_a007e81c95594d8a29265a978b70b2866} 
+int estrai\+\_\+ora (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae l’orario di partenza (ora) del volo. 
+
+Estrae l�orario (ora) di partenza da un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura del volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Ora (0–23), o -\/1 se l’orario non è definito. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a54043bfb7aa0d674269b029cb8ebcdfc}\index{Dati.c@{Dati.c}!estrai\_orario@{estrai\_orario}}
+\index{estrai\_orario@{estrai\_orario}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_orario()}{estrai\_orario()}}
+{\footnotesize\ttfamily \label{_dati_8c_a54043bfb7aa0d674269b029cb8ebcdfc} 
+\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}} estrai\+\_\+orario (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae la struttura {\ttfamily tempo} (orario) del volo. 
+
+Estrae la struttura orario di un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura del volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla struttura {\ttfamily \doxylink{struct_o_r_a_r_i_o}{ORARIO}}, o NULL se non presente. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a0781218f9d42e621e064a11ce854ef0b}\index{Dati.c@{Dati.c}!estrai\_Persona\_Successiva@{estrai\_Persona\_Successiva}}
+\index{estrai\_Persona\_Successiva@{estrai\_Persona\_Successiva}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_Persona\_Successiva()}{estrai\_Persona\_Successiva()}}
+{\footnotesize\ttfamily \label{_dati_8c_a0781218f9d42e621e064a11ce854ef0b} 
+\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} estrai\+\_\+\+Persona\+\_\+\+Successiva (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il passeggero successivo nella lista. 
+
+Estrae la persona successiva nella lista passeggeri.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al passeggero corrente. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla struttura \doxylink{struct_persona}{Persona} successiva, o NULL. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_afebaae5e00d9f26ea0bb6cfdc200ecc7}\index{Dati.c@{Dati.c}!estrai\_posti@{estrai\_posti}}
+\index{estrai\_posti@{estrai\_posti}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_posti()}{estrai\_posti()}}
+{\footnotesize\ttfamily \label{_dati_8c_afebaae5e00d9f26ea0bb6cfdc200ecc7} 
+unsigned int estrai\+\_\+posti (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il numero di posti disponibili. 
+
+Estrae il numero di posti disponibili per un volo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore al volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Numero di posti disponibili. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a4df16b48fe8e31324b195ceef45ad70f}\index{Dati.c@{Dati.c}!estrai\_prezzo@{estrai\_prezzo}}
+\index{estrai\_prezzo@{estrai\_prezzo}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_prezzo()}{estrai\_prezzo()}}
+{\footnotesize\ttfamily \label{_dati_8c_a4df16b48fe8e31324b195ceef45ad70f} 
+float estrai\+\_\+prezzo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il prezzo associato a un volo. 
+
+Estrae il prezzo del volo.
+
+Se il volo è valido, restituisce il prezzo memorizzato nel campo {\ttfamily prezzo}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & Puntatore alla struttura del volo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Prezzo del volo, o 0.\+0 se il volo è nullo. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a135cec998e99e7789835dce5022dca90}\index{Dati.c@{Dati.c}!estrai\_prezzo\_pagato@{estrai\_prezzo\_pagato}}
+\index{estrai\_prezzo\_pagato@{estrai\_prezzo\_pagato}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{estrai\_prezzo\_pagato()}{estrai\_prezzo\_pagato()}}
+{\footnotesize\ttfamily \label{_dati_8c_a135cec998e99e7789835dce5022dca90} 
+float estrai\+\_\+prezzo\+\_\+pagato (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Estrae il prezzo effettivamente pagato dal passeggero. 
+
+Estrae il prezzo pagato dal passeggero.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & Puntatore alla struttura \doxylink{struct_persona}{Persona}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Prezzo pagato, o 0.\+0 se non valido. 
+\end{DoxyReturn}
+\Hypertarget{_dati_8c_a81a6b804d708cb2ad7359e0118bc4386}\index{Dati.c@{Dati.c}!libera\_lista\_passeggeri@{libera\_lista\_passeggeri}}
+\index{libera\_lista\_passeggeri@{libera\_lista\_passeggeri}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{libera\_lista\_passeggeri()}{libera\_lista\_passeggeri()}}
+{\footnotesize\ttfamily \label{_dati_8c_a81a6b804d708cb2ad7359e0118bc4386} 
+void libera\+\_\+lista\+\_\+passeggeri (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \texorpdfstring{$\ast$}{*}}]{testa}{}\end{DoxyParamCaption})}
+
+
+
+Libera la memoria occupata dalla lista dei passeggeri. 
+
+Libera la memoria dinamica associata alla lista dei passeggeri.
+
+Rimuove ogni nodo persona e la rispettiva data di nascita allocata.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em testa} & Puntatore alla testa della lista passeggeri. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_dati_8c_a8048bd67acfb3a79a2a2cacb8d628115}\index{Dati.c@{Dati.c}!libera\_lista\_voli@{libera\_lista\_voli}}
+\index{libera\_lista\_voli@{libera\_lista\_voli}!Dati.c@{Dati.c}}
+\doxysubsubsection{\texorpdfstring{libera\_lista\_voli()}{libera\_lista\_voli()}}
+{\footnotesize\ttfamily \label{_dati_8c_a8048bd67acfb3a79a2a2cacb8d628115} 
+void libera\+\_\+lista\+\_\+voli (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} \texorpdfstring{$\ast$}{*}}]{testa}{}\end{DoxyParamCaption})}
+
+
+
+Libera la memoria occupata dalla lista dei voli. 
+
+Libera la memoria dinamica associata alla lista dei voli.
+
+Rimuove ogni nodo volo, inclusi data, orario e array posti allocati.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em testa} & Puntatore alla testa della lista voli. \\
+\hline
+\end{DoxyParams}

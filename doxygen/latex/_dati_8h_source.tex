@@ -1,0 +1,86 @@
+\doxysection{C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\+Dati.h}
+\hypertarget{_dati_8h_source}{}\label{_dati_8h_source}\mbox{\hyperlink{_dati_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DATI\_H\_INCLUDED}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DATI\_H\_INCLUDED}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ Numero\_Voli\ 30}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ name\_size\ 30}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ dest\_size\ 30}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_dati_8h_a1b354b8f93a34e8399d0019048316c5c}{comp\_list}}\ \{}
+\DoxyCodeLine{00039\ \ \ \ \ RYANAIR,}
+\DoxyCodeLine{00040\ \ \ \ \ EASYJET,}
+\DoxyCodeLine{00041\ \ \ \ \ WIZZ\_AIR,}
+\DoxyCodeLine{00042\ \ \ \ \ ITAIRWAYS,}
+\DoxyCodeLine{00043\ \ \ \ \ LUFTHANSA}
+\DoxyCodeLine{00044\ \};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_dati_8h_af9170d5ffc1685d0ff2b6dd0d27754b7}{dest\_list}}\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ MILANO,}
+\DoxyCodeLine{00051\ \ \ \ \ ROMA,}
+\DoxyCodeLine{00052\ \ \ \ \ SOFIA,}
+\DoxyCodeLine{00053\ \ \ \ \ BERLINO,}
+\DoxyCodeLine{00054\ \ \ \ \ LONDRA,}
+\DoxyCodeLine{00055\ \ \ \ \ BARCELLONA,}
+\DoxyCodeLine{00056\ \ \ \ \ MOSCA,}
+\DoxyCodeLine{00057\ \ \ \ \ PARIGI}
+\DoxyCodeLine{00058\ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_volo}{Volo}}*\ \mbox{\hyperlink{_dati_8h_ad09c5ff8abca15c00e6b30f32a7c9afd}{aereo}};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00068\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{_dati_8h_ad09c5ff8abca15c00e6b30f32a7c9afd}{aereo}}\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00073\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_d_a_t_a}{DATA}}*\ \mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00078\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_o_r_a_r_i_o}{ORARIO}}*\ \mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00083\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_persona}{Persona}}*\ \mbox{\hyperlink{_dati_8h_ac22fed344afa181da9cb69bf5f0c70e6}{passeggero}};}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00088\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{_dati_8h_ac22fed344afa181da9cb69bf5f0c70e6}{passeggero}}\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}};}
+\DoxyCodeLine{00098\ \mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ \mbox{\hyperlink{_dati_8h_aefb97e44a601b27d3020d22db714d4f7}{define\_data}}();}
+\DoxyCodeLine{00104\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{_dati_8h_a666d265b9b49e93e226c1704ee46a886}{estrai\_compagnia}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00110\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{_dati_8h_a4895ef576ceffcfa5ea28f68beb04418}{estrai\_destinazione}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00117\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_afebaae5e00d9f26ea0bb6cfdc200ecc7}{estrai\_posti}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00123\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{_dati_8h_a4df16b48fe8e31324b195ceef45ad70f}{estrai\_prezzo}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00130\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_a1a5a710656dab9639afdff2c4c3a8722}{estrai\_giorno}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00136\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_a7302c57342e4079545bf0708bcdd0231}{estrai\_mese}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00142\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_af669a5fc765c87c1a5f111c571b7475b}{estrai\_anno}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00149\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_adc640629f2fb041bb29ddb40aa6f7c1f}{estrai\_giorno\_nascita}}(\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ p);}
+\DoxyCodeLine{00155\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_af5e96da981ed423113df365d934e5a20}{estrai\_mese\_nascita}}(\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ p);}
+\DoxyCodeLine{00161\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_a639a08d6729a1f1e15c5c252ccb93759}{estrai\_anno\_nascita}}(\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ p);}
+\DoxyCodeLine{00167\ \mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ \mbox{\hyperlink{_dati_8h_acd24541b07ce0fe5f93ed7b883bb9027}{estrai\_data\_nascita}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p);}
+\DoxyCodeLine{00173\ \mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ \mbox{\hyperlink{_dati_8h_ab1071c6dbc96e818c1a9c2cbc9cf164e}{estrai\_data}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00179\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_a007e81c95594d8a29265a978b70b2866}{estrai\_ora}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00185\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_a16971ed2f1d809153232d1e0eb4ac6ef}{estrai\_minuti}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00191\ \mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}}\ \mbox{\hyperlink{_dati_8h_a54043bfb7aa0d674269b029cb8ebcdfc}{estrai\_orario}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00197\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{_dati_8h_a3a6fd8e2fe4de96a26d47ed3cc226b09}{estrai\_Nome\_Persona}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p);}
+\DoxyCodeLine{00203\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{_dati_8h_a5f5844e284ac8168b98c04f38c6783b1}{estrai\_Cognome\_Persona}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p);}
+\DoxyCodeLine{00208\ \ \mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ \mbox{\hyperlink{_dati_8h_a464c8fb6f1b293a1ca604962b414b079}{define\_Data\_Nascita}}()\ ;}
+\DoxyCodeLine{00214\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_abc8abf8abc5a139696f64e06b9ea5461}{estrai\_Id\_Posto\_Persona}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p);}
+\DoxyCodeLine{00220\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ \mbox{\hyperlink{_dati_8h_acf86eec8e65b86ce5147fa1ca5ebbb58}{estrai\_indirizzo\_biglietto}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p);}
+\DoxyCodeLine{00226\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{_dati_8h_a135cec998e99e7789835dce5022dca90}{estrai\_prezzo\_pagato}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p);}
+\DoxyCodeLine{00232\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_dati_8h_a0781218f9d42e621e064a11ce854ef0b}{estrai\_Persona\_Successiva}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p);}
+\DoxyCodeLine{00238\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ \mbox{\hyperlink{_dati_8h_a9374e989bdd79219c09d6530ae9061f4}{estrai\_nodo\_successivo}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00244\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_dati_8h_a4977b10d63e91d808e2eb06d025a4bb4}{assegna\_biglietto}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p,\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ selezionato);}
+\DoxyCodeLine{00250\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_dati_8h_a0626239740e491902f056ceb35c6095d}{assegna\_nodo\_successivo}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v,\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ successivo);}
+\DoxyCodeLine{00258\ \mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ \mbox{\hyperlink{_dati_8h_a7239a1f60587094ec7bfdc442338c811}{crea\_Data}}(\textcolor{keywordtype}{int}\ giorno,\ \textcolor{keywordtype}{int}\ mese,\ \textcolor{keywordtype}{int}\ anno);}
+\DoxyCodeLine{00265\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_a9360d47c10786ce1943e178d2ea41869}{confronta\_Date}}(\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ d1,\ \mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}\ d2);}
+\DoxyCodeLine{00272\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{_dati_8h_aad78925d72c88707417f4fcc2cbe411d}{confronta\_orario}}(\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}}\ t1,\ \mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}}\ t2);}
+\DoxyCodeLine{00278\ \mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ \mbox{\hyperlink{_dati_8h_aeff54f8e2c6125e403e9b44efaef1fbc}{cancellaVolo}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ *testa\_persone);}
+\DoxyCodeLine{00285\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{_dati_8h_a992b3814df4f5d31d7bf4ac0d12e9dcf}{Bagaglio}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}\ p,\ \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}\ v);}
+\DoxyCodeLine{00294\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_dati_8h_a8048bd67acfb3a79a2a2cacb8d628115}{libera\_lista\_voli}}(\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}*\ testa);}
+\DoxyCodeLine{00303\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_dati_8h_a81a6b804d708cb2ad7359e0118bc4386}{libera\_lista\_passeggeri}}(\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}*\ testa);}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DATI\_H\_INCLUDED}}
+
+\end{DoxyCode}

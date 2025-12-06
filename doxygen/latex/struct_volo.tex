@@ -1,0 +1,85 @@
+\doxysection{Volo Struct Reference}
+\hypertarget{struct_volo}{}\label{struct_volo}\index{Volo@{Volo}}
+
+
+Rappresenta un volo aereo con informazioni dettagliate.  
+
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{struct_volo_a9fa1ec0ddc7ab3193e4ed5011a95ac1d}{compagnia}} \mbox{[}\mbox{\hyperlink{_dati_8h_a73e89d677e610f47bc1785d13795ada0}{name\+\_\+size}}\mbox{]}
+\item 
+unsigned int \mbox{\hyperlink{struct_volo_aa0c65da6f7df65bea7d5f10fee512933}{n\+\_\+posti}}
+\item 
+unsigned int \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_volo_a5169b85230f43b56910ec8b7d9fb645b}{array\+\_\+posti}}
+\item 
+char \mbox{\hyperlink{struct_volo_abd3a54836f466668142423d4c5c15b14}{destinazione}} \mbox{[}\mbox{\hyperlink{_dati_8h_a28a2264e25b21a8fc80c6c4196654daf}{dest\+\_\+size}}\mbox{]}
+\item 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} \mbox{\hyperlink{struct_volo_a45ae37e385ef9e0cb67d3ed82d6a8bd1}{data}}
+\item 
+\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}} \mbox{\hyperlink{struct_volo_ae332322432ccf710834465a9cc354d60}{orario}}
+\item 
+float \mbox{\hyperlink{struct_volo_a09c4485286c92471360e5f0cb4e4943d}{prezzo}}
+\item 
+struct \mbox{\hyperlink{struct_volo}{Volo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_volo_ab656d26a83e7f07ef28549af82ba17d5}{voloptr}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Rappresenta un volo aereo con informazioni dettagliate. 
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_volo_a5169b85230f43b56910ec8b7d9fb645b}\index{Volo@{Volo}!array\_posti@{array\_posti}}
+\index{array\_posti@{array\_posti}!Volo@{Volo}}
+\doxysubsubsection{\texorpdfstring{array\_posti}{array\_posti}}
+{\footnotesize\ttfamily \label{struct_volo_a5169b85230f43b56910ec8b7d9fb645b} 
+unsigned int\texorpdfstring{$\ast$}{*} Volo\+::array\+\_\+posti}
+
+Array dinamico dei posti disponibili. \Hypertarget{struct_volo_a9fa1ec0ddc7ab3193e4ed5011a95ac1d}\index{Volo@{Volo}!compagnia@{compagnia}}
+\index{compagnia@{compagnia}!Volo@{Volo}}
+\doxysubsubsection{\texorpdfstring{compagnia}{compagnia}}
+{\footnotesize\ttfamily \label{struct_volo_a9fa1ec0ddc7ab3193e4ed5011a95ac1d} 
+char Volo\+::compagnia\mbox{[}\mbox{\hyperlink{_dati_8h_a73e89d677e610f47bc1785d13795ada0}{name\+\_\+size}}\mbox{]}}
+
+Nome della compagnia aerea. \Hypertarget{struct_volo_a45ae37e385ef9e0cb67d3ed82d6a8bd1}\index{Volo@{Volo}!data@{data}}
+\index{data@{data}!Volo@{Volo}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{struct_volo_a45ae37e385ef9e0cb67d3ed82d6a8bd1} 
+\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} Volo\+::data}
+
+Data di partenza (puntatore a {\ttfamily \doxylink{struct_d_a_t_a}{DATA}}). \Hypertarget{struct_volo_abd3a54836f466668142423d4c5c15b14}\index{Volo@{Volo}!destinazione@{destinazione}}
+\index{destinazione@{destinazione}!Volo@{Volo}}
+\doxysubsubsection{\texorpdfstring{destinazione}{destinazione}}
+{\footnotesize\ttfamily \label{struct_volo_abd3a54836f466668142423d4c5c15b14} 
+char Volo\+::destinazione\mbox{[}\mbox{\hyperlink{_dati_8h_a28a2264e25b21a8fc80c6c4196654daf}{dest\+\_\+size}}\mbox{]}}
+
+Destinazione del volo. \Hypertarget{struct_volo_aa0c65da6f7df65bea7d5f10fee512933}\index{Volo@{Volo}!n\_posti@{n\_posti}}
+\index{n\_posti@{n\_posti}!Volo@{Volo}}
+\doxysubsubsection{\texorpdfstring{n\_posti}{n\_posti}}
+{\footnotesize\ttfamily \label{struct_volo_aa0c65da6f7df65bea7d5f10fee512933} 
+unsigned int Volo\+::n\+\_\+posti}
+
+Numero di posti disponibili nel volo. \Hypertarget{struct_volo_ae332322432ccf710834465a9cc354d60}\index{Volo@{Volo}!orario@{orario}}
+\index{orario@{orario}!Volo@{Volo}}
+\doxysubsubsection{\texorpdfstring{orario}{orario}}
+{\footnotesize\ttfamily \label{struct_volo_ae332322432ccf710834465a9cc354d60} 
+\mbox{\hyperlink{_dati_8h_aaa7892459a8142d0c8656c79a05f4ed6}{tempo}} Volo\+::orario}
+
+Orario di partenza (puntatore a {\ttfamily \doxylink{struct_o_r_a_r_i_o}{ORARIO}}). \Hypertarget{struct_volo_a09c4485286c92471360e5f0cb4e4943d}\index{Volo@{Volo}!prezzo@{prezzo}}
+\index{prezzo@{prezzo}!Volo@{Volo}}
+\doxysubsubsection{\texorpdfstring{prezzo}{prezzo}}
+{\footnotesize\ttfamily \label{struct_volo_a09c4485286c92471360e5f0cb4e4943d} 
+float Volo\+::prezzo}
+
+Prezzo base del volo. \Hypertarget{struct_volo_ab656d26a83e7f07ef28549af82ba17d5}\index{Volo@{Volo}!voloptr@{voloptr}}
+\index{voloptr@{voloptr}!Volo@{Volo}}
+\doxysubsubsection{\texorpdfstring{voloptr}{voloptr}}
+{\footnotesize\ttfamily \label{struct_volo_ab656d26a83e7f07ef28549af82ba17d5} 
+struct \mbox{\hyperlink{struct_volo}{Volo}}\texorpdfstring{$\ast$}{*} Volo\+::voloptr}
+
+Collegamento al volo successivo nella lista. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\mbox{\hyperlink{_dati_8c}{Dati.\+c}}\end{DoxyCompactItemize}

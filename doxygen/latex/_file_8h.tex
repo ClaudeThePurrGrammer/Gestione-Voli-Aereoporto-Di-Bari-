@@ -1,0 +1,99 @@
+\doxysection{C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\+File.h File Reference}
+\hypertarget{_file_8h}{}\label{_file_8h}\index{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/File.h@{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/File.h}}
+
+
+Interfaccia per la gestione dei file testuali del sistema.  
+
+
+{\ttfamily \#include "{}Dati.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{_file_8h_ae4508596cd43c704a078b9967ee15ca2}{Scrivi\+\_\+\+Voli\+\_\+\+File\+\_\+\+Testo}} (\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} corrente)
+\begin{DoxyCompactList}\small\item\em Scrive nel file "{}\+Voli.\+txt"{} i dettagli di tutti i voli disponibili. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_file_8h_aa8cef77a653a2c710354c3666f1406b0}{Scrivi\+\_\+\+Persone\+\_\+\+File\+\_\+\+Testo}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} corrente, \mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}} rif)
+\begin{DoxyCompactList}\small\item\em Scrive nel file "{}\+Persone.\+txt"{} i dettagli dei passeggeri registrati. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_file_8h_a314c76ebab9376e4f7074fb9c08de2c5}{pulisci\+\_\+file\+\_\+persone}} ()
+\begin{DoxyCompactList}\small\item\em Cancella il contenuto del file "{}\+Persone.\+txt"{}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_file_8h_abf01cacb599c79e0c91b43e8f1f5298a}\label{_file_8h_abf01cacb599c79e0c91b43e8f1f5298a} 
+FILE {\bfseries fp}
+\begin{DoxyCompactList}\small\item\em Dichiarazione di file globale (non utilizzato nel codice attuale). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interfaccia per la gestione dei file testuali del sistema. 
+
+Questo header definisce le funzioni per salvare i dati dei voli e dei passeggeri nei file testuali "{}\+Voli.\+txt"{} e "{}\+Persone.\+txt"{}, nonché per la pulizia del file delle prenotazioni all\textquotesingle{}avvio del programma. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_file_8h_a314c76ebab9376e4f7074fb9c08de2c5}\index{File.h@{File.h}!pulisci\_file\_persone@{pulisci\_file\_persone}}
+\index{pulisci\_file\_persone@{pulisci\_file\_persone}!File.h@{File.h}}
+\doxysubsubsection{\texorpdfstring{pulisci\_file\_persone()}{pulisci\_file\_persone()}}
+{\footnotesize\ttfamily \label{_file_8h_a314c76ebab9376e4f7074fb9c08de2c5} 
+void pulisci\+\_\+file\+\_\+persone (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Cancella il contenuto del file "{}\+Persone.\+txt"{}. 
+
+La funzione apre il file in modalità scrittura e lo chiude immediatamente, sovrascrivendo tutti i dati precedenti.
+
+La funzione apre il file in modalità scrittura, sovrascrivendo eventuali dati precedenti, e lo chiude immediatamente. Utile per ripulire lo storico all\textquotesingle{}avvio del programma. \Hypertarget{_file_8h_aa8cef77a653a2c710354c3666f1406b0}\index{File.h@{File.h}!Scrivi\_Persone\_File\_Testo@{Scrivi\_Persone\_File\_Testo}}
+\index{Scrivi\_Persone\_File\_Testo@{Scrivi\_Persone\_File\_Testo}!File.h@{File.h}}
+\doxysubsubsection{\texorpdfstring{Scrivi\_Persone\_File\_Testo()}{Scrivi\_Persone\_File\_Testo()}}
+{\footnotesize\ttfamily \label{_file_8h_aa8cef77a653a2c710354c3666f1406b0} 
+void Scrivi\+\_\+\+Persone\+\_\+\+File\+\_\+\+Testo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}}}]{corrente}{, }\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{rif}{}\end{DoxyParamCaption})}
+
+
+
+Scrive nel file "{}\+Persone.\+txt"{} i dettagli dei passeggeri registrati. 
+
+Per ciascun passeggero, salva nome, cognome, data di nascita, codice del volo, posto assegnato e prezzo pagato.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em corrente} & Puntatore alla testa della lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em rif} & Puntatore al volo di riferimento.\\
+\hline
+\end{DoxyParams}
+Scrive nel file "{}\+Persone.\+txt"{} i dettagli dei passeggeri registrati.
+
+Per ogni passeggero con volo associato, stampa\+: nome, cognome, data di nascita, identificativo del volo, numero di posto assegnato e prezzo pagato. Il file viene sovrascritto completamente ad ogni chiamata.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em corrente} & Puntatore alla testa della lista dei passeggeri. \\
+\hline
+\mbox{\texttt{ in}}  & {\em rif} & Puntatore al volo di riferimento (usato per salvataggio contestuale). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_file_8h_ae4508596cd43c704a078b9967ee15ca2}\index{File.h@{File.h}!Scrivi\_Voli\_File\_Testo@{Scrivi\_Voli\_File\_Testo}}
+\index{Scrivi\_Voli\_File\_Testo@{Scrivi\_Voli\_File\_Testo}!File.h@{File.h}}
+\doxysubsubsection{\texorpdfstring{Scrivi\_Voli\_File\_Testo()}{Scrivi\_Voli\_File\_Testo()}}
+{\footnotesize\ttfamily \label{_file_8h_ae4508596cd43c704a078b9967ee15ca2} 
+void Scrivi\+\_\+\+Voli\+\_\+\+File\+\_\+\+Testo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a06a17d106744018112bb2a97c683e859}{voloptr}}}]{corrente}{}\end{DoxyParamCaption})}
+
+
+
+Scrive nel file "{}\+Voli.\+txt"{} i dettagli di tutti i voli disponibili. 
+
+Ogni volo viene formattato con compagnia, destinazione, data, orario, prezzo e posti.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em corrente} & Puntatore alla testa della lista dei voli.\\
+\hline
+\end{DoxyParams}
+Scrive nel file "{}\+Voli.\+txt"{} i dettagli di tutti i voli disponibili.
+
+La funzione scorre la lista dei voli e per ciascun nodo stampa i campi\+: compagnia, destinazione, data, orario, prezzo e numero di posti disponibili. I dati vengono formattati in modo leggibile per il file di testo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em corrente} & Puntatore alla testa della lista dei voli. \\
+\hline
+\end{DoxyParams}

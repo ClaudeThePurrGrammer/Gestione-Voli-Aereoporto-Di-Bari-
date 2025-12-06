@@ -1,0 +1,396 @@
+\doxysection{C\+:/\+Users/hp/\+Desktop/\+Gestione Voli Aereoporto di Bari FINITO/\+Controlli.h File Reference}
+\hypertarget{_controlli_8h}{}\label{_controlli_8h}\index{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/Controlli.h@{C:/Users/hp/Desktop/Gestione Voli Aereoporto di Bari FINITO/Controlli.h}}
+
+
+Dichiarazioni per funzioni di validazione, acquisizione e controllo dati.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include "{}Dati.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{_controlli_8h_a16af85d06f4871250fd8dfe08da0b983}{is\+\_\+float}} ()
+\begin{DoxyCompactList}\small\item\em Controlla che l’input inserito sia un float valido. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_controlli_8h_ab47e2db5c92a9316a4f7788cd2e821a5}{is\+\_\+unsigned\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Controlla che l’input sia un intero senza segno valido. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_controlli_8h_a5b5ad2907db74d27491c692a02634ae9}{is\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Controlla che l’input sia un intero valido. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_controlli_8h_a13226b580fa63fff8ec545ed7b1da43c}{is\+\_\+alpha\+\_\+string}} (const char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Verifica che una stringa sia composta solo da lettere. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_controlli_8h_a2faeff73a200a9270f886f0cda1eff98}{is\+\_\+str}} (char \texorpdfstring{$\ast$}{*}valore)
+\begin{DoxyCompactList}\small\item\em Acquisisce una stringa da input con validazione. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_controlli_8h_a3a06291f85eb2336e32c06f05a4c9318}{converte\+\_\+\+Stampatello}} (char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Converte una stringa in maiuscolo. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_controlli_8h_ab08b51f2458a9baef74683ec5374dd06}{controllo\+\_\+\+Scelta\+\_\+\+Volo}} (unsigned int trovati, unsigned int scelta)
+\begin{DoxyCompactList}\small\item\em Verifica se la scelta del volo è valida rispetto al numero totale. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_controlli_8h_a4099eef93f962c7e087e565460905b46}{str\+\_\+valida}} (const char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Verifica se la destinazione inserita è valida. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_controlli_8h_aba86fbb4ce6564fee8d8b9ece2ca3bdd}{giorno\+\_\+valido}} (unsigned int giorno, unsigned int mese, unsigned int anno)
+\begin{DoxyCompactList}\small\item\em Controlla se la data è valida secondo calendario gregoriano. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{_controlli_8h_ad0cee67932e12db3305e5e6fb69d6e9d}{controllo\+\_\+\+Eta}} (\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}} nascita)
+\begin{DoxyCompactList}\small\item\em Determina se l’età del passeggero è \texorpdfstring{$<$}{<}14 o \texorpdfstring{$>$}{>}=14 anni. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_controlli_8h_a9f13353ed99679bcd5642695c9fde6db}{data\+\_\+\+Valida}} (int giorno, int mese, int anno)
+\begin{DoxyCompactList}\small\item\em Verifica che la data rientri nei limiti imposti dal sistema. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_controlli_8h_a32ba80b8c212dc933218d19418bad195}{Controlla\+\_\+\+Prenotazioni}} (\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \texorpdfstring{$\ast$}{*}testa\+\_\+persone)
+\begin{DoxyCompactList}\small\item\em Visualizza tutte le prenotazioni esistenti. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Dichiarazioni per funzioni di validazione, acquisizione e controllo dati. 
+
+Fornisce\+:
+\begin{DoxyItemize}
+\item Parser sicuri per input numerici e stringhe
+\item Validatori per età, data, destinazione e categoria
+\item Funzioni di supporto per la sicurezza dell’interazione utente
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Implementate in {\ttfamily \doxylink{_controlli_8c}{Controlli.\+c}}, servono tutti i moduli interattivi del programma. 
+\end{DoxyNote}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_controlli_8h_a32ba80b8c212dc933218d19418bad195}\index{Controlli.h@{Controlli.h}!Controlla\_Prenotazioni@{Controlla\_Prenotazioni}}
+\index{Controlla\_Prenotazioni@{Controlla\_Prenotazioni}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{Controlla\_Prenotazioni()}{Controlla\_Prenotazioni()}}
+{\footnotesize\ttfamily \label{_controlli_8h_a32ba80b8c212dc933218d19418bad195} 
+void Controlla\+\_\+\+Prenotazioni (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_af8298da775006de71efac160e249f538}{passptr}} \texorpdfstring{$\ast$}{*}}]{testa\+\_\+persone}{}\end{DoxyParamCaption})}
+
+
+
+Visualizza tutte le prenotazioni esistenti. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em testa\+\_\+persone} & Puntatore alla testa della lista passeggeri.\\
+\hline
+\end{DoxyParams}
+Visualizza tutte le prenotazioni esistenti.
+
+
+\begin{DoxyParams}{Parameters}
+{\em testa\+\_\+persone} & Puntatore alla lista dei passeggeri. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPostcond}{Postcondition}
+Viene visualizzato l’elenco con dettagli. 
+\end{DoxyPostcond}
+\Hypertarget{_controlli_8h_ad0cee67932e12db3305e5e6fb69d6e9d}\index{Controlli.h@{Controlli.h}!controllo\_Eta@{controllo\_Eta}}
+\index{controllo\_Eta@{controllo\_Eta}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{controllo\_Eta()}{controllo\_Eta()}}
+{\footnotesize\ttfamily \label{_controlli_8h_ad0cee67932e12db3305e5e6fb69d6e9d} 
+unsigned int controllo\+\_\+\+Eta (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_dati_8h_a00622ed212efe35b9f4dfb63e51290a8}{date}}}]{nascita}{}\end{DoxyParamCaption})}
+
+
+
+Determina se l’età del passeggero è \texorpdfstring{$<$}{<}14 o \texorpdfstring{$>$}{>}=14 anni. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nascita} & Data di nascita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 se \texorpdfstring{$<$}{<}14 anni, 1 se \texorpdfstring{$>$}{>}=14 anni, 2 se errore.
+\end{DoxyReturn}
+Determina se l’età del passeggero è \texorpdfstring{$<$}{<}14 o \texorpdfstring{$>$}{>}=14 anni.
+
+
+\begin{DoxyParams}{Parameters}
+{\em nascita} & Puntatore alla data di nascita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 se \texorpdfstring{$<$}{<}14 anni, 1 se \texorpdfstring{$>$}{>}=14 anni, 2 se data non valida. 
+\end{DoxyReturn}
+\Hypertarget{_controlli_8h_ab08b51f2458a9baef74683ec5374dd06}\index{Controlli.h@{Controlli.h}!controllo\_Scelta\_Volo@{controllo\_Scelta\_Volo}}
+\index{controllo\_Scelta\_Volo@{controllo\_Scelta\_Volo}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{controllo\_Scelta\_Volo()}{controllo\_Scelta\_Volo()}}
+{\footnotesize\ttfamily \label{_controlli_8h_ab08b51f2458a9baef74683ec5374dd06} 
+unsigned int controllo\+\_\+\+Scelta\+\_\+\+Volo (\begin{DoxyParamCaption}\item[{unsigned int}]{trovati}{, }\item[{unsigned int}]{scelta}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se la scelta del volo è valida rispetto al numero totale. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em trovati} & Numero totale di voli disponibili. \\
+\hline
+{\em scelta} & Scelta dell’utente. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 se la scelta è errata, 0 se corretta.
+\end{DoxyReturn}
+Verifica se la scelta del volo è valida rispetto al numero totale.
+
+
+\begin{DoxyParams}{Parameters}
+{\em trovati} & Numero totale di voli filtrati. \\
+\hline
+{\em scelta} & Numero scelto dall’utente. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 se la scelta è errata, altrimenti 0. 
+\end{DoxyReturn}
+\Hypertarget{_controlli_8h_a3a06291f85eb2336e32c06f05a4c9318}\index{Controlli.h@{Controlli.h}!converte\_Stampatello@{converte\_Stampatello}}
+\index{converte\_Stampatello@{converte\_Stampatello}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{converte\_Stampatello()}{converte\_Stampatello()}}
+{\footnotesize\ttfamily \label{_controlli_8h_a3a06291f85eb2336e32c06f05a4c9318} 
+char \texorpdfstring{$\ast$}{*} converte\+\_\+\+Stampatello (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{str}{}\end{DoxyParamCaption})}
+
+
+
+Converte una stringa in maiuscolo. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Stringa da convertire. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla stringa modificata.
+\end{DoxyReturn}
+Converte una stringa in maiuscolo.
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Stringa da convertire. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla stringa convertita.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Modifica in-\/place il contenuto della stringa. 
+\end{DoxyNote}
+\Hypertarget{_controlli_8h_a9f13353ed99679bcd5642695c9fde6db}\index{Controlli.h@{Controlli.h}!data\_Valida@{data\_Valida}}
+\index{data\_Valida@{data\_Valida}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{data\_Valida()}{data\_Valida()}}
+{\footnotesize\ttfamily \label{_controlli_8h_a9f13353ed99679bcd5642695c9fde6db} 
+int data\+\_\+\+Valida (\begin{DoxyParamCaption}\item[{int}]{giorno}{, }\item[{int}]{mese}{, }\item[{int}]{anno}{}\end{DoxyParamCaption})}
+
+
+
+Verifica che la data rientri nei limiti imposti dal sistema. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em giorno} & Giorno. \\
+\hline
+{\em mese} & Mese. \\
+\hline
+{\em anno} & Anno. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 se valida, valore indefinito altrimenti.
+\end{DoxyReturn}
+Verifica che la data rientri nei limiti imposti dal sistema.
+
+
+\begin{DoxyParams}{Parameters}
+{\em giorno} & Giorno. \\
+\hline
+{\em mese} & Mese. \\
+\hline
+{\em anno} & Anno. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 se la data rispetta i limiti, altrimenti valore indefinito. 
+\end{DoxyReturn}
+\Hypertarget{_controlli_8h_aba86fbb4ce6564fee8d8b9ece2ca3bdd}\index{Controlli.h@{Controlli.h}!giorno\_valido@{giorno\_valido}}
+\index{giorno\_valido@{giorno\_valido}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{giorno\_valido()}{giorno\_valido()}}
+{\footnotesize\ttfamily \label{_controlli_8h_aba86fbb4ce6564fee8d8b9ece2ca3bdd} 
+unsigned int giorno\+\_\+valido (\begin{DoxyParamCaption}\item[{unsigned int}]{giorno}{, }\item[{unsigned int}]{mese}{, }\item[{unsigned int}]{anno}{}\end{DoxyParamCaption})}
+
+
+
+Controlla se la data è valida secondo calendario gregoriano. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em giorno} & Giorno da verificare. \\
+\hline
+{\em mese} & Mese da verificare. \\
+\hline
+{\em anno} & Anno da verificare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 se valida, 0 altrimenti.
+\end{DoxyReturn}
+Controlla se la data è valida secondo calendario gregoriano.
+
+
+\begin{DoxyParams}{Parameters}
+{\em giorno} & Giorno da controllare. \\
+\hline
+{\em mese} & Mese da controllare. \\
+\hline
+{\em anno} & Anno da controllare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 se la data è valida, 0 altrimenti. 
+\end{DoxyReturn}
+\Hypertarget{_controlli_8h_a13226b580fa63fff8ec545ed7b1da43c}\index{Controlli.h@{Controlli.h}!is\_alpha\_string@{is\_alpha\_string}}
+\index{is\_alpha\_string@{is\_alpha\_string}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{is\_alpha\_string()}{is\_alpha\_string()}}
+{\footnotesize\ttfamily \label{_controlli_8h_a13226b580fa63fff8ec545ed7b1da43c} 
+unsigned int is\+\_\+alpha\+\_\+string (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{str}{}\end{DoxyParamCaption})}
+
+
+
+Verifica che una stringa sia composta solo da lettere. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Stringa da analizzare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 se la stringa è alfabetica, 0 altrimenti.
+\end{DoxyReturn}
+Verifica che una stringa sia composta solo da lettere.
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Stringa da analizzare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 se la stringa è alfabetica, 0 altrimenti. 
+\end{DoxyReturn}
+\Hypertarget{_controlli_8h_a16af85d06f4871250fd8dfe08da0b983}\index{Controlli.h@{Controlli.h}!is\_float@{is\_float}}
+\index{is\_float@{is\_float}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{is\_float()}{is\_float()}}
+{\footnotesize\ttfamily \label{_controlli_8h_a16af85d06f4871250fd8dfe08da0b983} 
+float is\+\_\+float (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Controlla che l’input inserito sia un float valido. 
+
+\begin{DoxyReturn}{Returns}
+Valore float acquisito.
+\end{DoxyReturn}
+Controlla che l’input inserito sia un float valido.
+
+\begin{DoxyReturn}{Returns}
+Il valore float validato.
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+In caso di errore, viene richiesto un nuovo input. 
+\end{DoxyPostcond}
+\Hypertarget{_controlli_8h_a5b5ad2907db74d27491c692a02634ae9}\index{Controlli.h@{Controlli.h}!is\_int@{is\_int}}
+\index{is\_int@{is\_int}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{is\_int()}{is\_int()}}
+{\footnotesize\ttfamily \label{_controlli_8h_a5b5ad2907db74d27491c692a02634ae9} 
+int is\+\_\+int (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Controlla che l’input sia un intero valido. 
+
+\begin{DoxyReturn}{Returns}
+Valore intero acquisito.
+\end{DoxyReturn}
+Controlla che l’input sia un intero valido.
+
+\begin{DoxyReturn}{Returns}
+Valore intero inserito.
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+Se l’input non è valido, viene ripetuta l’acquisizione. 
+\end{DoxyPostcond}
+\Hypertarget{_controlli_8h_a2faeff73a200a9270f886f0cda1eff98}\index{Controlli.h@{Controlli.h}!is\_str@{is\_str}}
+\index{is\_str@{is\_str}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{is\_str()}{is\_str()}}
+{\footnotesize\ttfamily \label{_controlli_8h_a2faeff73a200a9270f886f0cda1eff98} 
+char \texorpdfstring{$\ast$}{*} is\+\_\+str (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{valore}{}\end{DoxyParamCaption})}
+
+
+
+Acquisisce una stringa da input con validazione. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em valore} & Buffer di destinazione. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla stringa acquisita.
+\end{DoxyReturn}
+Acquisisce una stringa da input con validazione.
+
+
+\begin{DoxyParams}{Parameters}
+{\em valore} & Puntatore a buffer stringa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla stringa acquisita.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Il buffer {\ttfamily valore} deve essere allocato. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+La stringa viene salvata in {\ttfamily valore}. 
+\end{DoxyPostcond}
+\Hypertarget{_controlli_8h_ab47e2db5c92a9316a4f7788cd2e821a5}\index{Controlli.h@{Controlli.h}!is\_unsigned\_int@{is\_unsigned\_int}}
+\index{is\_unsigned\_int@{is\_unsigned\_int}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{is\_unsigned\_int()}{is\_unsigned\_int()}}
+{\footnotesize\ttfamily \label{_controlli_8h_ab47e2db5c92a9316a4f7788cd2e821a5} 
+unsigned int is\+\_\+unsigned\+\_\+int (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Controlla che l’input sia un intero senza segno valido. 
+
+\begin{DoxyReturn}{Returns}
+Valore intero positivo acquisito.
+\end{DoxyReturn}
+Controlla che l’input sia un intero senza segno valido.
+
+\begin{DoxyReturn}{Returns}
+Valore intero positivo inserito.
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+In caso di input errato, viene richiesta una nuova immissione. 
+\end{DoxyPostcond}
+\Hypertarget{_controlli_8h_a4099eef93f962c7e087e565460905b46}\index{Controlli.h@{Controlli.h}!str\_valida@{str\_valida}}
+\index{str\_valida@{str\_valida}!Controlli.h@{Controlli.h}}
+\doxysubsubsection{\texorpdfstring{str\_valida()}{str\_valida()}}
+{\footnotesize\ttfamily \label{_controlli_8h_a4099eef93f962c7e087e565460905b46} 
+int str\+\_\+valida (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{str}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se la destinazione inserita è valida. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Stringa contenente la destinazione. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 se valida, 1 se non riconosciuta.
+\end{DoxyReturn}
+Verifica se la destinazione inserita è valida.
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Destinazione inserita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 se valida, 1 altrimenti. 
+\end{DoxyReturn}
